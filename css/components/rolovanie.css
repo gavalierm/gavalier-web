@@ -1,0 +1,206 @@
+/* ========================================
+   Rolovanie — úvod: postava sa pri rolovaní prezlieka do profesií
+   Pozadie je vždy modré (aj v tmavej téme). Skript: js/rolovanie.js
+   ======================================== */
+
+.rol {
+  --blue: #1881fa;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --hh: 3.25rem;
+  --side: clamp(20px, 4.4cqw, 64px);
+  position: relative;
+  margin-top: var(--hh);
+  container-type: inline-size;
+  background: var(--blue);
+  color: #fff;
+}
+
+.rol__stage {
+  position: sticky;
+  top: var(--hh);
+  height: var(--h, calc(100vh - var(--hh)));
+  height: var(--h, calc(100svh - var(--hh)));
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--blue);
+}
+
+.rol__canvas {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  width: var(--s, 600px);
+  height: var(--s, 600px);
+}
+
+.rol__bigs {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  width: var(--s, 600px);
+  height: var(--s, 600px);
+  pointer-events: none;
+}
+
+.rol__big {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 3%);
+  margin: 0;
+  color: #fff;
+  font-size: calc(var(--s, 600px) * var(--f, 0.2));
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.rol__big > span {
+  display: block;
+  transform: translateX(-50%);
+}
+
+.rol__big i {
+  display: inline-block;
+  font-style: normal;
+  opacity: 0;
+  transform: translateY(0.5em);
+  transition: opacity 0.12s, transform 0.12s;
+}
+
+.rol__big.on i {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s calc(var(--k) * 28ms), transform 0.6s var(--ease) calc(var(--k) * 28ms);
+}
+
+/* Čierny panel zľava, keď sa obraz dotkne ľavého kraja (roboty v AI) */
+.rol__side {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(100% - var(--s, 600px) + 1px);
+  background: #000;
+  transform: translateX(-101%);
+  will-change: transform;
+}
+
+.rol__cap {
+  position: absolute;
+  z-index: 3;
+  left: var(--side);
+  bottom: clamp(48px, 14%, 130px);
+  max-width: min(34cqw, 480px, calc(100cqw - var(--s, 600px) - var(--side) * 2));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition: opacity 0.12s, transform 0.12s, visibility 0s 0.12s;
+}
+
+.rol__cap.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.3s 0.1s, transform 0.55s var(--ease) 0.1s, visibility 0s;
+}
+
+.rol__title {
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font-size: clamp(50px, 6.6cqw, 112px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.rol__text {
+  margin: 22px 0 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.rol__cap > .rol__text:first-child {
+  margin-top: 0;
+}
+
+.rol__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 58px;
+  margin-top: 28px;
+  padding: 0 8px 0 26px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.4s var(--ease);
+}
+
+.rol__btn i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+}
+
+.rol__btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rol__btn:hover {
+  transform: translateY(-2px);
+}
+
+.rol__btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@container (max-width: 820px) {
+  .rol__cap {
+    right: var(--side);
+    top: 28px;
+    bottom: auto;
+    max-width: none;
+  }
+  .rol__title {
+    font-size: clamp(46px, 13cqw, 84px);
+  }
+  .rol__text {
+    margin-top: 14px;
+  }
+  .rol__btn {
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rol__cap,
+  .rol__big i {
+    transition: none !important;
+  }
+}

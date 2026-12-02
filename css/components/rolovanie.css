@@ -193,7 +193,7 @@
     height: calc(var(--s, 100cqw) * 0.16);
     background: linear-gradient(rgba(24, 129, 250, 0), #1881fa);
   }
-  /* veľký nadpis a pod ním popis na začiatku kroku, nad hlavou postavy */
+  /* veľký nadpis a pod ním popis na začiatku kroku */
   .rol__step {
     padding-top: 20px;
   }
@@ -215,17 +215,30 @@
   .rol__cap {
     padding: 0 var(--side);
   }
+  /* popis patrí tesne k nadpisu a spolu s ním zachádza za postavu */
   .rol__art + .rol__cap {
-    margin-top: 10px;
+    z-index: 1;
+    margin-top: 2px;
+  }
+  /* úvod: slogan na stred, telefón pred postavou v oblasti brucha */
+  .rol__step:first-child .rol__cap {
+    position: absolute;
+    inset: 0;
+    padding: 20px var(--side) 0;
+    text-align: center;
+  }
+  .rol__step:first-child .rol__btn {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--h) - var(--s, 100cqw) * 0.25);
+    margin: 0;
+    translate: -50% -50%;
   }
   .rol__title {
     font-size: clamp(46px, 13cqw, 84px);
   }
   .rol__text {
     margin-top: 14px;
-  }
-  .rol__btn {
-    margin-top: 18px;
   }
 }
 
@@ -235,6 +248,6 @@
   .rol .rol__title { font-size: 40px; }
   .rol .rol__text { margin-top: 12px; font-size: 17px; }
   .rol .rol__cap > .rol__text:first-child { margin-top: 0; }
-  .rol .rol__btn { height: 48px; margin-top: 12px; }
+  .rol .rol__btn { height: 48px; }
   .rol .rol__btn i { width: 34px; height: 34px; }
 }

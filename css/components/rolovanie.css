@@ -274,3 +274,9 @@ html.rol-over .site-header:not(:has([aria-expanded='true'])) {
   border-bottom-color: transparent;
   box-shadow: none;
 }
+
+/* telefón v hlavičke ostáva čierny s bielym textom aj nad úvodom */
+html.rol-over .site-header:not(:has([aria-expanded='true'])) .site-header__phone {
+  background: #000;
+  color: #fff;
+}

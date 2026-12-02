@@ -9,31 +9,23 @@
   'use strict';
   var film = document.querySelector('.rol');
   if (!film) return;
-  var LEN = [64, 85, 68, 53], CLIPS = 'ABCD', EDGE = [[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.17,0.42,0.83,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.73,0.44,0.13,0,0,0,0,0,0]], FPS = 60, TRIGGER = 0.4, NARROW = 820;
+  var LEN = [64, 85, 68, 53], CLIPS = 'ABCD', FPS = 60, TRIGGER = 0.4, NARROW = 820;
   var stage = film.querySelector('.rol__stage'), cv = film.querySelector('.rol__canvas'), cx = cv.getContext('2d');
-  var panel = film.querySelector('.rol__side'), hdr = document.getElementById('siteHeader');
+  var hdr = document.getElementById('siteHeader');
   var steps = [].slice.call(film.querySelectorAll('.rol__step'));
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches, then = 0;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
 
-  var names = [], edge = [], ends = [], stops = [0];
+  var names = [], ends = [], stops = [0];
   LEN.forEach(function (n, c) {
-    for (var i = 0; i < n; i++) { names.push(CLIPS[c] + '-' + ('00' + i).slice(-3) + '.webp'); edge.push(EDGE[c][i]); }
+    for (var i = 0; i < n; i++) { names.push(CLIPS[c] + '-' + ('00' + i).slice(-3) + '.webp'); }
     ends.push(names.length - 1); stops.push(names.length - 1);
   });
-  // Podiel čierneho panela: rastie pred dotykom ľavého kraja a doznieva po ňom (v rámci jedného klipu)
-  var side = edge.map(function (_, i) {
-    var end = ends.filter(function (e) { return e >= i; })[0], start = end - LEN[ends.indexOf(end)] + 1, v = 0, d, p;
-    for (d = 0; d < 18; d++) if (edge[i + d] > 0 && i + d <= end) { v = 1 - Math.max(0, d - 1) / 17; break; }
-    for (p = i; p >= start; p--) if (edge[p] > 0) { var L = Math.max(1, Math.min(17, end - p)); v = Math.max(v, 1 - (i - p) / L); break; }
-    return Math.max(0, v);
-  });
-
   // Ostré fotky zastávok ležia presne na plátne; počas prechodu sú skryté
   var photos = stops.map(function () {
     var im = document.createElement('img');
     im.className = 'rol__canvas rol__still'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async';
-    stage.insertBefore(im, panel);
+    stage.appendChild(im);
     return im;
   });
   var shown = -1, hide = 0;
@@ -57,7 +49,7 @@
 
   // blob = stiahnutá snímka (všetky), bmp = dekódovaná (iba okno okolo aktuálnej, kvôli pamäti telefónu)
   var blob = [], bmp = [], asked = [], decoding = {}, nDec = 0, gen = 0, dir = 1;
-  var small = false, res = 1080, size = 0, h = 0, w = 0, cur = 0, goal = 0, last = -1, lastP = -1, busy = false, queue = [], active = 0, started = false;
+  var small = false, res = 1080, size = 0, h = 0, w = 0, cur = 0, goal = 0, last = -1, busy = false, queue = [], active = 0, started = false;
   var AHEAD = 28, BEHIND = 8, KEEP = 40;
 
   function url(i) { return 'assets/rolovanie/' + (small ? 'm/' : '') + names[i]; }
@@ -110,8 +102,6 @@
   function draw(i) {
     var n = near(i); if (n < 0 || n === last) return; last = n;
     cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(bmp[n], 0, 0, cv.width, cv.height);
-    var p = w > NARROW && size < w - 2 ? side[n] : 0;
-    if (p !== lastP) { lastP = p; panel.style.transform = 'translateX(' + (-101 + 101 * p).toFixed(2) + '%)'; }
   }
   // Zastávka podľa toho, ktorý krok textu už vyrolloval dosť vysoko
   function read() {

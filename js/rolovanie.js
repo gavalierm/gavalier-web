@@ -13,6 +13,8 @@
   var panel = film.querySelector('.rol__side'), hdr = document.getElementById('siteHeader');
   var bigs = [].slice.call(film.querySelectorAll('.rol__big')), caps = [].slice.call(film.querySelectorAll('.rol__cap'));
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Skúšobný druhý spôsob (?pohyb=prehrat): rolovanie prechod iba spustí a ten sa prehrá sám rovnomerne
+  var play = !still && /[?&]pohyb=prehrat/.test(location.search), FPS = 60, down = true, lastY = window.scrollY, then = 0;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
 
   var names = [], edge = [], seg = [{ a: 0, b: INTRO, f: 0, g: 0, cap: 0 }], total = INTRO, ends = [], keys = {};
@@ -93,6 +95,8 @@
     for (k = 0; k < seg.length; k++) if (p >= seg[k].a) s = seg[k];
     var q = Math.min(1, (p - s.a) / (s.b - s.a)), cap = s.cap;
     goal = s.f + (s.g - s.f) * q; if (still) goal = q > 0.5 ? s.g : s.f;
+    if (window.scrollY !== lastY) { down = window.scrollY > lastY; lastY = window.scrollY; }
+    if (play && cap < 0) { goal = down ? s.g : s.f; cap = seg[seg.indexOf(s) + (down ? 1 : -1)].cap; }
     if (cap < 0) { k = seg.indexOf(s); cap = q < 0.03 ? seg[k - 1].cap : seg[k + 1].cap; }
     caps.forEach(function (e, n) { e.classList.toggle('on', n === cap); });
     bigs.forEach(function (e, n) { e.classList.toggle('on', n + 1 === cap); });
@@ -102,7 +106,13 @@
       B.style.transform = still ? 'none' : 'translate3d(0,' + ((0.5 - u) * size * 0.07).toFixed(1) + 'px,0) scale(' + (1.06 - u * 0.06).toFixed(4) + ')';
     }
   }
-  function tick() { var d = goal - cur; if (d) dir = d > 0 ? 1 : -1; cur = still || Math.abs(d) < 0.4 ? goal : cur + d * 0.38; draw(Math.round(cur)); decode(); if (cur !== goal) requestAnimationFrame(tick); else busy = false; }
+  function tick(now) {
+    var d = goal - cur, dt = then ? Math.min(50, now - then) / 1000 : 1 / 60; then = now; if (d) dir = d > 0 ? 1 : -1;
+    // pri preskočení viacerých zastávok sa prehrávanie zrýchli
+    if (play) cur = Math.abs(d) <= FPS * dt ? goal : cur + dir * Math.max(FPS, Math.abs(d) * 1.5) * dt;
+    else cur = still || Math.abs(d) < 0.4 ? goal : cur + d * 0.38;
+    draw(Math.round(cur)); decode(); if (cur !== goal) requestAnimationFrame(tick); else { busy = false; then = 0; }
+  }
   function kick() { read(); if (!busy) { busy = true; requestAnimationFrame(tick); } }
   // Výška pre rolovanie je svh (najmenšia viditeľná): pri skrytí lišty na mobile sa nemení, nič neposkočí
   var probe = document.createElement('div');

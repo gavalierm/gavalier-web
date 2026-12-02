@@ -61,7 +61,7 @@
   function draw(i) {
     var n = near(i); if (n < 0 || n === last) return; last = n;
     cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(img[n], 0, 0, cv.width, cv.height);
-    var p = size < w - 2 ? side[n] : 0;
+    var p = w > NARROW && size < w - 2 ? side[n] : 0;
     if (p !== lastP) { lastP = p; panel.style.transform = 'translateX(' + (-101 + 101 * p).toFixed(2) + '%)'; }
   }
   function read() {
@@ -84,10 +84,11 @@
     var hh = hdr ? hdr.offsetHeight : 52;
     film.style.setProperty('--hh', hh + 'px');
     stage.style.removeProperty('--h'); h = Math.max(520, window.innerHeight - hh);
-    // svh drží výšku stabilnú, keď sa na mobile skrýva lišta prehliadača
-    var sv = document.createElement('div'); sv.style.cssText = 'position:fixed;height:100svh;width:0;visibility:hidden'; document.body.appendChild(sv);
-    if (sv.offsetHeight) h = Math.max(520, sv.offsetHeight - hh); document.body.removeChild(sv);
-    w = film.clientWidth; size = Math.round(w > NARROW ? Math.min(h, w * 0.64) : Math.min(w, h * 0.62));
+    // lvh = najväčšia viditeľná výška: scéna siaha po spodok obrazovky aj po skrytí lišty a pri rolovaní sa nemení
+    var sv = document.createElement('div'); sv.style.cssText = 'position:fixed;height:100lvh;width:0;visibility:hidden'; document.body.appendChild(sv);
+    if (sv.offsetHeight) h = Math.max(520, Math.max(sv.offsetHeight, window.innerHeight) - hh); document.body.removeChild(sv);
+    w = film.clientWidth; // telefón: obraz od okraja po okraj; širšie úzke okno (tablet na výšku) nechá miesto textu
+    size = Math.round(w > NARROW ? Math.min(h, w * 0.64) : w <= 600 ? w : Math.min(w, h * 0.7));
     stage.style.setProperty('--h', h + 'px'); film.style.setProperty('--s', size + 'px'); film.style.height = Math.round(h * (1 + total)) + 'px';
     var wantSmall = w <= NARROW, first = !img.length;
     if (wantSmall !== small || first) { small = wantSmall; res = small ? 720 : 1080; start(); }

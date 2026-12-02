@@ -19,7 +19,7 @@
   position: sticky;
   top: var(--hh);
   height: var(--h, calc(100vh - var(--hh)));
-  height: var(--h, calc(100svh - var(--hh)));
+  height: var(--h, calc(100lvh - var(--hh)));
   min-height: 520px;
   overflow: hidden;
   background: var(--blue);
@@ -181,6 +181,20 @@
 }
 
 @container (max-width: 820px) {
+  /* úzke okno: obraz na stred, bez čierneho panela */
+  .rol__canvas,
+  .rol__bigs {
+    right: calc((100% - var(--s, 100cqw)) / 2);
+  }
+  .rol__side {
+    display: none;
+  }
+  /* nadpis väčší a nad hlavou: postava zakrýva iba spodok písmen */
+  .rol__big {
+    left: var(--xm, var(--x, 50%));
+    top: calc(var(--s, 100cqw) * (var(--head, 0.08) - var(--f, 0.2) * 1.15 * 0.6));
+    font-size: calc(var(--s, 100cqw) * var(--f, 0.2) * 1.15);
+  }
   .rol__cap {
     right: var(--side);
     top: 28px;
@@ -196,6 +210,16 @@
   .rol__btn {
     margin-top: 18px;
   }
+}
+
+/* nízky telefón: menší úvodný text, aby nezakryl tvár */
+@media (max-width: 600px) and (max-height: 700px) {
+  .rol .rol__cap { top: 16px; }
+  .rol .rol__title { font-size: 40px; }
+  .rol .rol__text { margin-top: 12px; font-size: 17px; }
+  .rol .rol__cap > .rol__text:first-child { margin-top: 0; }
+  .rol .rol__btn { height: 48px; margin-top: 12px; }
+  .rol .rol__btn i { width: 34px; height: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,29 +1,24 @@
 /**
- * Rolovanie — úvod: postava sa pri rolovaní stránky prezlieka do profesií (Weby, IT siete, AI agenti, Eventy).
+ * Rolovanie — úvod: postava sa prezlieka do profesií (Weby, IT siete, AI agenti, Eventy).
+ * Texty sa rolujú so stránkou. Keď sa nadpis ďalšej profesie priblíži k hornej časti, prechod sa spustí
+ * a sám sa prehrá rovnomernou rýchlosťou (späť rovnako). Pri prefers-reduced-motion sa ukazujú iba zastávky.
  * Snímky sú v assets/rolovanie/ (1080 px) a assets/rolovanie/m/ (720 px, úzke okno).
- * Rolovanie okna určuje snímku, obraz dobieha rolovanie. Pri prefers-reduced-motion sa ukazujú iba zastávky.
- * Dĺžky v násobkoch výšky scény: úvod 0,22, prechod 0,78, zastávka 0,42.
  */
 (function () {
   'use strict';
   var film = document.querySelector('.rol');
   if (!film) return;
-  var LEN = [64, 85, 68, 53], CLIPS = 'ABCD', EDGE = [[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.17,0.42,0.83,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.73,0.44,0.13,0,0,0,0,0,0]], INTRO = 0.22, TRANS = 0.78, HOLD = 0.42, NARROW = 820;
+  var LEN = [64, 85, 68, 53], CLIPS = 'ABCD', EDGE = [[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.17,0.42,0.83,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.73,0.44,0.13,0,0,0,0,0,0]], FPS = 60, TRIGGER = 0.4, NARROW = 820;
   var stage = film.querySelector('.rol__stage'), cv = film.querySelector('.rol__canvas'), cx = cv.getContext('2d');
   var panel = film.querySelector('.rol__side'), hdr = document.getElementById('siteHeader');
-  var bigs = [].slice.call(film.querySelectorAll('.rol__big')), caps = [].slice.call(film.querySelectorAll('.rol__cap'));
-  var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  // Skúšobný druhý spôsob (?pohyb=prehrat): rolovanie prechod iba spustí a ten sa prehrá sám rovnomerne
-  var play = !still && /[?&]pohyb=prehrat/.test(location.search), FPS = 60, down = true, lastY = window.scrollY, then = 0;
+  var steps = [].slice.call(film.querySelectorAll('.rol__step'));
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches, then = 0;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
 
-  var names = [], edge = [], seg = [{ a: 0, b: INTRO, f: 0, g: 0, cap: 0 }], total = INTRO, ends = [], keys = {};
+  var names = [], edge = [], ends = [], stops = [0];
   LEN.forEach(function (n, c) {
-    var f0 = names.length, i;
-    for (i = 0; i < n; i++) { names.push(CLIPS[c] + '-' + ('00' + i).slice(-3) + '.webp'); edge.push(EDGE[c][i]); }
-    seg.push({ a: total, b: total + TRANS, f: f0, g: names.length - 1, cap: -1 }); total += TRANS;
-    seg.push({ a: total, b: total + HOLD, f: names.length - 1, g: names.length - 1, cap: c + 1 }); total += HOLD;
-    ends.push(names.length - 1);
+    for (var i = 0; i < n; i++) { names.push(CLIPS[c] + '-' + ('00' + i).slice(-3) + '.webp'); edge.push(EDGE[c][i]); }
+    ends.push(names.length - 1); stops.push(names.length - 1);
   });
   // Podiel čierneho panela: rastie pred dotykom ľavého kraja a doznieva po ňom (v rámci jedného klipu)
   var side = edge.map(function (_, i) {
@@ -90,27 +85,16 @@
     var p = w > NARROW && size < w - 2 ? side[n] : 0;
     if (p !== lastP) { lastP = p; panel.style.transform = 'translateX(' + (-101 + 101 * p).toFixed(2) + '%)'; }
   }
+  // Zastávka podľa toho, ktorý krok textu už vyrolloval dosť vysoko
   function read() {
-    var span = Math.max(1, film.offsetHeight - h), p = Math.max(0, Math.min(1, (hdr.offsetHeight - film.getBoundingClientRect().top) / span)) * total, s = seg[0], k;
-    for (k = 0; k < seg.length; k++) if (p >= seg[k].a) s = seg[k];
-    var q = Math.min(1, (p - s.a) / (s.b - s.a)), cap = s.cap;
-    goal = s.f + (s.g - s.f) * q; if (still) goal = q > 0.5 ? s.g : s.f;
-    if (window.scrollY !== lastY) { down = window.scrollY > lastY; lastY = window.scrollY; }
-    if (play && cap < 0) { goal = down ? s.g : s.f; cap = seg[seg.indexOf(s) + (down ? 1 : -1)].cap; }
-    if (cap < 0) { k = seg.indexOf(s); cap = q < 0.03 ? seg[k - 1].cap : seg[k + 1].cap; }
-    caps.forEach(function (e, n) { e.classList.toggle('on', n === cap); });
-    bigs.forEach(function (e, n) { e.classList.toggle('on', n + 1 === cap); });
-    var B = bigs[cap - 1];
-    if (B) {
-      var k0 = seg.findIndex(function (z) { return z.cap === cap; }), a0 = seg[k0 - 1].a, b0 = seg[k0].b, u = Math.max(0, Math.min(1, (p - a0) / (b0 - a0)));
-      B.style.transform = still ? 'none' : 'translate3d(0,' + ((0.5 - u) * size * 0.07).toFixed(1) + 'px,0) scale(' + (1.06 - u * 0.06).toFixed(4) + ')';
-    }
+    var y = (hdr ? hdr.offsetHeight : 52) - film.getBoundingClientRect().top, k = 0, n;
+    for (n = 1; n < steps.length; n++) if (y >= steps[n].offsetTop - h * TRIGGER) k = n;
+    goal = stops[k];
   }
   function tick(now) {
     var d = goal - cur, dt = then ? Math.min(50, now - then) / 1000 : 1 / 60; then = now; if (d) dir = d > 0 ? 1 : -1;
-    // pri preskočení viacerých zastávok sa prehrávanie zrýchli
-    if (play) cur = Math.abs(d) <= FPS * dt ? goal : cur + dir * Math.max(FPS, Math.abs(d) * 1.5) * dt;
-    else cur = still || Math.abs(d) < 0.4 ? goal : cur + d * 0.38;
+    // rovnomerné prehrávanie; pri preskočení viacerých zastávok rýchlejšie
+    cur = still || Math.abs(d) <= FPS * dt ? goal : cur + dir * Math.max(FPS, Math.abs(d) * 1.5) * dt;
     draw(Math.round(cur)); decode(); if (cur !== goal) requestAnimationFrame(tick); else { busy = false; then = 0; }
   }
   function kick() { read(); if (!busy) { busy = true; requestAnimationFrame(tick); } }
@@ -124,7 +108,7 @@
     h = nh; w = nw;
     // telefón: obraz od okraja po okraj; širšie úzke okno (tablet na výšku) nechá miesto textu
     size = Math.round(w > NARROW ? Math.min(h, w * 0.64) : w <= 600 ? w : Math.min(w, h * 0.7));
-    film.style.setProperty('--hh', hh + 'px'); film.style.setProperty('--s', size + 'px'); film.style.height = Math.round(h * (1 + total)) + 'px';
+    film.style.setProperty('--hh', hh + 'px'); film.style.setProperty('--s', size + 'px'); film.style.setProperty('--h', h + 'px');
     var wantSmall = w <= NARROW;
     if (wantSmall !== small || !started) { small = wantSmall; res = small ? 720 : 1080; started = true; start(); }
     var r = Math.min(2, window.devicePixelRatio || 1); cv.width = cv.height = Math.min(res, Math.round(size * r)); cx.imageSmoothingQuality = 'high'; last = -1; kick();
@@ -133,5 +117,5 @@
   new ResizeObserver(fit).observe(film);
   window.addEventListener('resize', fit);
   fit();
-  window.__film = { total: function () { return total; }, seg: seg, frames: names.length, state: function () { return { cur: cur, goal: goal, last: last, h: h, size: size, small: small, loaded: blob.filter(Boolean).length, decoded: Object.keys(bmp).length }; } };
+  window.__film = { stops: stops, steps: steps, state: function () { return { cur: cur, goal: goal, last: last, h: h, size: size, loaded: blob.filter(Boolean).length }; } };
 })();

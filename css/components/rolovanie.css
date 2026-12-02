@@ -262,3 +262,15 @@
   .rol .rol__btn { height: 48px; }
   .rol .rol__btn i { width: 34px; height: 34px; }
 }
+
+/* Kým je pod hlavičkou úvod, hlavička splýva s ním (modrá, biele písmo). Pri otvorenom menu ostáva bežná.
+   Triedu rol-over drží js/rolovanie.js. */
+html.rol-over .site-header:not(:has([aria-expanded='true'])) {
+  --sn-bg: #1881fa;
+  --sn-fg: #fff;
+  --sn-muted: #fff;
+  --sn-soft: rgba(255, 255, 255, 0.18);
+  --sn-accent: #fff;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}

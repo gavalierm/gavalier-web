@@ -131,7 +131,15 @@
     if (cur !== goal) still_(-1);
     draw(Math.round(cur)); decode(); if (cur !== goal) requestAnimationFrame(tick); else { busy = false; then = 0; settle(); }
   }
-  function kick() { read(); if (!busy) { busy = true; requestAnimationFrame(tick); } }
+  // Hlavička a farba lišty prehliadača sú modré, kým je pod hlavičkou úvod
+  var metas = [].slice.call(document.querySelectorAll('meta[name="theme-color"]')), colors = metas.map(function (m) { return m.content; }), over = null;
+  function head() {
+    var on = film.getBoundingClientRect().bottom > (hdr ? hdr.offsetHeight : 52);
+    if (on === over) return;
+    over = on; document.documentElement.classList.toggle('rol-over', on);
+    metas.forEach(function (m, i) { m.content = on ? '#1881fa' : colors[i]; });
+  }
+  function kick() { head(); read(); if (!busy) { busy = true; requestAnimationFrame(tick); } }
   // Výška pre rolovanie je svh (najmenšia viditeľná): pri skrytí lišty na mobile sa nemení, nič neposkočí
   var probe = document.createElement('div');
   probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';

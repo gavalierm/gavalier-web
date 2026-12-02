@@ -3,6 +3,7 @@
  * Texty sa rolujú so stránkou. Keď sa nadpis ďalšej profesie priblíži k hornej časti, prechod sa spustí
  * a sám sa prehrá rovnomernou rýchlosťou (späť rovnako). Pri prefers-reduced-motion sa ukazujú iba zastávky.
  * Snímky sú v assets/rolovanie/ (1080 px) a assets/rolovanie/m/ (720 px, úzke okno).
+ * Na zastávke sa cez plátno ukáže ostrá fotka foto-<n>.webp (1800 px, úzke okno 1200 px), zarovnaná so snímkami na pixel.
  */
 (function () {
   'use strict';
@@ -27,6 +28,32 @@
     for (p = i; p >= start; p--) if (edge[p] > 0) { var L = Math.max(1, Math.min(17, end - p)); v = Math.max(v, 1 - (i - p) / L); break; }
     return Math.max(0, v);
   });
+
+  // Ostré fotky zastávok ležia presne na plátne; počas prechodu sú skryté
+  var photos = stops.map(function () {
+    var im = document.createElement('img');
+    im.className = 'rol__canvas rol__still'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async';
+    stage.insertBefore(im, panel);
+    return im;
+  });
+  var shown = -1, hide = 0;
+  function still_(k) {
+    if (k === shown) return;
+    clearTimeout(hide);
+    if (shown >= 0) photos[shown].classList.remove('is-on');
+    cv.classList.remove('is-off');
+    shown = -1;
+    if (k < 0 || !photos[k].complete || !photos[k].naturalWidth) return;
+    shown = k; photos[k].classList.add('is-on');
+    hide = setTimeout(function () { cv.classList.add('is-off'); }, 220); // plátno zmizne až pod hotovou fotkou
+  }
+  function settle() { if (cur === goal) still_(stops.indexOf(goal)); }
+  function loadPhotos() {
+    photos.forEach(function (im, k) {
+      im.onload = function () { if (!busy) settle(); };
+      im.src = 'assets/rolovanie/' + (small ? 'm/' : '') + 'foto-' + k + '.webp';
+    });
+  }
 
   // blob = stiahnutá snímka (všetky), bmp = dekódovaná (iba okno okolo aktuálnej, kvôli pamäti telefónu)
   var blob = [], bmp = [], asked = [], decoding = {}, nDec = 0, gen = 0, dir = 1;
@@ -72,6 +99,7 @@
   function start() {
     var i, k; for (k in bmp) bmp[k].close();
     gen++; blob = []; bmp = []; asked = []; decoding = {}; nDec = 0; queue = []; active = 0; last = -1;
+    still_(-1); loadPhotos();
     load(0); for (i = 0; i < names.length; i += 8) load(i);
     ends.forEach(function (e) { load(e); });
     if (saveData) return;
@@ -95,7 +123,8 @@
     var d = goal - cur, dt = then ? Math.min(50, now - then) / 1000 : 1 / 60; then = now; if (d) dir = d > 0 ? 1 : -1;
     // rovnomerné prehrávanie; pri preskočení viacerých zastávok rýchlejšie
     cur = still || Math.abs(d) <= FPS * dt ? goal : cur + dir * Math.max(FPS, Math.abs(d) * 1.5) * dt;
-    draw(Math.round(cur)); decode(); if (cur !== goal) requestAnimationFrame(tick); else { busy = false; then = 0; }
+    if (cur !== goal) still_(-1);
+    draw(Math.round(cur)); decode(); if (cur !== goal) requestAnimationFrame(tick); else { busy = false; then = 0; settle(); }
   }
   function kick() { read(); if (!busy) { busy = true; requestAnimationFrame(tick); } }
   // Výška pre rolovanie je svh (najmenšia viditeľná): pri skrytí lišty na mobile sa nemení, nič neposkočí
@@ -117,5 +146,5 @@
   new ResizeObserver(fit).observe(film);
   window.addEventListener('resize', fit);
   fit();
-  window.__film = { stops: stops, steps: steps, state: function () { return { cur: cur, goal: goal, last: last, h: h, size: size, loaded: blob.filter(Boolean).length }; } };
+  window.__film = { stops: stops, steps: steps, state: function () { return { cur: cur, goal: goal, last: last, h: h, size: size, loaded: blob.filter(Boolean).length, photo: shown }; } };
 })();

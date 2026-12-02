@@ -43,6 +43,20 @@
   height: var(--s, 600px);
 }
 
+.rol__still {
+  display: block;
+  opacity: 0;
+}
+
+.rol__still.is-on {
+  opacity: 1;
+  transition: opacity 0.2s linear;
+}
+
+.rol__canvas.is-off:not(.rol__still) {
+  opacity: 0;
+}
+
 .rol__steps {
   grid-area: 1 / 1;
 }

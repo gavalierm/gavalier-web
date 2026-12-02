@@ -18,9 +18,9 @@
 .rol__stage {
   position: sticky;
   top: var(--hh);
-  height: var(--h, calc(100vh - var(--hh)));
-  height: var(--h, calc(100lvh - var(--hh)));
-  min-height: 520px;
+  height: calc(100vh - var(--hh));
+  height: calc(100dvh - var(--hh)); /* práve viditeľná výška: obraz nikdy neskončí pod lištou prehliadača */
+  min-height: 460px;
   overflow: hidden;
   background: var(--blue);
 }
@@ -188,6 +188,18 @@
   }
   .rol__side {
     display: none;
+  }
+  /* spodok obrazu sa rozplynie do modrej, aby nad lištou prehliadača nebola ostrá hrana */
+  .rol__stage::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--s, 100cqw) * 0.16);
+    background: linear-gradient(rgba(24, 129, 250, 0), #1881fa);
+    pointer-events: none;
   }
   /* nadpis väčší a nad hlavou: postava zakrýva iba spodok písmen */
   .rol__big {

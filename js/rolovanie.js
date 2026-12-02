@@ -31,36 +31,60 @@
     return Math.max(0, v);
   });
 
-  var img = [], small = false, res = 1080, size = 0, h = 0, w = 0, cur = 0, goal = 0, last = -1, lastP = -1, busy = false, queue = [], active = 0;
+  // blob = stiahnutá snímka (všetky), bmp = dekódovaná (iba okno okolo aktuálnej, kvôli pamäti telefónu)
+  var blob = [], bmp = [], asked = [], decoding = {}, nDec = 0, gen = 0, dir = 1;
+  var small = false, res = 1080, size = 0, h = 0, w = 0, cur = 0, goal = 0, last = -1, lastP = -1, busy = false, queue = [], active = 0, started = false;
+  var AHEAD = 28, BEHIND = 8, KEEP = 40;
 
   function url(i) { return 'assets/rolovanie/' + (small ? 'm/' : '') + names[i]; }
-  function load(i) {
-    if (img[i]) return; var m = img[i] = new Image(), set = small; m.decoding = 'async';
-    m.onload = function () { m.ok = 1; if (set === small && (last < 0 || Math.abs(i - Math.round(cur)) < 9)) { last = -1; kick(); } };
-    m.src = url(i);
+  function load(i, done) {
+    if (asked[i]) { if (done) done(); return; }
+    asked[i] = true; var g = gen;
+    fetch(url(i)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(function (b) { if (g !== gen) return; blob[i] = b; decode(); }, function () { if (g === gen) asked[i] = false; })
+      .then(done);
   }
   function pump() {
-    while (active < 4 && queue.length) {
-      var c = Math.round(cur), b = 0, k;
-      for (k = 1; k < queue.length; k++) if (Math.abs(queue[k] - c) < Math.abs(queue[b] - c)) b = k;
-      var i = queue.splice(b, 1)[0]; if (img[i]) continue;
-      active++; load(i);
-      (function (m) { function done() { active--; pump(); } m.addEventListener('load', done); m.addEventListener('error', done); })(img[i]);
+    while (active < 8 && queue.length) {
+      var c = Math.round(cur), best = 0, bv = 1e9, k, v;
+      for (k = 0; k < queue.length; k++) { v = (queue[k] - c) * dir; v = v >= 0 ? v : -v * 3; if (v < bv) { bv = v; best = k; } }
+      var i = queue.splice(best, 1)[0]; if (asked[i]) continue;
+      active++; load(i, function () { active--; pump(); });
     }
   }
+  // Dekóduje mimo hlavného vlákna snímky v smere rolovania, najbližšie ako prvé
+  function decode() {
+    var c = Math.round(cur), k, j, order = [c];
+    for (k = 1; k <= AHEAD; k++) { order.push(c + k * dir); if (k <= BEHIND) order.push(c - k * dir); }
+    for (j = 0; j < order.length && nDec < 3; j++) one(order[j]);
+    // keď okno ešte nie je stiahnuté, aspoň najbližšia stiahnutá snímka
+    if (near(c) < 0 && nDec < 3) for (k = 1; k < names.length; k++) { if (blob[c - k]) { one(c - k); break; } if (blob[c + k]) { one(c + k); break; } }
+  }
+  function one(i) {
+    if (i < 0 || i >= names.length || !blob[i] || bmp[i] || decoding[i]) return;
+    decoding[i] = true; nDec++; var g = gen;
+    createImageBitmap(blob[i]).then(function (m) {
+      if (g !== gen) { m.close(); return; }
+      delete decoding[i]; nDec--; bmp[i] = m;
+      var c = Math.round(cur), k;
+      for (k in bmp) if (Math.abs(k - c) > KEEP && +k !== last) { bmp[k].close(); delete bmp[k]; }
+      if (last < 0 || Math.abs(i - c) < Math.abs(last - c)) { last = -1; draw(c); }
+      decode();
+    }, function () { if (g === gen) { delete decoding[i]; nDec--; blob[i] = null; asked[i] = false; } });
+  }
   function start() {
-    var i; img = []; queue = []; active = 0; last = -1;
+    var i, k; for (k in bmp) bmp[k].close();
+    gen++; blob = []; bmp = []; asked = []; decoding = {}; nDec = 0; queue = []; active = 0; last = -1;
     load(0); for (i = 0; i < names.length; i += 8) load(i);
     ends.forEach(function (e) { load(e); });
     if (saveData) return;
-    for (i = 0; i < names.length; i++) if (!img[i]) queue.push(i);
-    var go = function () { pump(); };
-    if (document.readyState === 'complete') setTimeout(go, 200); else window.addEventListener('load', function () { setTimeout(go, 200); });
+    for (i = 0; i < names.length; i++) if (!asked[i]) queue.push(i);
+    pump();
   }
-  function near(i) { for (var k = 0; k < names.length; k++) { if (img[i - k] && img[i - k].ok) return i - k; if (img[i + k] && img[i + k].ok) return i + k; } return -1; }
+  function near(i) { var k; if (bmp[i]) return i; for (k = 1; k < names.length; k++) { if (bmp[i - k]) return i - k; if (bmp[i + k]) return i + k; } return -1; }
   function draw(i) {
     var n = near(i); if (n < 0 || n === last) return; last = n;
-    cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(img[n], 0, 0, cv.width, cv.height);
+    cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(bmp[n], 0, 0, cv.width, cv.height);
     var p = w > NARROW && size < w - 2 ? side[n] : 0;
     if (p !== lastP) { lastP = p; panel.style.transform = 'translateX(' + (-101 + 101 * p).toFixed(2) + '%)'; }
   }
@@ -78,25 +102,26 @@
       B.style.transform = still ? 'none' : 'translate3d(0,' + ((0.5 - u) * size * 0.07).toFixed(1) + 'px,0) scale(' + (1.06 - u * 0.06).toFixed(4) + ')';
     }
   }
-  function tick() { var d = goal - cur; cur = still || Math.abs(d) < 0.4 ? goal : cur + d * 0.38; draw(Math.round(cur)); if (cur !== goal) requestAnimationFrame(tick); else busy = false; }
+  function tick() { var d = goal - cur; if (d) dir = d > 0 ? 1 : -1; cur = still || Math.abs(d) < 0.4 ? goal : cur + d * 0.38; draw(Math.round(cur)); decode(); if (cur !== goal) requestAnimationFrame(tick); else busy = false; }
   function kick() { read(); if (!busy) { busy = true; requestAnimationFrame(tick); } }
+  // Výška pre rolovanie je svh (najmenšia viditeľná): pri skrytí lišty na mobile sa nemení, nič neposkočí
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
   function fit() {
-    var hh = hdr ? hdr.offsetHeight : 52;
-    film.style.setProperty('--hh', hh + 'px');
-    stage.style.removeProperty('--h'); h = Math.max(520, window.innerHeight - hh);
-    // lvh = najväčšia viditeľná výška: scéna siaha po spodok obrazovky aj po skrytí lišty a pri rolovaní sa nemení
-    var sv = document.createElement('div'); sv.style.cssText = 'position:fixed;height:100lvh;width:0;visibility:hidden'; document.body.appendChild(sv);
-    if (sv.offsetHeight) h = Math.max(520, Math.max(sv.offsetHeight, window.innerHeight) - hh); document.body.removeChild(sv);
-    w = film.clientWidth; // telefón: obraz od okraja po okraj; širšie úzke okno (tablet na výšku) nechá miesto textu
+    var hh = hdr ? hdr.offsetHeight : 52, nh = Math.max(460, (probe.offsetHeight || window.innerHeight) - hh), nw = film.clientWidth;
+    if (started && nh === h && nw === w) return;
+    h = nh; w = nw;
+    // telefón: obraz od okraja po okraj; širšie úzke okno (tablet na výšku) nechá miesto textu
     size = Math.round(w > NARROW ? Math.min(h, w * 0.64) : w <= 600 ? w : Math.min(w, h * 0.7));
-    stage.style.setProperty('--h', h + 'px'); film.style.setProperty('--s', size + 'px'); film.style.height = Math.round(h * (1 + total)) + 'px';
-    var wantSmall = w <= NARROW, first = !img.length;
-    if (wantSmall !== small || first) { small = wantSmall; res = small ? 720 : 1080; start(); }
+    film.style.setProperty('--hh', hh + 'px'); film.style.setProperty('--s', size + 'px'); film.style.height = Math.round(h * (1 + total)) + 'px';
+    var wantSmall = w <= NARROW;
+    if (wantSmall !== small || !started) { small = wantSmall; res = small ? 720 : 1080; started = true; start(); }
     var r = Math.min(2, window.devicePixelRatio || 1); cv.width = cv.height = Math.min(res, Math.round(size * r)); cx.imageSmoothingQuality = 'high'; last = -1; kick();
   }
   window.addEventListener('scroll', kick, { passive: true });
-  var rw = 0; new ResizeObserver(function () { if (film.clientWidth !== rw || !rw) { rw = film.clientWidth; fit(); } }).observe(film);
-  window.addEventListener('resize', function () { clearTimeout(window.__rolFit); window.__rolFit = setTimeout(fit, 120); });
+  new ResizeObserver(fit).observe(film);
+  window.addEventListener('resize', fit);
   fit();
-  window.__film = { total: function () { return total; }, seg: seg, frames: names.length, state: function () { return { cur: cur, goal: goal, last: last, h: h, size: size, small: small, loaded: img.filter(function (m) { return m && m.ok; }).length }; } };
+  window.__film = { total: function () { return total; }, seg: seg, frames: names.length, state: function () { return { cur: cur, goal: goal, last: last, h: h, size: size, small: small, loaded: blob.filter(Boolean).length, decoded: Object.keys(bmp).length }; } };
 })();

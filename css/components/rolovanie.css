@@ -212,7 +212,7 @@
   .rol__big,
   .rol__title {
     padding: 0 var(--side);
-    font-size: min(22cqw, 120px, calc(var(--h) * 0.142));
+    font-size: min(18.6cqw, 110px, calc(var(--h) * 0.142));
     letter-spacing: -0.06em;
     line-height: 1;
     text-align: center;

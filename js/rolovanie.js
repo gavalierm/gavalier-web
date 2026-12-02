@@ -1,6 +1,6 @@
 /**
  * Rolovanie — úvod: postava sa prezlieka do profesií (Weby, IT siete, AI agenti, Eventy).
- * Texty sa rolujú so stránkou. Keď sa nadpis ďalšej profesie priblíži k hornej časti, prechod sa spustí
+ * Text profesie drží na mieste, ďalší ho zospodu vytlačí; vtedy sa prechod spustí
  * a sám sa prehrá rovnomernou rýchlosťou (späť rovnako). Pri prefers-reduced-motion sa ukazujú iba zastávky.
  * Snímky sú v assets/rolovanie/ (1080 px) a assets/rolovanie/m/ (720 px, úzke okno).
  * Na zastávke sa cez plátno ukáže ostrá fotka foto-<n>.webp (1800 px, úzke okno 1200 px), zarovnaná so snímkami na pixel.
@@ -9,7 +9,7 @@
   'use strict';
   var film = document.querySelector('.rol');
   if (!film) return;
-  var LEN = [64, 85, 68, 53], CLIPS = 'ABCD', EDGE = [[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.17,0.42,0.83,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.73,0.44,0.13,0,0,0,0,0,0]], FPS = 60, TRIGGER = 0.4, NARROW = 820;
+  var LEN = [64, 85, 68, 53], CLIPS = 'ABCD', EDGE = [[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.17,0.42,0.83,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.73,0.44,0.13,0,0,0,0,0,0]], FPS = 60, NARROW = 820;
   var cv = film.querySelector('.rol__canvas'), cx = cv.getContext('2d');
   var pic = film.querySelector('.rol__pic'), hdr = document.getElementById('siteHeader');
   var steps = [].slice.call(film.querySelectorAll('.rol__step'));
@@ -114,10 +114,14 @@
     var f = fade[n];
     if (f !== lastF) { lastF = f; pic.style.setProperty('--fade', f.toFixed(3)); }
   }
-  // Zastávka podľa toho, ktorý krok textu už vyrolloval dosť vysoko
+  // Zastávka sa mení vo chvíli, keď text ďalšej profesie začne vytláčať predchádzajúci
+  var at = [];
+  function measure() {
+    at = steps.map(function (el) { return el.offsetTop + parseFloat(getComputedStyle(el).paddingTop) + parseFloat(getComputedStyle(el.firstElementChild).paddingTop); });
+  }
   function read() {
     var y = (hdr ? hdr.offsetHeight : 52) - film.getBoundingClientRect().top, k = 0, n;
-    for (n = 1; n < steps.length; n++) if (y >= steps[n].offsetTop - h * (w > NARROW ? 0.05 : TRIGGER)) k = n;
+    for (n = 1; n < steps.length; n++) if (y >= at[n] - h * (w > NARROW ? 0.75 : 0.45)) k = n;
     goal = stops[k];
   }
   function tick(now) {
@@ -139,6 +143,7 @@
     // telefón: obraz od okraja po okraj; širšie úzke okno (tablet na výšku) nechá miesto textu
     size = Math.round(w > NARROW ? Math.min(h, w * 0.64) : w <= 600 ? w : Math.min(w, h * 0.7));
     film.style.setProperty('--hh', hh + 'px'); film.style.setProperty('--s', size + 'px'); film.style.setProperty('--h', h + 'px');
+    measure();
     var wantSmall = w <= NARROW;
     if (wantSmall !== small || !started) { small = wantSmall; res = small ? 720 : 1080; started = true; start(); }
     var r = Math.min(2, window.devicePixelRatio || 1); cv.width = cv.height = Math.min(res, Math.round(size * r)); cx.imageSmoothingQuality = 'high'; last = -1; kick();

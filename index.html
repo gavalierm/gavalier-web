@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-theme="light">
+<html class="rol-over" lang="sk" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLJ2TNK3"></script>
@@ -66,6 +66,7 @@
   <link rel="stylesheet" href="css/base.css?v=20260514">
   <link rel="stylesheet" href="css/layout.css?v=20260514">
   <link rel="stylesheet" href="css/components/hero.css?v=20261124a">
+  <link rel="stylesheet" href="css/components/rolovanie.css?v=20261203o">
   <link rel="stylesheet" href="css/components/code-layers.css?v=20261114">
   <link rel="stylesheet" href="css/components/button.css?v=20260514">
   <link rel="stylesheet" href="css/components/card-unified.css?v=20260514">
@@ -526,38 +527,34 @@
   <!-- Main Content -->
   <main>
 
-    <!-- Hero -->
-    <section class="section hero" id="hero">
-
-      <div class="hero__top">
-
-        <picture>
-          <source type="image/avif" srcset="assets/gavo_edited-600.avif 600w, assets/gavo_edited-1144.avif 1144w" sizes="(max-width: 768px) 300px, 480px">
-          <source type="image/webp" srcset="assets/gavo_edited-600.webp 600w, assets/gavo_edited-1144.webp 1144w" sizes="(max-width: 768px) 300px, 480px">
-          <img src="assets/gavo_edited-1144.webp" alt="" class="hero__portrait" aria-hidden="true" width="1144" height="1086" loading="eager" fetchpriority="high">
-        </picture>
-        <div class="container">
-          <p class="hero__byline">Marcel Gavalier</p>
-          <h1 class="hero__title"><span class="hero__line">Váš človek na</span> <br><span class="hero__line headline-mark">IT a AI.</span></h1>
+    <!-- Úvod: postava sa pri rolovaní prezlieka do profesií (js/rolovanie.js) -->
+    <section class="rol" id="hero" aria-label="Čo robím">
+      <div class="rol__stage">
+        <div class="rol__pic">
+          <canvas class="rol__canvas" role="img" aria-label="Marcel Gavalier sa pri rolovaní prezlieka do jednotlivých profesií"></canvas>
         </div>
       </div>
-
-      <div class="hero__bottom">
-        <div class="container">
-          <p class="hero__lede">
-            Dobrý deň, som Marcel.
-            <br><br>
-            <strong>Riešim problémy,</strong> nie zákazky.
-            <br><br>
-            <strong>Najrýchlejšia cesta je zavolať</strong>. Poviem vám rovno, či to viem vyriešiť a čo to bude stáť.
-          </p>
-          <div class="section-nav hero__actions">
-            <a href="tel:+421915697915" class="link-arrow">+421 915 697 915</a>
-            <a href="#sluzby" class="link-arrow">Čo viem riešiť</a>
+      <div class="rol__steps">
+        <div class="rol__step">
+          <div class="rol__cap">
+            <h1 class="rol__title">Váš človek<br>na IT a AI.</h1>
+            <p class="rol__text">Poviem vám rovno, či to viem vyriešiť a čo to bude stáť.</p>
+            <a class="rol__btn" href="tel:+421915697915">+421 915 697 915 <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a>
           </div>
         </div>
+        <div class="rol__step">
+          <div class="rol__cap"><h2 class="rol__big">Weby</h2><p class="rol__text">Tvorba webu na mieru a SEO pre Google aj AI</p></div>
+        </div>
+        <div class="rol__step">
+          <div class="rol__cap"><h2 class="rol__big">IT siete</h2><p class="rol__text">Siete a bezpečnosť. Preverení partneri, jeden kontakt</p></div>
+        </div>
+        <div class="rol__step">
+          <div class="rol__cap"><h2 class="rol__big">AI agenti</h2><p class="rol__text">Poradenstvo, automatizácia procesov a AI agenti pre firmy</p></div>
+        </div>
+        <div class="rol__step">
+          <div class="rol__cap"><h2 class="rol__big">Eventy</h2><p class="rol__text">Zvuk, video a live streaming na podujatia</p></div>
+        </div>
       </div>
-
     </section>
 
     <!-- Čo viem riešiť — rozcestník na stránky služieb -->
@@ -1172,6 +1169,7 @@
   <script src="js/site-header.js?v=20261124a" defer></script>
   <script src="js/site-nav.js?v=20261123b" defer></script>
   <script src="js/code-layers.js?v=20261124a" defer></script>
+  <script src="js/rolovanie.js?v=20261203o" defer></script>
 
 </body>
 </html>

@@ -208,34 +208,47 @@
     max-width: none;
     transform: none;
   }
-  .rol__big {
+  /* úvodný slogan aj názvy profesií: jedna veľkosť, na stred */
+  .rol__big,
+  .rol__title {
     padding: 0 var(--side);
-    font-size: min(22cqw, 120px);
+    font-size: min(22cqw, 120px, calc(var(--h) * 0.142));
+    letter-spacing: -0.06em;
+    line-height: 1;
+    text-align: center;
   }
   .rol__cap {
     padding: 0 var(--side);
+    text-align: center;
   }
   /* popis patrí tesne k nadpisu a spolu s ním zachádza za postavu */
   .rol__art + .rol__cap {
     z-index: 1;
     margin-top: 9px;
   }
-  /* úvod: slogan na stred, telefón pred postavou v oblasti brucha */
+  /* úvod: slogan za postavou ako ostatné nadpisy, telefón pred ňou v oblasti brucha */
   .rol__step:first-child .rol__cap {
     position: absolute;
+    z-index: auto;
     inset: 0;
-    padding: 20px var(--side) 0;
-    text-align: center;
+    padding: 20px 0 0;
+  }
+  .rol__step:first-child .rol__title,
+  .rol__step:first-child .rol__text {
+    position: relative;
+    z-index: 1;
+  }
+  .rol__step:first-child .rol__text {
+    margin-top: 9px;
+    padding: 0 var(--side);
   }
   .rol__step:first-child .rol__btn {
     position: absolute;
+    z-index: 3;
     left: 50%;
     top: calc(var(--h) - var(--s, 100cqw) * 0.25);
     margin: 0;
     translate: -50% -50%;
-  }
-  .rol__title {
-    font-size: clamp(46px, 13cqw, 84px);
   }
   .rol__text {
     margin-top: 14px;
@@ -245,8 +258,7 @@
 /* nízky telefón: menší úvodný text, aby nezakryl tvár */
 @media (max-width: 600px) and (max-height: 700px) {
   .rol .rol__step { padding-top: 16px; }
-  .rol .rol__title { font-size: 40px; }
-  .rol .rol__text { margin-top: 12px; font-size: 17px; }
+  .rol .rol__text { margin-top: 9px; font-size: 17px; }
   .rol .rol__cap > .rol__text:first-child { margin-top: 0; }
   .rol .rol__btn { height: 48px; }
   .rol .rol__btn i { width: 34px; height: 34px; }

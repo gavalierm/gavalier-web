@@ -88,7 +88,7 @@
   // Zastávka podľa toho, ktorý krok textu už vyrolloval dosť vysoko
   function read() {
     var y = (hdr ? hdr.offsetHeight : 52) - film.getBoundingClientRect().top, k = 0, n;
-    for (n = 1; n < steps.length; n++) if (y >= steps[n].offsetTop - h * TRIGGER) k = n;
+    for (n = 1; n < steps.length; n++) if (y >= steps[n].offsetTop - h * (w > NARROW ? 0.05 : TRIGGER)) k = n;
     goal = stops[k];
   }
   function tick(now) {

@@ -142,6 +142,10 @@
   color: #fff;
 }
 
+a.testimonials__card--cta {
+  text-decoration: none;
+}
+
 .testimonials__card--cta .testimonials__meta {
   border-top-color: rgba(255, 255, 255, 0.3);
 }

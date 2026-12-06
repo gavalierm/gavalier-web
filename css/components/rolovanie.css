@@ -5,8 +5,12 @@
 
 .rol {
   --blue: #1881fa;
-  --hh: 3.25rem;
+  /* Predvolené hodnoty sa rovnajú tým, ktoré vypočíta skript (fit v js/rolovanie.js);
+     inak sa úvod po spustení skriptu posunie (CLS). --hh = výška hlavičky (--sn-h + 1px okraj). */
+  --hh: calc(3.25rem + 1px);
   --h: calc(100vh - var(--hh));
+  --h: max(460px, calc(100svh - var(--hh)));
+  --s: min(100cqw, calc(var(--h) * 0.7));
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --side: clamp(20px, 4.4cqw, 64px);
   display: grid;
@@ -17,6 +21,18 @@
   overflow: clip;
   background: var(--blue);
   color: #fff;
+}
+
+@media (max-width: 600px) {
+  .rol { --s: 100cqw; }
+}
+
+@media (min-width: 821px) {
+  .rol { --s: min(var(--h), 64cqw); }
+}
+
+@media (min-width: 1024px) {
+  .rol { --hh: calc(4rem + 1px); }
 }
 
 /* Scéna s postavou stojí; texty v .rol__steps sa rolujú so stránkou v tej istej bunke mriežky.

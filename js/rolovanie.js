@@ -48,8 +48,9 @@
     hide = setTimeout(function () { cv.classList.add('is-off'); }, 220); // plátno zmizne až pod hotovou fotkou
   }
   function settle() { if (cur === goal) still_(stops.indexOf(goal)); }
-  function loadPhotos() {
+  function loadPhotos(all) {
     photos.forEach(function (im, k) {
+      if (!all !== !k) return; // najprv iba prvá fotka (LCP, prednačítaná v index.html), ostatné s ďalšími snímkami
       im.onload = function () { if (!busy) settle(); };
       im.src = 'assets/rolovanie/' + (small ? 'm/' : '') + 'foto-' + k + '.webp';
     });
@@ -100,12 +101,27 @@
     var i, k; for (k in bmp) bmp[k].close();
     gen++; blob = []; bmp = []; asked = []; decoding = {}; nDec = 0; queue = []; active = 0; last = -1;
     still_(-1); loadPhotos();
-    load(0); for (i = 0; i < names.length; i += 8) load(i);
+    load(0);
+    if (warm) frames();
+  }
+  // Ostatné snímky (spolu asi 10 MB na mobile, 19 MB na počítači) až po prvom rolovaní či dotyku,
+  // aby nesúperili s fotkou zastávky (LCP) a návštevník, ktorý neroluje, ich nesťahoval
+  var warm = false;
+  function frames() {
+    var i;
+    loadPhotos(true);
+    for (i = 0; i < names.length; i += 8) load(i);
     ends.forEach(function (e) { load(e); });
     if (saveData) return;
     for (i = 0; i < names.length; i++) if (!asked[i]) queue.push(i);
     pump();
   }
+  function wake() {
+    if (warm) return;
+    warm = true; frames();
+    ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (t) { window.removeEventListener(t, wake, true); });
+  }
+  ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (t) { window.addEventListener(t, wake, { capture: true, passive: true }); });
   function near(i) { var k; if (bmp[i]) return i; for (k = 1; k < names.length; k++) { if (bmp[i - k]) return i - k; if (bmp[i + k]) return i + k; } return -1; }
   function draw(i) {
     var n = near(i); if (n < 0 || n === last) return; last = n;
@@ -160,5 +176,6 @@
   new ResizeObserver(fit).observe(film);
   window.addEventListener('resize', fit);
   fit();
-  window.__film = { stops: stops, steps: steps, state: function () { return { cur: cur, goal: goal, last: last, h: h, size: size, loaded: blob.filter(Boolean).length, photo: shown }; } };
+  if (window.scrollY > 0) wake(); // otvorené s kotvou nižšie na stránke
+  window.__film = { stops: stops, steps: steps, state: function () { return { cur: cur, goal: goal, last: last, h: h, size: size, loaded: blob.filter(Boolean).length, warm: warm, photo: shown }; } };
 })();

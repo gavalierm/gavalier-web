@@ -1,7 +1,8 @@
 /**
  * Súhlas s cookies: Google Tag Manager (a s ním Google Analytics) sa načíta až po súhlase.
  * Bez voľby sa ukáže lišta dole; voľba sa pamätá v localStorage (gavalier-suhlas: ano | nie).
- * Pätička dostane tlačidlo „Nastavenia cookies“ (otvorí lištu znova) a odkaz na /ochrana-osobnych-udajov/.
+ * Vpravo dole vedľa šípky „Hore“ (.back-to-top) je okrúhle tlačidlo „Nastavenia cookies“: ukáže sa spolu so šípkou
+ * a otvorí lištu znova; lišta odkazuje na /ochrana-osobnych-udajov/. Pätička ostáva bez neho, aby nebralo pozornosť CTA.
  * Google Consent Mode: predvolene všetko zamietnuté, po súhlase iba analytics_storage (web nemá reklamy).
  * Lišta je pevne dole (neposúva obsah, CLS) a s malým textom, aby sa nestala prvkom LCP.
  */
@@ -46,7 +47,7 @@
     if (v === 'ano') load(); else stop();
     close();
   }
-  function close() { if (bar) { bar.remove(); bar = null; } }
+  function close() { if (bar) { bar.remove(); bar = null; } place(); }
 
   var CSS = '' +
     '.suhlas{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:560px;margin:0 auto;box-sizing:border-box;' +
@@ -57,13 +58,16 @@
     '.suhlas__btns{display:flex;gap:8px;flex-wrap:wrap}' +
     '.suhlas__btn{flex:1 1 120px;min-height:40px;padding:8px 14px;border:1px solid currentColor;border-radius:999px;cursor:pointer;' +
     'font-weight:600;font-size:14px;line-height:1;font-family:inherit;background:var(--theme-text-primary,var(--ink,#0a0a0a));color:var(--theme-bg,var(--bg,#fff))}' +
-    '.suhlas__btn:focus-visible,.suhlas-tlacidlo:focus-visible,.suhlas-odkaz:focus-visible{outline:2px solid var(--accent-ink,var(--color-primary,#007aff));outline-offset:2px}' +
-    '.suhlas-paticka{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:24px 0 0}' +
-    '.suhlas-tlacidlo{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 18px 8px 14px;border:1.5px solid var(--theme-text-primary,var(--ink,#0a0a0a));border-radius:999px;' +
-    'background:transparent;color:var(--theme-text-primary,var(--ink,#0a0a0a));font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;transition:background-color .2s ease,color .2s ease}' +
-    '.suhlas-tlacidlo:hover{background:var(--theme-text-primary,var(--ink,#0a0a0a));color:var(--theme-bg,var(--bg,#fff))}' +
-    '.suhlas-tlacidlo svg{width:18px;height:18px;flex:none}' +
-    '.suhlas-odkaz{color:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px}';
+    '.suhlas__btn:focus-visible{outline:2px solid var(--accent-ink,var(--color-primary,#007aff));outline-offset:2px}' +
+    /* rovnaký vzhľad a správanie ako a.back-to-top v utilities.css; s ňou stojí vľavo od nej */
+    '.suhlas-plav{position:fixed;bottom:var(--space-7,2rem);right:var(--space-7,2rem);z-index:1000;width:48px;height:48px;padding:0;border:0;border-radius:999px;' +
+    'background:var(--theme-text-primary,var(--ink,#0a0a0a));color:var(--theme-bg,var(--bg,#fff));display:flex;align-items:center;justify-content:center;cursor:pointer;' +
+    'opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .15s ease,visibility .15s ease,transform .15s ease;-webkit-tap-highlight-color:transparent}' +
+    '.suhlas-plav--vedla{right:calc(var(--space-7,2rem) + 60px)}' +
+    '.suhlas-plav.show{opacity:1;visibility:visible;transform:translateY(0)}' +
+    '@media (hover:hover) and (pointer:fine){.suhlas-plav.show:hover{transform:translateY(-3px);opacity:.9}}' +
+    '.suhlas-plav:focus-visible{outline:2px solid var(--theme-text-primary,var(--ink,#0a0a0a));outline-offset:4px}' +
+    '.suhlas-plav svg{width:22px;height:22px}';
 
   function style() {
     if (document.getElementById('suhlas-css')) return;
@@ -87,20 +91,28 @@
     });
     document.body.appendChild(bar);
   }
-  function footerLink() {
-    var foot = document.querySelector('.site-footer .container');
-    if (!foot) return;
+  // Okrúhle tlačidlo vpravo dole: ukáže sa po zrolovaní (rovnaký prah ako šípka „Hore“), skryté, kým je lišta otvorená
+  var btn = null, limit = window.innerWidth <= 768 ? 200 : 400;
+  function place() {
+    if (!btn) return;
+    btn.classList.toggle('show', !bar && (window.scrollY || window.pageYOffset) > limit);
+  }
+  function floatBtn() {
     style();
-    var p = document.createElement('p');
-    p.className = 'suhlas-paticka';
-    p.innerHTML = '<button type="button" class="suhlas-tlacidlo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2.5 2.5z"/><circle cx="8.5" cy="10.5" r="1" fill="currentColor"/><circle cx="12.5" cy="15.5" r="1" fill="currentColor"/><circle cx="16.5" cy="13.5" r=".8" fill="currentColor"/></svg>Nastavenia cookies</button>' +
-      '<a class="suhlas-odkaz" href="/ochrana-osobnych-udajov/">Ochrana osobných údajov</a>';
-    p.firstChild.addEventListener('click', open);
-    foot.appendChild(p);
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'suhlas-plav' + (document.querySelector('.back-to-top') ? ' suhlas-plav--vedla' : '');
+    btn.setAttribute('aria-label', 'Nastavenia cookies');
+    btn.title = 'Nastavenia cookies';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2.5 2.5z"/><circle cx="8.5" cy="10.5" r="1" fill="currentColor"/><circle cx="12.5" cy="15.5" r="1" fill="currentColor"/><circle cx="16.5" cy="13.5" r=".8" fill="currentColor"/></svg>';
+    btn.addEventListener('click', function () { open(); place(); });
+    document.body.appendChild(btn);
+    window.addEventListener('scroll', place, { passive: true });
+    place();
   }
 
   var v = read();
   if (v === 'ano') load();
-  function ready() { footerLink(); if (v !== 'ano' && v !== 'nie') open(); }
+  function ready() { floatBtn(); if (v !== 'ano' && v !== 'nie') open(); place(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
 })();

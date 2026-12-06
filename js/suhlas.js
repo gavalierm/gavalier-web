@@ -29,7 +29,9 @@
   // Po odvolaní súhlasu: zastaviť meranie a zmazať cookies Google Analytics (_ga, _ga_*)
   function stop() {
     gtag('consent', 'update', { analytics_storage: 'denied' });
-    var host = location.hostname, domains = ['', host, '.' + host, '.' + host.replace(/^www\./, '')];
+    // GA zapisuje cookie na najvyššiu doménu, ktorú smie (www.gavalier.sk → .gavalier.sk), preto všetky nadradené
+    var parts = location.hostname.split('.'), domains = [''], i;
+    for (i = 0; i < parts.length - 1; i++) domains.push('.' + parts.slice(i).join('.'));
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
       if (!/^_ga/.test(name)) return;

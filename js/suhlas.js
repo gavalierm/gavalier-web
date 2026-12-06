@@ -1,7 +1,7 @@
 /**
  * Súhlas s cookies: Google Tag Manager (a s ním Google Analytics) sa načíta až po súhlase.
  * Bez voľby sa ukáže lišta dole; voľba sa pamätá v localStorage (gavalier-suhlas: ano | nie).
- * Pätička dostane tlačidlo „Nastavenia cookies“, ktoré lištu otvorí znova.
+ * Pätička dostane tlačidlo „Nastavenia cookies“ (otvorí lištu znova) a odkaz na /ochrana-osobnych-udajov/.
  * Google Consent Mode: predvolene všetko zamietnuté, po súhlase iba analytics_storage (web nemá reklamy).
  * Lišta je pevne dole (neposúva obsah, CLS) a s malým textom, aby sa nestala prvkom LCP.
  */
@@ -53,7 +53,7 @@
     'padding:12px 14px;border:1px solid var(--theme-border-color-strong,var(--line-strong,rgba(0,0,0,.3)));border-radius:12px;' +
     'background:var(--theme-bg,var(--bg,#fff));color:var(--theme-text-primary,var(--ink,#0a0a0a));' +
     'box-shadow:0 4px 24px rgba(0,0,0,.18);font:400 14px/1.45 var(--font-primary,var(--sans,Manrope,-apple-system,"Segoe UI",Roboto,sans-serif))}' +
-    '.suhlas p{margin:0 0 10px}' +
+    '.suhlas p{margin:0 0 10px}.suhlas a{color:inherit;text-decoration:underline}' +
     '.suhlas__btns{display:flex;gap:8px;flex-wrap:wrap}' +
     '.suhlas__btn{flex:1 1 120px;min-height:40px;padding:8px 14px;border:1px solid currentColor;border-radius:999px;cursor:pointer;' +
     'font-weight:600;font-size:14px;line-height:1;font-family:inherit;background:var(--theme-text-primary,var(--ink,#0a0a0a));color:var(--theme-bg,var(--bg,#fff))}' +
@@ -74,7 +74,7 @@
     bar.className = 'suhlas';
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Súhlas s cookies');
-    bar.innerHTML = '<p>Používam cookies Google Analytics, aby som videl, ktoré stránky ľudia čítajú. Bez vášho súhlasu ich nespustím.</p>' +
+    bar.innerHTML = '<p>Používam cookies Google Analytics, aby som videl, ktoré stránky ľudia čítajú. Bez vášho súhlasu ich nespustím. <a href="/ochrana-osobnych-udajov/">Ochrana údajov</a></p>' +
       '<div class="suhlas__btns"><button type="button" class="suhlas__btn" data-v="ano">Súhlasím</button>' +
       '<button type="button" class="suhlas__btn" data-v="nie">Nesúhlasím</button></div>';
     bar.addEventListener('click', function (e) {
@@ -89,7 +89,7 @@
     style();
     var p = document.createElement('p');
     p.className = 'suhlas-paticka';
-    p.innerHTML = '<button type="button" class="suhlas-odkaz">Nastavenia cookies</button>';
+    p.innerHTML = '<button type="button" class="suhlas-odkaz">Nastavenia cookies</button> · <a class="suhlas-odkaz" href="/ochrana-osobnych-udajov/">Ochrana osobných údajov</a>';
     p.firstChild.addEventListener('click', open);
     foot.appendChild(p);
   }

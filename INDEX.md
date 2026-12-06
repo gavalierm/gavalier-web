@@ -6,6 +6,7 @@ Súbory v zdroje/, temy/ a vystupy/, ktoré sleduje git. Generuje ho workflow pr
 | --- | --- | --- | --- | --- |
 | vystupy/dokumenty/2026-08-18-problem-first-copy-design.md | Prepis obsahu gavalier.sk — web, ktorý potvrdzuje odporúčanie |  |  |  |
 | vystupy/dokumenty/kurzor-efekty/mockupy.html |  |  |  |  |
+| vystupy/dokumenty/navrh-audit-rychlosti.html |  |  |  |  |
 | vystupy/dokumenty/otvorene-texty.md | Otvorené doplnenia textov (dôvody, prečo nie sú v HTML komentároch) |  |  |  |
 | vystupy/dokumenty/seo/audit-2026-11-13/ACTION-PLAN.md | Akčný plán SEO gavalier.sk – 2026-11-13 |  |  |  |
 | vystupy/dokumenty/seo/audit-2026-11-13/FULL-AUDIT-REPORT.md | SEO audit gavalier.sk – 2026-11-13 |  |  |  |

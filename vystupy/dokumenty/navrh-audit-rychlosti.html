@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rýchlosť gavalier.sk</title>
+<style>
+:root { --bg:#ffffff; --fg:#1a1a1a; --line:#8a8a8a; --head:#eef1f5; --warn-bg:#fff4e0; --warn-fg:#6b3a00; --link:#0b57b8; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#16181c; --fg:#ececec; --line:#7a7f88; --head:#23272e; --warn-bg:#3a2a10; --warn-fg:#ffd9a0; --link:#8cc2ff; }
+}
+body { margin:0; padding:4px 0; background:var(--bg); color:var(--fg); font:13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1 { font-size:22px; margin:0 0 6px; }
+p { max-width:75ch; margin:6px 0; }
+a { color:var(--link); }
+.fix { background:var(--warn-bg); color:var(--warn-fg); }
+.decide { background:var(--warn-bg); color:var(--warn-fg); padding:8px 12px; border-left:4px solid var(--warn-fg); margin:10px 0 14px; font-weight:600; }
+.wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th, td { border:1px solid var(--line); padding:5px 6px; vertical-align:top; text-align:left; }
+th { background:var(--head); }
+td:first-child { font-weight:600; }
+h2 { font-size:18px; margin:22px 0 6px; }
+.flow { display:flex; flex-wrap:wrap; gap:6px; align-items:stretch; margin:8px 0; }
+.step { border:1px solid var(--line); border-radius:6px; padding:6px 8px; background:var(--head); flex:1 1 150px; }
+.arrow { align-self:center; font-weight:700; }
+.rec { background:var(--warn-bg); color:var(--warn-fg); font-weight:600; }
+ul { margin:6px 0; padding-left:20px; max-width:75ch; }
+</style>
+</head>
+<body>
+<h1>Rýchlosť <a href="https://www.gavalier.sk/">gavalier.sk</a>: čo treba riešiť</h1>
+<p>Audit 6. 12. 2026. Nasadené na ostrý web 6. 12.: oprava úvodu, lišta súhlasu (Google Analytics až po súhlase), stránka Ochrana osobných údajov a počítadlo Cloudflare bez cookies. Tabuľka ukazuje, čo ostáva.</p>
+<div class="decide">⚠ Nič nerozhodovať. Pozornosť: text stránky <a href="https://www.gavalier.sk/ochrana-osobnych-udajov/">Ochrana osobných údajov</a> som napísal ja; mal by ho skontrolovať právnik. Riadok 2 čaká na dáta.</div>
+<div class="wrap">
+<table>
+<thead>
+<tr><th>#</th><th>Vec</th><th>Problém (čísla)</th><th>Istota a ako zmerané</th><th>Čo s tým</th><th>Riziko zmeny</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Úvod: LCP na mobile v PSI</td><td>Ostrý web po všetkých zmenách: PSI mobil 94, LCP 3,0 s (3 merania; na začiatku 64–67 a 14,9–21,7 s). Dobrá hodnota je do 2,5 s. Počítač PSI 100, LCP 0,8 s. Vlastné meranie mobil 4G: LCP 1,8 s, 0,2 MB.</td><td>Overené meraním po nasadení 6. 12. Zlepšenie od 4,4 s prišlo z toho, že GTM sa bez súhlasu nesťahuje. Neskúšané: písmo na vlastnej doméne.</td><td>Nechať tak, kým Cloudflare neukáže reálne LCP (riadok 2).</td><td>Žiadne.</td></tr><tr><td>2</td><td>Reálne dáta o rýchlosti</td><td>Google (CrUX) dáta nemá: web má málo návštev. Od 6. 12. ich zbiera Cloudflare Web Analytics bez cookies (reálne LCP, INP, CLS).</td><td class="fix">Nasadené 6. 12., čakáme na dáta. Overené: na ostrom webe odíde meranie do Cloudflare bez súhlasu a bez cookies. Či sa dáta zobrazia v prehľade Cloudflare, neoverené.</td><td>13. 12. o 9:00 si od Rona vyžiadam čísla za 7 dní a doplním ich sem (naplánované).</td><td>CLS meria Cloudflare iba v Chromiu.</td></tr><tr><td>3</td><td>Cache snímok</td><td><code>/assets/rolovanie/*</code> nemá pravidlo v <code>_headers</code>: <code>max-age=0, must-revalidate</code>. Kto roluje znova pri ďalšej návšteve, overuje každú z 275 snímok na serveri.</td><td>Overené: <code>curl -I</code> na snímku a fotku.</td><td>Pridať pravidlo do <code>_headers</code> (30 dní ako <code>/assets/images/*</code>).</td><td>Snímka zmenená pod rovnakým názvom sa ukáže až o 30 dní; pri zmene premenovať.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Merania v pracovných súboroch témy: <code>psi-*.json</code> (40 behov PSI), <code>real.py</code> (meranie v Chromiu).</p>
+</body>
+</html>

@@ -30,16 +30,13 @@
   });
 
   // Ostré fotky zastávok ležia presne na plátne; počas prechodu sú skryté
-  // Prvá fotka je v index.html (prvok LCP, viditeľný bez skriptu a vyberá si veľkosť cez srcset); ostatné vytvorí skript
-  var first = pic.querySelector('.rol__still');
-  var photos = stops.map(function (_, k) {
-    if (!k && first) return first;
+  var photos = stops.map(function () {
     var im = document.createElement('img');
     im.className = 'rol__canvas rol__still'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async';
     pic.appendChild(im);
     return im;
   });
-  var shown = first && first.classList.contains('is-on') ? 0 : -1, hide = 0, fresh = true;
+  var shown = -1, hide = 0;
   function still_(k) {
     if (k === shown) return;
     clearTimeout(hide);
@@ -53,9 +50,8 @@
   function settle() { if (cur === goal) still_(stops.indexOf(goal)); }
   function loadPhotos(all) {
     photos.forEach(function (im, k) {
-      if (!all !== !k) return; // najprv iba prvá fotka (LCP, je v index.html), ostatné s ďalšími snímkami
+      if (!all !== !k) return; // najprv iba prvá fotka (LCP, prednačítaná v index.html), ostatné s ďalšími snímkami
       im.onload = function () { if (!busy) settle(); };
-      if (im.srcset) return;
       im.src = 'assets/rolovanie/' + (small ? 'm/' : '') + 'foto-' + k + '.webp';
     });
   }
@@ -104,7 +100,7 @@
   function start() {
     var i, k; for (k in bmp) bmp[k].close();
     gen++; blob = []; bmp = []; asked = []; decoding = {}; nDec = 0; queue = []; active = 0; last = -1;
-    if (!fresh) still_(-1); fresh = false; loadPhotos();
+    still_(-1); loadPhotos();
     load(0);
     if (warm) frames();
   }

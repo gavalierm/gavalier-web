@@ -57,9 +57,13 @@
     '.suhlas__btns{display:flex;gap:8px;flex-wrap:wrap}' +
     '.suhlas__btn{flex:1 1 120px;min-height:40px;padding:8px 14px;border:1px solid currentColor;border-radius:999px;cursor:pointer;' +
     'font-weight:600;font-size:14px;line-height:1;font-family:inherit;background:var(--theme-text-primary,var(--ink,#0a0a0a));color:var(--theme-bg,var(--bg,#fff))}' +
-    '.suhlas__btn:focus-visible,.suhlas-odkaz:focus-visible{outline:2px solid var(--accent-ink,var(--color-primary,#007aff));outline-offset:2px}' +
-    '.suhlas-paticka{margin:16px 0 0}' +
-    '.suhlas-odkaz{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}';
+    '.suhlas__btn:focus-visible,.suhlas-tlacidlo:focus-visible,.suhlas-odkaz:focus-visible{outline:2px solid var(--accent-ink,var(--color-primary,#007aff));outline-offset:2px}' +
+    '.suhlas-paticka{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:24px 0 0}' +
+    '.suhlas-tlacidlo{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 18px 8px 14px;border:1.5px solid var(--theme-text-primary,var(--ink,#0a0a0a));border-radius:999px;' +
+    'background:transparent;color:var(--theme-text-primary,var(--ink,#0a0a0a));font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;transition:background-color .2s ease,color .2s ease}' +
+    '.suhlas-tlacidlo:hover{background:var(--theme-text-primary,var(--ink,#0a0a0a));color:var(--theme-bg,var(--bg,#fff))}' +
+    '.suhlas-tlacidlo svg{width:18px;height:18px;flex:none}' +
+    '.suhlas-odkaz{color:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px}';
 
   function style() {
     if (document.getElementById('suhlas-css')) return;
@@ -89,7 +93,8 @@
     style();
     var p = document.createElement('p');
     p.className = 'suhlas-paticka';
-    p.innerHTML = '<button type="button" class="suhlas-odkaz">Nastavenia cookies</button> · <a class="suhlas-odkaz" href="/ochrana-osobnych-udajov/">Ochrana osobných údajov</a>';
+    p.innerHTML = '<button type="button" class="suhlas-tlacidlo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2.5 2.5z"/><circle cx="8.5" cy="10.5" r="1" fill="currentColor"/><circle cx="12.5" cy="15.5" r="1" fill="currentColor"/><circle cx="16.5" cy="13.5" r=".8" fill="currentColor"/></svg>Nastavenia cookies</button>' +
+      '<a class="suhlas-odkaz" href="/ochrana-osobnych-udajov/">Ochrana osobných údajov</a>';
     p.firstChild.addEventListener('click', open);
     foot.appendChild(p);
   }

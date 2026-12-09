@@ -33,7 +33,7 @@
     ai:     { d: function (q, l, g, p, c) { return [p.left - c.w + 30, p.top + p.height * .3]; },
               m: function (q, l, g, p, c) { return [q.left + q.width * .5, q.top - 62]; } },
     siete:  { d: function (q, l, g, p, c) { return [q.right + 44, q.bottom + 6]; },
-              m: function (q, l, g, p, c) { return l.right + 56 + c.w < q.right + 20 ? [l.right + 56, (l.top + l.bottom) / 2 - c.h / 2] : [q.right - c.w, q.top - 62]; } }
+              m: function (q, l, g, p, c) { return [q.left + q.width * .72 - c.w / 2, q.top - 62]; } }
   };
 
   var items = areas.map(function (a, k) {

@@ -11,7 +11,22 @@
 
 .napady .section-lead { margin-bottom: 0; }
 
-.np-say { margin: 56px 0 0; }
+.np-say,
+.np-areas {
+  width: 100%;
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+@media (min-width: 768px) {
+  .np-say,
+  .np-areas { padding-left: var(--space-6); padding-right: var(--space-6); }
+}
+/* zarovnanie so .section-lead (layout.css) */
+
+.np-say { margin-top: 56px; }
 
 .np-bars { display: flex; gap: 6px; margin: 0 0 20px; }
 .np-bars button { width: 56px; padding: 12px 0; background: none; border: 0; cursor: pointer; }
@@ -62,7 +77,7 @@
 .np-cta svg { width: 20px; height: 20px; transition: transform .25s; }
 .np-cta:hover svg { transform: translateX(5px); }
 
-.np-areas { margin: 112px 0 0; }
+.np-areas { margin-top: 112px; }
 .np-areas p { margin: 0 0 20px; color: var(--theme-text-secondary); font-size: 17px; }
 .np-areas ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--theme-text-primary); }
 .np-areas li { margin: 0; }

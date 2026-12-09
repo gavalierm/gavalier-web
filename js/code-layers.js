@@ -14,15 +14,18 @@
 
   // spoločný kurzor a slučka
   const ptr = { x: -9999, y: -9999, t: -1e9 };
+  // slučka beží iba pri pohybe myši a chvíľu po ňom (dobehnutie efektov); na mobile a pri nečinnosti stojí
+  let until = 0, running = false;
+  const run = ms => { until = Math.max(until, performance.now() + ms); if (!running) { running = true; requestAnimationFrame(loop); } };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
-    ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = performance.now();
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = performance.now(); run(6000);
   }, { passive: true });
   // odchod z okna: kurzor zabudni celý (aj čas), inak by -9999 vošlo do náklonu hero ako obrovský uhol
-  document.documentElement.addEventListener('mouseleave', () => { ptr.x = ptr.y = -9999; ptr.t = -1e9; });
+  document.documentElement.addEventListener('mouseleave', () => { ptr.x = ptr.y = -9999; ptr.t = -1e9; run(2000); });
   const live = now => fine && now - ptr.t < 4000;
   const tickers = [];
-  const loop = now => { for (const f of tickers) f(now); requestAnimationFrame(loop); };
+  const loop = now => { for (const f of tickers) f(now); if (now < until) requestAnimationFrame(loop); else running = false; };
   const ease = (v, target, dt, tau, eps = .002) => (Math.abs(target - v) < eps ? target : v + (target - v) * (1 - Math.exp(-dt / tau)));
 
   // kód hero kreslený na canvas: text nie je v DOM, vyhľadávač ho nečíta ako obsah stránky
@@ -267,5 +270,5 @@
 
   layers3d();
   scramble();
-  requestAnimationFrame(loop);
+  run(1000);
 })();

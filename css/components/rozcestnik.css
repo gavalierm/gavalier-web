@@ -6,6 +6,7 @@
   --fg: var(--o-fg); --vy: var(--o-vy); --ac: var(--o-ac); --on: var(--o-on);
   background-color: var(--o-bg); background-image: var(--o-glow);
   display: block; position: relative; overflow: hidden; container-type: inline-size;
+  -webkit-user-select: none; user-select: none; /* pás je odkaz: dlhé podržanie na mobile neoznačí text */
 }
 /* farba textu pásu aj pod myšou: a:hover v base.css by texty prefarbil */
 a.oblast, a.oblast:hover { color: var(--fg); }

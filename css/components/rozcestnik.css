@@ -3,17 +3,15 @@
    Čip Zákazník a gumovú šípku k citátu kreslí js/rozcestnik.js. */
 
 .oblast {
-  --fg: #1C1C1E; --vy: var(--fg); --ac: #0051D5; --on: #fff;
+  --fg: var(--o-fg); --vy: var(--o-vy); --ac: var(--o-ac); --on: var(--o-on);
+  background-color: var(--o-bg); background-image: var(--o-glow);
   display: block; position: relative; overflow: hidden; container-type: inline-size;
+  -webkit-user-select: none; user-select: none; /* pás je odkaz: dlhé podržanie na mobile neoznačí text */
 }
 /* farba textu pásu aj pod myšou: a:hover v base.css by texty prefarbil */
 a.oblast, a.oblast:hover { color: var(--fg); }
 
-.oblast--weby   { --fg: #1C1C1E; --ac: #0051D5; --on: #fff; background: #EDEDF0; }
-.oblast--eventy { --fg: #fff; --vy: #D1D1D6; --ac: #F5C518; --on: #0A0A0B; background-color: #0A0A0B;
-                  background-image: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(255, 236, 170, .30), rgba(255, 236, 170, 0) 70%); }
-.oblast--ai     { --fg: #111; --ac: #111; --on: #fff; background: #fff; }
-.oblast--siete  { --fg: #fff; --vy: #D1D1D6; --ac: #3DBA5C; --on: #0A0A0B; background: #1D2125; }
+/* farby oblastí (.oblast--weby, --eventy, --ai, --siete) sú v variables.css, spoločné s podstránkou oblasti */
 
 .oblast__in {
   position: relative; max-width: 1360px; margin: 0 auto; min-height: 400px;

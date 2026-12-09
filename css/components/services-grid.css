@@ -100,7 +100,7 @@
 .svc__mark {
   padding: 0.02em 0.12em 0.04em;
   margin-left: -0.12em;
-  background: linear-gradient(#007AFF, #007AFF) no-repeat 0 0 / 0% 100%;
+  background: linear-gradient(var(--mark-bg), var(--mark-bg)) no-repeat 0 0 / 0% 100%;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
@@ -156,11 +156,11 @@
 @media (hover: hover) and (pointer: fine) {
   .svc__row:hover .svc__mark {
     background-size: 100% 100%;
-    color: #fff;
+    color: var(--mark-fg);
   }
 
   .svc__row:hover .svc__index {
-    color: #007AFF;
+    color: var(--mark-bg);
   }
 
   .svc__row:hover .svc__arrow {
@@ -170,28 +170,28 @@
   }
 
   .svc__item--cta .svc__row:hover {
-    background: #007AFF;
+    background: var(--mark-bg);
   }
 
   .svc__item--cta .svc__row:hover .svc__arrow {
     background: var(--theme-bg);
-    color: #007AFF;
+    color: var(--mark-bg);
   }
 }
 
 .svc__row:focus-visible {
-  outline: 2px solid #007AFF;
+  outline: 2px solid var(--mark-bg);
   outline-offset: -2px;
 }
 
 .svc__row:focus-visible .svc__mark {
   background-size: 100% 100%;
-  color: #fff;
+  color: var(--mark-fg);
 }
 
 /* dešifrované znaky na modrom boxe ostanú biele */
 .svc__row:hover .svc__mark .cl-ch.is-hot::after {
-  color: #fff;
+  color: var(--mark-fg);
 }
 
 @media (max-width: 639px) {

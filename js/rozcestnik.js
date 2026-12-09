@@ -7,7 +7,8 @@
  *   bez prekríženia iného riadku; krivka sa ohýba od citátu preč. Vnútorné body krivky sú pružiny (zaostávajú,
  *   prekmitnú, dokmitajú), natiahnutá guma je tenšia.
  * Výkon: rozmery sa merajú iba pri zmene veľkosti a výmene citátu (súradnice sú voči pásu, rolovanie ich nemení);
- * animácia beží iba pre pásy na obrazovke a zastaví sa, keď žiadny nie je vidieť.
+ * animácia beží iba pre pásy na obrazovke a zastaví sa, keď žiadny nie je vidieť; bez myši (mobil) čip nekmitá
+ * a animácia sa zastaví aj po ustálení šípky, aby počas rolovania nebrala výkon.
  */
 (function () {
   'use strict';
@@ -87,7 +88,7 @@
   function step(it, t) {
     var L = it.L, c = L.c, tx = L.rx, ty = L.ry;
     if (it.hover) { tx = clamp(it.cx, 8, L.w - c.w - 8); ty = clamp(it.cy, 8, L.h - c.h - 8); }
-    else if (!still) ty += Math.sin(t / 650 + it.phase) * 4;
+    else if (!still && fine) ty += Math.sin(t / 650 + it.phase) * 4;
     if (!it.ch) it.ch = { x: tx, y: ty, vx: 0, vy: 0 };
     if (still) { it.ch.x = tx; it.ch.y = ty; } else spring(it.ch, tx, ty, it.hover ? .2 : .06, it.hover ? .7 : .84);
     it.chip.style.transform = 'translate(' + f1(it.ch.x) + 'px,' + f1(it.ch.y) + 'px)';
@@ -105,19 +106,22 @@
     if (!it.c1) { it.c1 = { x: t1x, y: t1y, vx: 0, vy: 0 }; it.c2 = { x: t2x, y: t2y, vx: 0, vy: 0 }; }
     if (still) { it.c1.x = t1x; it.c1.y = t1y; it.c2.x = t2x; it.c2.y = t2y; }
     else { spring(it.c1, t1x, t1y, .09, .8); spring(it.c2, t2x, t2y, .05, .86); }
-    if (d < 10) { it.curve.setAttribute('d', ''); it.head.setAttribute('d', ''); return; }
+    var moving = it.hover || (fine && !still) || [it.ch, it.an, it.c1, it.c2].some(function (o) { return Math.abs(o.vx) + Math.abs(o.vy) > .02; })
+      || Math.abs(it.ch.x - tx) + Math.abs(it.ch.y - ty) > .5;
+    if (d < 10) { it.curve.setAttribute('d', ''); it.head.setAttribute('d', ''); return moving; }
     var w = f1(clamp(2.4 * Math.sqrt(L.rd / d), 1.6, 3.4));
     it.curve.style.strokeWidth = w; it.head.style.strokeWidth = w;
     it.curve.setAttribute('d', 'M' + f1(sx) + ' ' + f1(sy) + 'C' + f1(it.c1.x) + ' ' + f1(it.c1.y) + ' ' + f1(it.c2.x) + ' ' + f1(it.c2.y) + ' ' + f1(ex) + ' ' + f1(ey));
     var ux = ex - it.c2.x, uy = ey - it.c2.y, ul = Math.hypot(ux, uy) || 1, H = 11, cs = Math.cos(.5), sn = Math.sin(.5), ax = ux / ul, ay = uy / ul;
     it.head.setAttribute('d', 'M' + f1(ex - H * (ax * cs - ay * sn)) + ' ' + f1(ey - H * (ay * cs + ax * sn)) + 'L' + f1(ex) + ' ' + f1(ey) +
       'L' + f1(ex - H * (ax * cs + ay * sn)) + ' ' + f1(ey - H * (ay * cs - ax * sn)));
+    return moving;
   }
 
   var running = false;
   function frame(t) {
     var any = false;
-    items.forEach(function (it) { if (it.vis) { any = true; if (!it.L) measure(it); step(it, t); } });
+    items.forEach(function (it) { if (it.vis) { if (!it.L) measure(it); if (step(it, t)) any = true; } });
     running = any;
     if (any) requestAnimationFrame(frame);
   }
@@ -129,9 +133,9 @@
   }, { rootMargin: '100px 0px' });
   items.forEach(function (it) { io.observe(it.a); });
 
-  var ro = new ResizeObserver(function () { items.forEach(function (it) { it.L = null; }); });
+  var ro = new ResizeObserver(function () { items.forEach(function (it) { it.L = null; }); wake(); });
   items.forEach(function (it) { ro.observe(it.inn); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { items.forEach(function (it) { it.L = null; }); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { items.forEach(function (it) { it.L = null; }); wake(); });
 
   // striedanie nápadov; po výmene sa citát odmeria dvakrát: hneď a po dobehnutí prechodu (transform posúva riadky)
   items.forEach(function (it, k) {
@@ -143,7 +147,7 @@
         o.classList.remove('is-on'); o.classList.add('is-out');
         setTimeout(function () { o.classList.remove('is-out'); }, 700);
         it.says[it.i].classList.add('is-on');
-        it.L = null; setTimeout(function () { it.L = null; }, 1150);
+        it.L = null; wake(); setTimeout(function () { it.L = null; wake(); }, 1150);
       }, 5000);
     }, k * 1200);
   });

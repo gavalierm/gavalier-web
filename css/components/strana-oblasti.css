@@ -1,0 +1,57 @@
+/* Podstránka oblasti (D-0034): pokračuje v páse z hlavnej stránky.
+   <html class="strana strana--weby|eventy|ai|siete">: farby oblasti (variables.css, --o-*) prepíšu tému celej stránky
+   (pozadie, text, čiary, zvýraznenie, tlačidlá, hlavička aj päta); úvod .strana-hero má fotku a svetlo ako pás.
+   Prepínač témy na podstránke oblasti nie je: farba je súčasťou oblasti. */
+
+.strana,
+.strana body {
+  --theme-bg: var(--o-bg);
+  --theme-bg-secondary: color-mix(in srgb, var(--o-fg) 6%, var(--o-bg));
+  --theme-text-primary: var(--o-fg);
+  --theme-text-secondary: color-mix(in srgb, var(--o-fg) 80%, transparent);
+  --theme-text-muted: color-mix(in srgb, var(--o-fg) 58%, transparent);
+  --theme-border-color: color-mix(in srgb, var(--o-fg) 14%, transparent);
+  --theme-border-color-strong: color-mix(in srgb, var(--o-fg) 30%, transparent);
+  --color-text-primary: var(--o-fg);
+  --color-text-secondary: color-mix(in srgb, var(--o-fg) 70%, transparent);
+  --color-primary: var(--o-ac);
+  --color-primary-dark: var(--o-ac);
+  --color-primary-light: var(--o-ac);
+  --accent-ink: var(--o-ac);
+  --mark-bg: var(--o-ac);
+  --mark-fg: var(--o-on);
+  background-color: var(--o-bg);
+  color: var(--o-fg);
+}
+
+.strana .theme-btn { display: none; }
+
+/* tlačidlá v akcente oblasti */
+.strana .link-arrow,
+.strana .link-arrow:hover { background: var(--o-ac); color: var(--o-on); }
+
+/* úvod: rovnaká skladba ako pás na hlavnej stránke, väčší */
+.strana .page-main { padding-top: 0; }
+.strana-hero {
+  background-color: var(--o-bg); background-image: var(--o-glow);
+  overflow: hidden; container-type: inline-size;
+  border-bottom: 1px solid var(--theme-border-color);
+}
+.strana-hero__in {
+  position: relative; max-width: 1360px; margin: 0 auto; min-height: 560px;
+  padding-top: var(--sn-h, 3.25rem); /* pod pevnou hlavičkou */
+  display: grid; grid-template-columns: minmax(0, 1fr) 480px; align-items: end;
+}
+.strana-hero__txt { align-self: center; padding: 72px 48px 72px 64px; }
+.strana-hero .section-lead { margin: 0; }
+.strana-hero .section-lead__subhead { max-width: 36em; }
+.strana-hero__foto { display: block; width: 100%; height: auto; }
+/* AI agenti: roboty siahajú k pravému okraju okna ako na hlavnej stránke */
+.strana--ai .strana-hero__foto { margin-right: min(0px, calc((1360px - 100vw) / 2)); }
+
+@container (max-width: 820px) {
+  .strana-hero__in { grid-template-columns: 1fr; min-height: 0; }
+  .strana-hero__txt { padding: 40px 20px 8px; }
+  .strana-hero__foto { width: min(64%, 360px); justify-self: end; }
+  .strana--ai .strana-hero__foto { width: min(80%, 420px); margin-right: 0; }
+}

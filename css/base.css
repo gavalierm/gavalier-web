@@ -12,6 +12,7 @@
 /* ============ HTML & Body ============ */
 html {
   background: var(--theme-bg);
+  -webkit-tap-highlight-color: transparent; /* ťuknutie na mobile nezafarbí prvok (dedí sa) */
   scroll-behavior: smooth;
   scroll-padding-top: var(--space-10);
 }

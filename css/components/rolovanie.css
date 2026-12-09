@@ -21,6 +21,7 @@
   overflow: clip;
   background: var(--blue);
   color: #fff;
+  -webkit-user-select: none; user-select: none; /* dlhé podržanie na mobile neoznačí text ani obraz úvodu */
 }
 
 @media (max-width: 600px) {
@@ -43,9 +44,8 @@
   position: sticky;
   top: var(--hh);
   z-index: 2;
-  height: calc(100vh - var(--hh));
-  height: calc(100dvh - var(--hh)); /* práve viditeľná výška: obraz nikdy neskončí pod lištou prehliadača */
-  min-height: 460px;
+  /* stála výška (--h zo svh): dvh sa na mobile mení pri skrývaní lišty prehliadača a obraz počas rolovania skákal */
+  height: var(--h);
   overflow: hidden;
   pointer-events: none;
 }
@@ -142,9 +142,7 @@
 /* rovnaká výška ako scéna, aby text a postava odišli naraz */
 .rol__step:last-child .rol__cap {
   top: var(--hh);
-  height: calc(100vh - var(--hh));
-  height: calc(100dvh - var(--hh));
-  min-height: 460px;
+  height: var(--h);
   padding-top: var(--y);
 }
 

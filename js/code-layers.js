@@ -3,7 +3,7 @@
    - 3D vrstvy hero: nad fotkou sa hero rozloží na vrstvy UI / CSS / HTML,
      prejdenie na spodnú vrstvu ju vytiahne hore, po odchode kurzora sa hero
      zloží naplocho do vrstvy, ktorá je navrchu.
-   - Dešifrovanie nadpisov: písmená pri kurzore sa prepisujú na znaky kódu.
+   - Dešifrovanie nadpisov: písmená pri kurzore sa prepisujú na znaky kódu, samé od seba nie.
    Výkon: animujú sa iba transform a opacity, rozmery sa nečítajú v každom snímku.
    ======================================== */
 (() => {
@@ -222,8 +222,8 @@
         }
         n.replaceWith(f);
       });
-      // v odkaze či tlačidle sa dešifruje iba raz pri zobrazení, nie pod kurzorom (text musí byť čitateľný)
-      all.push({ h, chs, vis: false, revealed: false, size: 40, once: !!h.closest('a, button') });
+      // v odkaze či tlačidle sa nedešifruje (text musí byť čitateľný)
+      all.push({ h, chs, vis: false, size: 40, once: !!h.closest('a, button') });
     });
 
     // iba polohy pre vzdialenosť od kurzora; rozloženie sa nemení (znak kódu je ::after nad písmenom)
@@ -241,13 +241,9 @@
     addEventListener('load', measure);
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 150); });
 
+    // bez samovoľného dešifrovania pri zobrazení: nadpis sa mení iba pod kurzorom myši
     const io = new IntersectionObserver(es => es.forEach(e => {
-      const H = all.find(a => a.h === e.target); H.vis = e.isIntersecting;
-      if (e.isIntersecting && !H.revealed && !reduce) {
-        H.revealed = true;
-        const now = performance.now();
-        H.chs.forEach((o, i) => { o.until = now + 250 + i * 45 + Math.random() * 250; });
-      }
+      all.find(a => a.h === e.target).vis = e.isIntersecting;
     }), { threshold: .6 });
     all.forEach(H => io.observe(H.h));
 

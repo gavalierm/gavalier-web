@@ -121,6 +121,11 @@
   padding-top: 0;
 }
 
+/* úvod bez zastávok (D-0033): jedna obrazovka, hneď pod ňou ďalšia sekcia */
+.rol__step:only-child {
+  height: var(--h);
+}
+
 /* Počítač: nadpis aj popis vľavo vedľa postavy, približne v strede výšky */
 .rol__cap {
   position: sticky;

@@ -65,7 +65,7 @@
   <link rel="stylesheet" href="css/base.css?v=20260514">
   <link rel="stylesheet" href="css/layout.css?v=20260514">
   <link rel="stylesheet" href="css/components/hero.css?v=20261124a">
-  <link rel="stylesheet" href="css/components/rolovanie.css?v=20261209b">
+  <link rel="stylesheet" href="css/components/rolovanie.css?v=20261209c">
   <link rel="stylesheet" href="css/components/code-layers.css?v=20261114">
   <link rel="stylesheet" href="css/components/button.css?v=20260514">
   <link rel="stylesheet" href="css/components/card-unified.css?v=20260514">
@@ -76,7 +76,7 @@
   <link rel="stylesheet" href="css/sections/clients-logos.css?v=20260514">
   <link rel="stylesheet" href="css/sections/testimonials.css?v=20261204">
   <link rel="stylesheet" href="css/sections/how-it-works.css?v=20260514">
-  <link rel="stylesheet" href="css/components/napady.css?v=20261209c">
+  <link rel="stylesheet" href="css/components/napady.css?v=20261209d">
   <link rel="stylesheet" href="css/components/page.css?v=20261124a">
 
   <!-- Non-critical CSS -->
@@ -530,7 +530,7 @@
     <section class="rol" id="hero" aria-label="Čo robím">
       <div class="rol__stage">
         <div class="rol__pic">
-          <canvas class="rol__canvas" role="img" aria-label="Marcel Gavalier sa pri rolovaní prezlieka do jednotlivých profesií"></canvas>
+          <canvas class="rol__canvas" role="img" aria-label="Marcel Gavalier"></canvas>
         </div>
       </div>
       <div class="rol__steps">
@@ -540,18 +540,6 @@
             <p class="rol__text">Žijeme v dobe AI, kde váš nápad už nemá hranice.</p>
             <a class="rol__btn" href="tel:+421915697915">+421 915 697 915 <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a>
           </div>
-        </div>
-        <div class="rol__step">
-          <div class="rol__cap"><h2 class="rol__idea">„Chcem, aby nás ľudia našli aj cez ChatGPT.“</h2><p class="rol__text">Web, ktorému rozumie Google aj AI asistenti.</p><a class="rol__btn rol__btn--go" href="/tvorba-webu/">Viac o weboch <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a></div>
-        </div>
-        <div class="rol__step">
-          <div class="rol__cap"><h2 class="rol__idea">„Chcem Wi-Fi, ktorá funguje v celej budove.“</h2><p class="rol__text">Sieť s preverenými partnermi a jeden kontakt na všetko.</p><a class="rol__btn rol__btn--go" href="/it-siete/">Viac o sieťach <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a></div>
-        </div>
-        <div class="rol__step">
-          <div class="rol__cap"><h2 class="rol__idea">„Chcem, aby sa faktúry robili samé.“</h2><p class="rol__text">AI agent si podklady vezme z mailu, vy faktúru iba potvrdíte.</p><a class="rol__btn rol__btn--go" href="/ai-agenti/">Viac o AI agentoch <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a></div>
-        </div>
-        <div class="rol__step">
-          <div class="rol__cap"><h2 class="rol__idea">„Chcem konferenciu streamovať aj ľuďom doma.“</h2><p class="rol__text">Stream z viacerých kamier a záznam hneď po skončení.</p><a class="rol__btn rol__btn--go" href="/eventy/">Viac o eventoch <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a></div>
         </div>
       </div>
     </section>
@@ -563,6 +551,27 @@
         <header class="section-lead">
           <h2 class="section-lead__headline"><span class="headline-mark">Nápad je váš.</span><br>Ja viem, ako sa to dá spraviť dnes.</h2>
         </header>
+
+        <div class="np-say">
+          <div class="np-bars"><button type="button" aria-label="Nápad 1 z 3"><span><i></i></span></button><button type="button" aria-label="Nápad 2 z 3"><span><i></i></span></button><button type="button" aria-label="Nápad 3 z 3"><span><i></i></span></button></div>
+          <div class="np-stack">
+          <div class="np-one is-cur">
+            <p class="np-idea">„Chcem, aby nás ľudia našli aj cez ChatGPT.“</p>
+            <ul class="np-sol"><li>Web, ktorému rozumie Google aj AI asistenti</li><li>Odpovede na otázky zákazníkov priamo na webe</li><li>Texty si upravíte sami, bez programátora</li></ul>
+            <a class="np-cta" href="/tvorba-webu/">Viac o weboch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="np-one" aria-hidden="true">
+            <p class="np-idea">„Chcem, aby sa faktúry robili samé.“</p>
+            <ul class="np-sol"><li>AI agent si podklady vezme z mailu</li><li>Faktúra vznikne sama, vy ju iba potvrdíte</li><li>Prepojenie s vaším účtovným programom</li></ul>
+            <a class="np-cta" href="/ai-agenti/" tabindex="-1">Viac o AI agentoch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="np-one" aria-hidden="true">
+            <p class="np-idea">„Chcem konferenciu streamovať aj ľuďom doma.“</p>
+            <ul class="np-sol"><li>Stream z viacerých kamier na web aj YouTube</li><li>Záznam pripravený hneď po skončení</li><li>Zvuk, kamery a stream z jedného miesta</li></ul>
+            <a class="np-cta" href="/eventy/" tabindex="-1">Viac o eventoch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          </div>
+        </div>
 
         <div class="np-areas">
           <p>Najčastejšie sa stretneme tu:</p>
@@ -1153,7 +1162,8 @@
   <script src="js/site-header.js?v=20261124a" defer></script>
   <script src="js/site-nav.js?v=20261123b" defer></script>
   <script src="js/code-layers.js?v=20261124a" defer></script>
-  <script src="js/rolovanie.js?v=20261206a" defer></script>
+  <script src="js/rolovanie.js?v=20261209c" defer></script>
+  <script src="js/napady.js?v=20261209a" defer></script>
 
   <!-- Cloudflare Web Analytics: počítadlo návštev a rýchlosti bez cookies (nepotrebuje súhlas, preto mimo js/suhlas.js) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "570f14d9274c46978dc13fc6789f06a0"}'></script>

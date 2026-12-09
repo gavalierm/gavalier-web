@@ -166,18 +166,6 @@
   text-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
 }
 
-/* zastávky úvodu: nápad klienta namiesto názvu profesie (D-0032) */
-.rol__idea {
-  max-width: min(620px, calc(100cqw - var(--s, 600px) - var(--side) * 1.5));
-  margin: 0;
-  color: #fff;
-  font-size: min(64px, calc(var(--h) * 0.085));
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
 .rol__btn {
   display: inline-flex;
   align-items: center;
@@ -274,18 +262,6 @@
     position: relative;
     z-index: 1;
   }
-  .rol__idea {
-    max-width: none;
-    padding: 0 var(--side);
-    font-size: min(8.4cqw, 44px, calc(var(--h) * 0.07));
-  }
-  .rol__btn--go {
-    height: 48px;
-    margin-top: 14px;
-    padding-left: 20px;
-    font-size: 15px;
-  }
-  .rol__btn--go i { width: 34px; height: 34px; }
   /* slogan „Váš nápad, spravený moderne.“ je dlhší než nadpisy zastávok (D-0025) */
   .rol__step:first-child .rol__title {
     font-size: min(9.6cqw, 64px, calc(var(--h) * 0.08));

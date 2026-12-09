@@ -1,9 +1,11 @@
 /**
  * Rozcestník hlavnej stránky (D-0034, D-0035).
- * - Každý pás strieda nápady zákazníka (každých 5 s, pásy posunuté o 1,2 s); pod myšou a mimo obrazovky stojí.
+ * - Každý pás strieda nápady zákazníka (každých 5 s, pásy posunuté o 1,2 s); mimo obrazovky stojí (pod myšou nie,
+ *   lebo pásy sú široké na celé okno a myš je takmer vždy nad niektorým).
  * - Čip „Zákazník“ leží v každom páse inde; s myšou (pointer: fine) ide za kurzorom.
- * - Gumová šípka od čipu k citátu: koniec sa kĺže po okraji citátu k bodu najbližšiemu čipu, vnútorné body krivky
- *   sú pružiny (zaostávajú, prekmitnú, dokmitajú), natiahnutá guma je tenšia.
+ * - Gumová šípka od čipu k citátu: koniec sa kĺže po okraji citátu k najbližšiemu bodu, ku ktorému vedie čiara
+ *   bez prekríženia iného riadku; krivka sa ohýba od citátu preč. Vnútorné body krivky sú pružiny (zaostávajú,
+ *   prekmitnú, dokmitajú), natiahnutá guma je tenšia.
  * Výkon: rozmery sa merajú iba pri zmene veľkosti a výmene citátu (súradnice sú voči pásu, rolovanie ich nemení);
  * animácia beží iba pre pásy na obrazovke a zastaví sa, keď žiadny nie je vidieť.
  */
@@ -55,20 +57,30 @@
     var c = { w: it.chip.offsetWidth, h: it.chip.offsetHeight };
     var pos = it.rest[window.innerWidth <= NARROW ? 'm' : 'd'](q, l, rel(it.a.querySelector('.oblast__cta').getBoundingClientRect()), rel(it.a.querySelector('.oblast__foto').getBoundingClientRect()), c);
     var rx = clamp(pos[0], 8, b.width - c.w - 8), ry = clamp(pos[1], 8, b.height - c.h - 8);
-    it.L = { w: b.width, h: b.height, lines: lines, c: c, rx: rx, ry: ry };
+    it.L = { w: b.width, h: b.height, lines: lines, c: c, rx: rx, ry: ry, qx: q.left + q.width / 2, qy: q.top + q.height / 2 };
     var e = near(it.L, rx + c.w / 2, ry + c.h / 2);
     it.L.rd = Math.hypot(e[0] - clamp(e[0], rx, rx + c.w), e[1] - clamp(e[1], ry, ry + c.h)) || 1;
-    it.L.sign = ((e[0] - rx - c.w / 2) * (e[1] - ry - c.h / 2) >= 0) ? 1 : -1;
   }
-  // bod citátu najbližší k (x, y), 10 px pred textom; bod vedľa riadku (v jeho výške, mimo neho) mieri na ten riadok
+  // úsečka (x1, y1)-(x2, y2) prechádza obdĺžnikom písmen riadku (bez prázdneho miesta nad a pod písmenami)
+  function crosses(r, x1, y1, x2, y2) {
+    var t0 = 0, t1 = 1, dx = x2 - x1, dy = y2 - y1;
+    var p = [-dx, dx, -dy, dy], q = [x1 - r.left, r.right - x1, y1 - (r.top + r.height * .22), (r.bottom - r.height * .22) - y1];
+    for (var i = 0; i < 4; i++) {
+      if (p[i] === 0) { if (q[i] < 0) return false; continue; }
+      var t = q[i] / p[i];
+      if (p[i] < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; }
+    }
+    return true;
+  }
+  // bod citátu najbližší k (x, y), 10 px pred textom; prednosť má bod, ku ktorému čiara neprekríži iný riadok
   function near(L, x, y) {
-    var side = L.lines.filter(function (r) { return y > r.top && y < r.bottom && (x < r.left || x > r.right); });
-    var list = side.length ? side.slice(-1) : L.lines, ex = 0, ey = 0, best = Infinity;
-    list.forEach(function (r) {
+    var ex = 0, ey = 0, best = Infinity;
+    L.lines.forEach(function (r) {
       var px = clamp(x, r.left, r.right), py = clamp(y, r.top + r.height * .15, r.bottom - r.height * .1), dd = Math.hypot(x - px, y - py);
+      if (dd > 0) { px += (x - px) / dd * 10; py += (y - py) / dd * 10; }
+      if (L.lines.some(function (o) { return o !== r && crosses(o, x, y, px, py); })) dd += 1e4;
       if (dd < best) { best = dd; ex = px; ey = py; }
     });
-    if (best > 0 && best < Infinity) { ex += (x - ex) / best * 10; ey += (y - ey) / best * 10; }
     return [ex, ey];
   }
 
@@ -86,7 +98,9 @@
     var ex = it.an.x, ey = it.an.y;
     var sx = clamp(ex, it.ch.x, it.ch.x + c.w), sy = clamp(ey, it.ch.y, it.ch.y + c.h);
     var dx = ex - sx, dy = ey - sy, d = Math.hypot(dx, dy) || 1;
-    var bend = Math.min(56, d * .28) * L.sign, nx = -dy / d * bend, ny = dx / d * bend;
+    // ohyb na stranu od stredu citátu, aby oblúk nešiel cez text
+    var mx = sx + dx / 2, my = sy + dy / 2, side = ((-dy) * (mx - L.qx) + dx * (my - L.qy)) >= 0 ? 1 : -1;
+    var bend = Math.min(56, d * .28) * side, nx = -dy / d * bend, ny = dx / d * bend;
     var t1x = sx + dx / 3 + nx, t1y = sy + dy / 3 + ny, t2x = sx + dx * 2 / 3 + nx * .7, t2y = sy + dy * 2 / 3 + ny * .7;
     if (!it.c1) { it.c1 = { x: t1x, y: t1y, vx: 0, vy: 0 }; it.c2 = { x: t2x, y: t2y, vx: 0, vy: 0 }; }
     if (still) { it.c1.x = t1x; it.c1.y = t1y; it.c2.x = t2x; it.c2.y = t2y; }
@@ -124,7 +138,7 @@
     if (it.says.length < 2) return;
     setTimeout(function () {
       setInterval(function () {
-        if (it.hover || !it.vis || document.hidden) return;
+        if (!it.vis || document.hidden) return;
         var o = it.says[it.i]; it.i = (it.i + 1) % it.says.length;
         o.classList.remove('is-on'); o.classList.add('is-out');
         setTimeout(function () { o.classList.remove('is-out'); }, 700);

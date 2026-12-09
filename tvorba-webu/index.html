@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-theme="light">
+<html lang="sk" data-theme="light" class="strana strana--weby">
 <head>
   <meta charset="UTF-8">
   <!-- Google Tag Manager až po súhlase s cookies: js/suhlas.js -->
@@ -35,8 +35,7 @@
   <!-- Favicon & PWA -->
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#F7F7F7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1f1f23" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#EDEDF0">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,9 +43,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core CSS -->
-  <link rel="stylesheet" href="/css/variables.css?v=20261201a">
+  <link rel="stylesheet" href="/css/variables.css?v=20261209a">
   <link rel="stylesheet" href="/css/base.css?v=20260514">
-  <link rel="stylesheet" href="/css/layout.css?v=20260514">
+  <link rel="stylesheet" href="/css/layout.css?v=20261209a">
   <link rel="stylesheet" href="/css/components/button.css?v=20260514">
   <link rel="stylesheet" href="/css/components/utilities.css?v=20261123b">
   <link rel="stylesheet" href="/css/components/site-nav.css?v=20261124b">
@@ -54,7 +53,8 @@
   <link rel="stylesheet" href="/css/sections/experience.css?v=20261124b">
   <link rel="stylesheet" href="/css/sections/how-it-works.css?v=20260514">
   <link rel="stylesheet" href="/css/components/page.css?v=20261124a">
-  <link rel="stylesheet" href="/css/components/services-grid.css?v=20261124a">
+  <link rel="stylesheet" href="/css/components/services-grid.css?v=20261209a">
+  <link rel="stylesheet" href="/css/components/strana-oblasti.css?v=20261209b">
 
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -292,8 +292,10 @@
 
 
   <main class="page-main">
-    <section class="section section--narrow">
-    <div class="container">
+    <!-- Úvod oblasti: farba, svetlo a fotka ako pás na hlavnej stránke (D-0034, css/components/strana-oblasti.css) -->
+    <section class="strana-hero">
+    <div class="strana-hero__in">
+    <div class="strana-hero__txt">
     <nav class="breadcrumb" aria-label="Omrvinková navigácia">
     <ol>
       <li><a href="/">Domov</a></li>
@@ -309,6 +311,10 @@
         </div>
       </header>
     </div>
+    <img class="strana-hero__foto" src="/assets/rozcestnik/foto-1.webp" width="800" height="800" alt="Marcel Gavalier s notebookom" fetchpriority="high">
+    </div>
+    </section>
+    <section class="section section--narrow">
     <div class="prose">
       <h2>S čím vám to pomôže</h2>
       <ul>

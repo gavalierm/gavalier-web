@@ -1,0 +1,115 @@
+/* ========================================
+   Nápad je váš — sekcia pod úvodom (D-0029, D-0030, D-0031)
+   Nápad klienta, tri riešenia a odkaz na oblasť; nápady sa striedajú
+   v jednej bunke mriežky (výška podľa najdlhšieho, bez posunu layoutu).
+   Pod tým štyri oblasti ako veľké odkazy na podstránky (D-0027).
+   ======================================== */
+
+.napady { --nl: #3395FF; container-type: inline-size; }
+.light-theme .napady,
+[data-theme="light"] .napady { --nl: #0051D5; }
+
+.napady .section-lead { margin-bottom: 0; }
+
+.np-say,
+.np-areas {
+  width: 100%;
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+@media (min-width: 768px) {
+  .np-say,
+  .np-areas { padding-left: var(--space-6); padding-right: var(--space-6); }
+}
+/* zarovnanie so .section-lead (layout.css) */
+
+.np-say { margin-top: 56px; }
+
+.np-bars { display: flex; gap: 6px; margin: 0 0 20px; }
+.np-bars button { width: 56px; padding: 12px 0; background: none; border: 0; cursor: pointer; }
+.np-bars span { display: block; position: relative; height: 3px; overflow: hidden; background: var(--theme-text-muted); }
+.np-bars i { position: absolute; inset: 0; width: 0; background: #007AFF; }
+
+.np-stack { display: grid; }
+.np-one { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .5s, visibility 0s .5s; }
+.np-one.is-cur { visibility: visible; opacity: 1; transition: opacity .5s; }
+
+.np-idea {
+  max-width: 22em;
+  margin: 0;
+  color: var(--theme-text-primary);
+  font-size: clamp(24px, 3.6cqw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.np-sol { list-style: none; margin: 28px 0 0; padding: 0; }
+.np-sol li {
+  position: relative;
+  margin: 0;
+  padding: 6px 0 6px 30px;
+  color: var(--theme-text-primary);
+  font-size: clamp(17px, 2cqw, 20px);
+  font-weight: 500;
+  line-height: 1.4;
+  clip-path: inset(-4px 100% -4px -4px);
+  transition: clip-path .7s ease;
+}
+.np-sol li.is-on { clip-path: inset(-4px -4px -4px -4px); }
+.np-sol li::before { content: ""; position: absolute; left: 0; top: .95em; width: 16px; height: 2px; background: #007AFF; }
+
+.np-cta {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin: 26px 0 0;
+  padding-bottom: 2px;
+  border-bottom: 2px solid currentColor;
+  color: var(--nl);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.np-cta svg { width: 20px; height: 20px; transition: transform .25s; }
+.np-cta:hover svg { transform: translateX(5px); }
+
+.np-areas { margin-top: 112px; }
+.np-areas p { margin: 0 0 20px; color: var(--theme-text-secondary); font-size: 17px; }
+.np-areas ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--theme-text-primary); }
+.np-areas li { margin: 0; }
+.np-areas a {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--theme-border-color-strong);
+  color: var(--theme-text-primary);
+  text-decoration: none;
+}
+.np-areas b {
+  flex: 0 0 auto;
+  font-size: clamp(32px, 6cqw, 56px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color .25s, transform .25s;
+}
+.np-areas span { flex: 1 1 auto; color: var(--theme-text-secondary); font-size: 16px; text-align: right; }
+.np-areas i { flex: 0 0 auto; width: 28px; height: 28px; transition: transform .25s; }
+.np-areas i svg { width: 100%; height: 100%; }
+.np-areas a:hover b,
+.np-areas a:focus-visible b { color: var(--nl); transform: translateX(8px); }
+.np-areas a:hover i { transform: translateX(6px); }
+
+@container (max-width: 620px) {
+  .np-areas span { display: none; }
+  .np-areas a { justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np-sol li, .np-one, .np-areas b, .np-areas i { transition: none; }
+}

@@ -59,7 +59,6 @@ a.oblast, a.oblast:hover { color: var(--fg); }
 .oblast:nth-child(2) .oblast__cta svg:first-child { animation-delay: .75s; }
 .oblast:nth-child(3) .oblast__cta svg:first-child { animation-delay: 1.5s; }
 .oblast:nth-child(4) .oblast__cta svg:first-child { animation-delay: 2.25s; }
-.oblast:hover .oblast__cta, .oblast:focus-visible .oblast__cta { transform: scale(1.1); }
 .oblast:hover .oblast__cta svg:first-child, .oblast:focus-visible .oblast__cta svg:first-child { animation: none; transform: translateX(64px); }
 .oblast:hover .oblast__cta svg + svg, .oblast:focus-visible .oblast__cta svg + svg { transform: translateX(0); }
 @keyframes oblast-nudge {

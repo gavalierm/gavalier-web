@@ -262,6 +262,10 @@
     position: relative;
     z-index: 1;
   }
+  /* slogan „Váš nápad, spravený moderne.“ je dlhší než nadpisy zastávok (D-0025) */
+  .rol__step:first-child .rol__title {
+    font-size: min(9.6cqw, 64px, calc(var(--h) * 0.08));
+  }
   .rol__step:first-child .rol__btn {
     position: absolute;
     z-index: 3;

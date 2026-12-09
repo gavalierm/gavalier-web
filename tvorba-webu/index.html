@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="/css/layout.css?v=20261209a">
   <link rel="stylesheet" href="/css/components/button.css?v=20260514">
   <link rel="stylesheet" href="/css/components/utilities.css?v=20261123b">
-  <link rel="stylesheet" href="/css/components/site-nav.css?v=20261124b">
+  <link rel="stylesheet" href="/css/components/site-nav.css?v=20261209a">
   <link rel="stylesheet" href="/css/components/footer.css?v=20261124a">
   <link rel="stylesheet" href="/css/sections/experience.css?v=20261124b">
   <link rel="stylesheet" href="/css/sections/how-it-works.css?v=20260514">
@@ -210,37 +210,10 @@
     <a href="/" class="site-header__brand">Marcel Gavalier</a>
     <nav class="site-menu" aria-label="Hlavné menu">
       <ul class="site-menu__list">
-        <li class="site-menu__item">
-          <button type="button" class="site-menu__trigger" id="servicesToggle" aria-expanded="false" aria-controls="servicesPanel" data-active>Služby</button>
-          <div class="site-menu__panel" id="servicesPanel" hidden>
-            <div class="site-menu__panel-inner">
-              <div class="site-menu__group">
-                <p class="site-menu__group-title">AI a automatizácie</p>
-                <ul class="site-menu__sub-list">
-                  <li><a href="/ai-poradenstvo/" class="site-menu__sub-link">AI poradenstvo pre firmy<span class="site-menu__sub">Kde sa AI vo firme oplatí</span></a></li>
-                  <li><a href="/automatizacia/" class="site-menu__sub-link">Automatizácia firemných procesov<span class="site-menu__sub">Skript namiesto ručného klikania</span></a></li>
-                  <li><a href="/ai-agenti/" class="site-menu__sub-link">AI agenti pre firmy<span class="site-menu__sub">Systémy v jednom prehľade</span></a></li>
-                </ul>
-              </div>
-              <div class="site-menu__group">
-                <p class="site-menu__group-title">Web</p>
-                <ul class="site-menu__sub-list">
-                  <li><a href="/tvorba-webu/" class="site-menu__sub-link" aria-current="page">Tvorba webu na mieru<span class="site-menu__sub">Web, ktorý si upravíte sami</span></a></li>
-                  <li><a href="/seo-llm-optimalizacia/" class="site-menu__sub-link">SEO optimalizácia webu pre Google a AI<span class="site-menu__sub">Nájdu vás aj cez AI</span></a></li>
-                </ul>
-              </div>
-              <div class="site-menu__group">
-                <p class="site-menu__group-title">Technika</p>
-                <ul class="site-menu__sub-list">
-                  <li><a href="/eventy/" class="site-menu__sub-link">Zvuk, video a live streaming na podujatia<span class="site-menu__sub">Zvuk, kamery, svetlá, stream</span></a></li>
-                  <li><a href="/it-siete/" class="site-menu__sub-link">IT siete a bezpečnosť<span class="site-menu__sub">Preverení partneri, jeden kontakt</span></a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li class="site-menu__item"><a href="/ako-pracujem/" class="site-menu__link">Ako pracujem</a></li>
-        <li class="site-menu__item"><a href="/referencie/" class="site-menu__link">Referencie</a></li>
+        <li class="site-menu__item"><a href="/tvorba-webu/" class="site-menu__link" aria-current="page">Weby</a></li>
+        <li class="site-menu__item"><a href="/eventy/" class="site-menu__link">Eventy</a></li>
+        <li class="site-menu__item"><a href="/ai-agenti/" class="site-menu__link">AI agenti</a></li>
+        <li class="site-menu__item"><a href="/it-siete/" class="site-menu__link">IT siete</a></li>
         <li class="site-menu__item"><a href="/blog/" class="site-menu__link">Blog</a></li>
         <li class="site-menu__item"><a href="#contact" class="site-menu__link">Kontakt</a></li>
       </ul>
@@ -257,36 +230,14 @@
 
   <nav class="site-nav" id="siteNav" aria-label="Mobilné menu" hidden>
     <div class="site-nav__inner">
-      <div class="site-nav__group">
-        <p class="site-nav__group-title">AI a automatizácie</p>
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a href="/ai-poradenstvo/" class="site-nav__link">AI poradenstvo pre firmy<span class="site-nav__sub">Kde sa AI vo firme oplatí</span></a></li>
-          <li class="site-nav__item"><a href="/automatizacia/" class="site-nav__link">Automatizácia firemných procesov<span class="site-nav__sub">Skript namiesto ručného klikania</span></a></li>
-          <li class="site-nav__item"><a href="/ai-agenti/" class="site-nav__link">AI agenti pre firmy<span class="site-nav__sub">Systémy v jednom prehľade</span></a></li>
-        </ul>
-      </div>
-      <div class="site-nav__group">
-        <p class="site-nav__group-title">Web</p>
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a href="/tvorba-webu/" class="site-nav__link" aria-current="page">Tvorba webu na mieru<span class="site-nav__sub">Web, ktorý si upravíte sami</span></a></li>
-          <li class="site-nav__item"><a href="/seo-llm-optimalizacia/" class="site-nav__link">SEO optimalizácia webu pre Google a AI<span class="site-nav__sub">Nájdu vás aj cez AI</span></a></li>
-        </ul>
-      </div>
-      <div class="site-nav__group">
-        <p class="site-nav__group-title">Technika</p>
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a href="/eventy/" class="site-nav__link">Zvuk, video a live streaming na podujatia<span class="site-nav__sub">Zvuk, kamery, svetlá, stream</span></a></li>
-          <li class="site-nav__item"><a href="/it-siete/" class="site-nav__link">IT siete a bezpečnosť<span class="site-nav__sub">Preverení partneri, jeden kontakt</span></a></li>
-        </ul>
-      </div>
-      <div class="site-nav__group site-nav__group--main">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a href="/ako-pracujem/" class="site-nav__link">Ako pracujem</a></li>
-          <li class="site-nav__item"><a href="/referencie/" class="site-nav__link">Referencie</a></li>
-          <li class="site-nav__item"><a href="/blog/" class="site-nav__link">Blog</a></li>
-          <li class="site-nav__item"><a href="#contact" class="site-nav__link">Kontakt</a></li>
-        </ul>
-      </div>
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a href="/tvorba-webu/" class="site-nav__link" aria-current="page">Weby</a></li>
+        <li class="site-nav__item"><a href="/eventy/" class="site-nav__link">Eventy</a></li>
+        <li class="site-nav__item"><a href="/ai-agenti/" class="site-nav__link">AI agenti</a></li>
+        <li class="site-nav__item"><a href="/it-siete/" class="site-nav__link">IT siete</a></li>
+        <li class="site-nav__item"><a href="/blog/" class="site-nav__link">Blog</a></li>
+        <li class="site-nav__item"><a href="#contact" class="site-nav__link">Kontakt</a></li>
+      </ul>
       <a href="tel:+421915697915" class="site-nav__phone">+421 915 697 915</a>
     </div>
   </nav>
@@ -491,6 +442,7 @@
           <li><a href="/eventy/">Zvuk, video a live streaming na podujatia</a></li>
           <li><a href="/it-siete/">IT siete a bezpečnosť</a></li>
           <li><a href="/ako-pracujem/">Ako pracujem</a></li>
+          <li><a href="/referencie/">Referencie</a></li>
           </ul>
         </nav>
         <nav aria-label="Blog">
@@ -515,7 +467,7 @@
   <script src="/js/theme-switcher.js?v=20261209a" defer></script>
   <script src="/js/back-to-top.js?v=20260514" defer></script>
   <script src="/js/site-header.js?v=20261124a" defer></script>
-  <script src="/js/site-nav.js?v=20261123b" defer></script>
+  <script src="/js/site-nav.js?v=20261209a" defer></script>
 
   <!-- Cloudflare Web Analytics: počítadlo návštev a rýchlosti bez cookies (nepotrebuje súhlas, preto mimo js/suhlas.js) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "570f14d9274c46978dc13fc6789f06a0"}'></script>

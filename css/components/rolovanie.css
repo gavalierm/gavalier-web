@@ -1,10 +1,17 @@
 /* ========================================
    Rolovanie — úvod: postava sa pri rolovaní prezlieka do profesií
-   Pozadie je vždy modré (aj v tmavej téme). Skript: js/rolovanie.js
+   Pozadie: svetlá téma modrá, tmavá téma tmavá scéna s modrým svetlom nad postavou
+   (rovnaké svetlo nad scénou ako pás Eventy, D-0034). Skript: js/rolovanie.js
    ======================================== */
 
+:root { --rol-bg: #1881fa; --rol-glow: none; }
+[data-theme='dark'] {
+  --rol-bg: #0A0A0B;
+  --rol-glow: radial-gradient(ellipse 75% 55% at var(--rol-glow-x, 50%) 62%, rgba(24, 129, 250, .5), rgba(24, 129, 250, 0) 70%);
+}
+@media (min-width: 821px) { :root { --rol-glow-x: 70%; } } /* počítač: postava stojí vpravo */
+
 .rol {
-  --blue: #1881fa;
   /* Predvolené hodnoty sa rovnajú tým, ktoré vypočíta skript (fit v js/rolovanie.js);
      inak sa úvod po spustení skriptu posunie (CLS). --hh = výška hlavičky (--sn-h + 1px okraj). */
   --hh: calc(3.25rem + 1px);
@@ -19,7 +26,8 @@
   margin-top: var(--hh);
   container-type: inline-size;
   overflow: clip;
-  background: var(--blue);
+  background-color: var(--rol-bg);
+  background-image: var(--rol-glow);
   color: #fff;
   -webkit-user-select: none; user-select: none; /* dlhé podržanie na mobile neoznačí text ani obraz úvodu */
 }
@@ -229,7 +237,7 @@
     right: 0;
     bottom: 0;
     height: calc(var(--s, 100cqw) * 0.16);
-    background: linear-gradient(rgba(24, 129, 250, 0), #1881fa);
+    background: linear-gradient(color-mix(in srgb, var(--rol-bg) 0%, transparent), var(--rol-bg));
   }
   /* nadpis a pod ním popis hore nad hlavou, na stred, za postavou */
   .rol__steps {
@@ -286,10 +294,10 @@
   .rol .rol__btn i { width: 34px; height: 34px; }
 }
 
-/* Kým je pod hlavičkou úvod, hlavička splýva s ním (modrá, biele písmo). Pri otvorenom menu ostáva bežná.
+/* Kým je pod hlavičkou úvod, hlavička splýva s ním (farba úvodu, biele písmo). Pri otvorenom menu ostáva bežná.
    Triedu rol-over drží js/rolovanie.js. */
 html.rol-over .site-header:not(:has([aria-expanded='true'])) {
-  --sn-bg: #1881fa;
+  --sn-bg: var(--rol-bg);
   --sn-fg: #fff;
   --sn-muted: #fff;
   --sn-soft: rgba(255, 255, 255, 0.18);
@@ -298,8 +306,12 @@ html.rol-over .site-header:not(:has([aria-expanded='true'])) {
   box-shadow: none;
 }
 
-/* telefón v hlavičke ostáva čierny s bielym textom aj nad úvodom */
+/* telefón v hlavičke nad úvodom: na modrej čierny, na tmavej scéne biely */
 html.rol-over .site-header:not(:has([aria-expanded='true'])) .site-header__phone {
   background: #000;
   color: #fff;
+}
+html.rol-over[data-theme='dark'] .site-header:not(:has([aria-expanded='true'])) .site-header__phone {
+  background: #fff;
+  color: #000;
 }

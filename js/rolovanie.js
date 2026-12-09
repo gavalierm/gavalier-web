@@ -147,14 +147,16 @@
     if (cur !== goal) still_(-1);
     draw(Math.round(cur)); decode(); if (cur !== goal) requestAnimationFrame(tick); else { busy = false; then = 0; settle(); }
   }
-  // Hlavička a farba lišty prehliadača sú modré, kým je pod hlavičkou úvod
-  var metas = [].slice.call(document.querySelectorAll('meta[name="theme-color"]')), colors = metas.map(function (m) { return m.content; }), over = null;
+  // Hlavička a lišta prehliadača majú farbu úvodu, kým je pod hlavičkou úvod; inak farbu pozadia stránky (aj po zmene témy)
+  var metas = [].slice.call(document.querySelectorAll('meta[name="theme-color"]')), over = null;
   function head() {
     var on = film.getBoundingClientRect().bottom > (hdr ? hdr.offsetHeight : 52);
     if (on === over) return;
     over = on; document.documentElement.classList.toggle('rol-over', on);
-    metas.forEach(function (m, i) { m.content = on ? '#1881fa' : colors[i]; });
+    var c = getComputedStyle(on ? film : document.body).backgroundColor;
+    metas.forEach(function (m) { m.content = c; });
   }
+  document.addEventListener('themechange', function () { over = null; head(); });
   function kick() { head(); read(); if (!busy) { busy = true; requestAnimationFrame(tick); } }
   // Výška pre rolovanie je svh (najmenšia viditeľná): pri skrytí lišty na mobile sa nemení, nič neposkočí
   var probe = document.createElement('div');

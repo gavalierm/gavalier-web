@@ -117,7 +117,7 @@
     pump();
   }
   function wake() {
-    if (warm) return;
+    if (warm || steps.length < 2) return; // úvod bez zastávok: iba fotka, snímky prechodov netreba (D-0033)
     warm = true; frames();
     ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (t) { window.removeEventListener(t, wake, true); });
   }

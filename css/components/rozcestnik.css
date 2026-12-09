@@ -1,0 +1,110 @@
+/* Rozcestník hlavnej stránky (D-0034, D-0035): oblasti pod sebou na celú šírku, každá vo farbe svojej podstránky.
+   Pás: názov oblasti, striedajúce sa nápady zákazníka s výsledkom, CTA kruh so šípkou, fotka.
+   Čip Zákazník a gumovú šípku k citátu kreslí js/rozcestnik.js. */
+
+.oblast {
+  --fg: #1C1C1E; --vy: var(--fg); --ac: #0051D5; --on: #fff;
+  display: block; position: relative; overflow: hidden; container-type: inline-size;
+}
+/* farba textu pásu aj pod myšou: a:hover v base.css by texty prefarbil */
+a.oblast, a.oblast:hover { color: var(--fg); }
+
+.oblast--weby   { --fg: #1C1C1E; --ac: #0051D5; --on: #fff; background: #EDEDF0; }
+.oblast--eventy { --fg: #fff; --vy: #D1D1D6; --ac: #F5C518; --on: #0A0A0B; background-color: #0A0A0B;
+                  background-image: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(255, 236, 170, .30), rgba(255, 236, 170, 0) 70%); }
+.oblast--ai     { --fg: #111; --ac: #111; --on: #fff; background: #fff; }
+.oblast--siete  { --fg: #fff; --vy: #D1D1D6; --ac: #3DBA5C; --on: #0A0A0B; background: #1D2125; }
+
+.oblast__in {
+  position: relative; max-width: 1360px; margin: 0 auto; min-height: 400px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 400px; align-items: end;
+}
+.oblast__txt { align-self: center; padding: 52px 0 52px 64px; }
+.oblast__nazov { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: var(--ac); }
+
+/* striedanie nápadov: všetky v jednej bunke mriežky (výška podľa najdlhšieho), viditeľný je .is-on;
+   odchádzajúci ide hore, nový príde zdola až po jeho zmiznutí */
+.oblast__napady { display: grid; margin-top: 44px; }
+.oblast__napad {
+  grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(18px);
+  transition: opacity .3s ease, transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+.oblast__napad.is-on { opacity: 1; visibility: visible; transform: none;
+  transition: opacity .5s ease .3s, transform .8s cubic-bezier(.16, 1, .3, 1) .3s; }
+.oblast__napad.is-out { opacity: 0; visibility: visible; transform: translateY(-18px); }
+.oblast__citat {
+  display: block; max-width: 17em; font-size: clamp(30px, 3.2cqw, 46px); font-weight: 700;
+  letter-spacing: -.035em; line-height: 1.12;
+}
+/* výsledok s čiarkou vo farbe oblasti */
+.oblast__vysledok {
+  position: relative; max-width: 28em; margin: 20px 0 0; padding-left: 34px;
+  font-size: 20px; font-weight: 600; line-height: 1.4; color: var(--vy);
+}
+.oblast__vysledok::before { content: ""; position: absolute; left: 0; top: .7em; width: 20px; height: 2px; background: var(--ac); }
+
+/* CTA: kruh so šípkou vo farbe oblasti (ako .rol__btn v úvode). Pokoj: šípka sa každé 3 s dvakrát posunie doprava.
+   Prejdenie myšou: šípka odíde vpravo, zľava príde nová, kruh sa mierne zväčší. */
+.oblast__cta {
+  position: relative; display: block; width: 64px; height: 64px; margin-top: 28px; border-radius: 50%;
+  background: var(--ac); color: var(--on); overflow: hidden; transition: transform .4s cubic-bezier(.16, 1, .3, 1);
+}
+.oblast__cta svg {
+  position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+  fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .45s cubic-bezier(.16, 1, .3, 1);
+}
+.oblast__cta svg:first-child { animation: oblast-nudge 3s cubic-bezier(.16, 1, .3, 1) infinite; }
+.oblast__cta svg + svg { transform: translateX(-64px); }
+.oblast:nth-child(2) .oblast__cta svg:first-child { animation-delay: .75s; }
+.oblast:nth-child(3) .oblast__cta svg:first-child { animation-delay: 1.5s; }
+.oblast:nth-child(4) .oblast__cta svg:first-child { animation-delay: 2.25s; }
+.oblast:hover .oblast__cta, .oblast:focus-visible .oblast__cta { transform: scale(1.1); }
+.oblast:hover .oblast__cta svg:first-child, .oblast:focus-visible .oblast__cta svg:first-child { animation: none; transform: translateX(64px); }
+.oblast:hover .oblast__cta svg + svg, .oblast:focus-visible .oblast__cta svg + svg { transform: translateX(0); }
+@keyframes oblast-nudge {
+  0%, 62%, 100% { transform: translateX(0); } 70% { transform: translateX(9px); } 78% { transform: translateX(0); }
+  86% { transform: translateX(6px); } 94% { transform: translateX(0); }
+}
+
+.oblast__foto { display: block; width: 400px; height: auto; align-self: end; justify-self: end; }
+/* fotka s orezaným okrajom (roboty, rack) sa vľavo rozplynie do pozadia */
+.oblast--ai .oblast__foto, .oblast--siete .oblast__foto {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%); mask-image: linear-gradient(90deg, transparent, #000 18%);
+}
+/* AI agenti: roboty sú na fotke vpravo orezané; fotka siaha až k pravému okraju okna, orez splynie s okrajom */
+.oblast--ai .oblast__foto { margin-right: min(0px, calc((1360px - 100vw) / 2)); }
+
+/* čip Zákazník (požiadavka zákazníka, D-0035) a gumová šípka k citátu; polohu a tvar počíta js/rozcestnik.js */
+.oblast__sipka {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3;
+  fill: none; stroke: var(--ac); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.oblast__zakaznik {
+  position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; padding: 7px 12px 8px; border-radius: 8px;
+  background: var(--ac); color: var(--on); font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .18); will-change: transform;
+}
+/* bez skriptu čip ani šípka nie sú */
+html:not(.roz-js) .oblast__zakaznik, html:not(.roz-js) .oblast__sipka { display: none; }
+
+@container (max-width: 820px) {
+  .oblast__in { grid-template-columns: 1fr; min-height: 0; }
+  .oblast__txt { padding: 44px 20px 0; }
+  .oblast__nazov { font-size: 17px; }
+  .oblast__zakaznik { font-size: 13px; padding: 6px 10px 7px; }
+  .oblast__napady { margin-top: 40px; }
+  .oblast__citat { font-size: 26px; }
+  .oblast__vysledok { font-size: 16px; padding-left: 28px; margin-top: 14px; }
+  .oblast__vysledok::before { width: 16px; }
+  .oblast__cta { width: 52px; height: 52px; margin-top: 20px; }
+  .oblast__cta svg { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+  .oblast__foto { width: min(60%, 240px); margin-top: -64px; }
+  .oblast--ai .oblast__foto { margin-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oblast__napad { transform: none !important; }
+  .oblast__cta svg:first-child { animation: none; }
+  .oblast__cta, .oblast__cta svg { transition: none; }
+}

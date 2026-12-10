@@ -1,6 +1,6 @@
 # Marcel Gavalier
 
-> Automatizácie a AI, weby a aplikácie, zvuk a video na eventy; siete a infraštruktúru koordinuje s preverenými partnermi. Marcel Gavalier z Popradu rieši to, na čo by ste inak zháňali troch dodávateľov. Cenu povie dopredu, klient platí len za výsledok. Rieši problémy, nie zákazky. Na cene sa s klientom dohodne vopred a klient vie, koľko stojí riešenie. Väčšina klientov prichádza na odporúčanie od iných klientov.
+> Automatizácie a AI, weby a aplikácie, zvuk a video na eventy; siete a infraštruktúru nastaví sám, na špecialistov priberie preverených partnerov. Marcel Gavalier z Popradu rieši to, na čo by ste inak zháňali troch dodávateľov. Cenu povie dopredu, klient platí len za výsledok. Rieši problémy, nie zákazky. Na cene sa s klientom dohodne vopred a klient vie, koľko stojí riešenie. Väčšina klientov prichádza na odporúčanie od iných klientov.
 
 Kontakt: +421 915 697 915 · marcel@gavalier.sk
 Web: https://www.gavalier.sk
@@ -14,7 +14,7 @@ IČO: 47 786 825 · DIČ: 1080715911
 - [AI agenti pre firmy](https://www.gavalier.sk/ai-agenti/): návrh a nasadenie AI agentov a dashboardov nad firemnými údajmi aj obyčajných skriptov, ktoré nahradia opakovanú ručnú prácu; kde agent beží, aké údaje vidí a kto zodpovedá za jeho chyby, sa dohodne vopred.
 - [SEO optimalizácia webu](https://www.gavalier.sk/seo-llm-optimalizacia/): SEO pre Google aj AI asistentov: štruktúrované dáta, sémantické HTML, sitemap, pravidlá pre crawlery a meranie.
 - [Zvuk, video a live streaming na podujatia](https://www.gavalier.sk/eventy/): konferencie, koncerty a firemné akcie; multi-cam produkcia, live stream kamkoľvek, FOH zvuk, DMX svetlá a akustické úpravy, kompletná technika aj obsluha z jedného miesta.
-- [IT siete a bezpečnosť](https://www.gavalier.sk/it-siete/): Marcel siete a infraštruktúru sám nerobí; zoženie preverených partnerov, koordinuje ich, skontroluje návrh a ručí za nich. Jeden kontakt, jedna zodpovednosť.
+- [IT siete a bezpečnosť](https://www.gavalier.sk/it-siete/): Marcel siete a infraštruktúru nastaví sám; na bezpečnostný audit, penetračné testy a kabeláž priberie preverených špecialistov, koordinuje ich a ručí za nich.
 - [Ako pracujem](https://www.gavalier.sk/ako-pracujem/): postup v troch krokoch a záruka (štyri body).
 - [Referencie](https://www.gavalier.sk/referencie/): referencie (live stream, weby, správa webu, FOH zvuk, project management) a logá.
 

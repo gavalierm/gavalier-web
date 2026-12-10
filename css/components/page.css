@@ -403,11 +403,8 @@
 .prose .page-author__photo {
   display: block;
   width: 5.5rem;
-  height: 5.5rem;
+  height: auto; /* celá fotka bez orezania: nie kruh ani object-fit cover (D-0062) */
   flex: none;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: top;
   max-width: none;
   background: var(--theme-bg-secondary);
 }
@@ -426,7 +423,6 @@
 
   .prose .page-author__photo {
     width: 4rem;
-    height: 4rem;
   }
 }
 

@@ -98,7 +98,8 @@ html:not(.roz-js) .oblast__zakaznik, html:not(.roz-js) .oblast__sipka { display:
   .oblast__cta { width: 52px; height: 52px; margin-top: 20px; }
   .oblast__cta svg { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
   .oblast__foto { width: min(60%, 240px); margin-top: -64px; }
-  .oblast--ai .oblast__foto { margin-right: 0; }
+  /* na mobile cez celú šírku: oba orezané okraje zdrojovej fotky sú na okrajoch obrazovky, fotka je celá (D-0062) */
+  .oblast--ai .oblast__foto { width: 100%; margin: 16px 0 0; -webkit-mask-image: none; mask-image: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

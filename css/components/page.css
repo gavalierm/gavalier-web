@@ -403,7 +403,8 @@
 
 .prose .page-author__photo {
   display: block;
-  width: 7.5rem;
+  width: 11rem;
+  margin: 0 calc(var(--space-6) * -1) 0 calc(var(--space-6) * -1); /* priehľadný okraj fotky nezaberá miesto vedľa textu */
   height: auto; /* celá fotka bez orezania: nie kruh ani object-fit cover (D-0062) */
   flex: none;
   max-width: none;
@@ -426,7 +427,8 @@
   }
 
   .prose .page-author__photo {
-    width: 5.5rem;
+    width: 7.5rem;
+    margin: 0 calc(var(--space-4) * -1) 0 calc(var(--space-5) * -1);
   }
 }
 

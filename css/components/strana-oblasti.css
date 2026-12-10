@@ -28,7 +28,8 @@
 
 /* tlačidlá v akcente oblasti */
 .strana .link-arrow,
-.strana .link-arrow:hover { background: var(--o-ac); color: var(--o-on); }
+.strana .link-arrow:hover,
+.strana .prose a.link-arrow { background: var(--o-ac); color: var(--o-on); }
 
 /* úvod: rovnaká skladba ako pás na hlavnej stránke, väčší */
 .strana .page-main { padding-top: 0; }

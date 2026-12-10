@@ -32,7 +32,7 @@
 .strana .prose a.link-arrow { background: var(--o-ac); color: var(--o-on); }
 
 /* úvod: rovnaká skladba ako pás na hlavnej stránke, väčší */
-.strana .page-main { padding-top: 0; }
+.strana .page-main:has(.strana-hero) { padding-top: 0; }
 .strana-hero {
   background-color: var(--o-bg); background-image: var(--o-glow);
   overflow: hidden; container-type: inline-size;

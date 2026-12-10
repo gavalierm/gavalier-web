@@ -300,3 +300,8 @@
 .site-footer .footer__meta dt {
   min-width: 4.5em;
 }
+
+/* tretí stĺpec päty: O mne a Z blogu pod sebou (operátor 2026-12-10: päta po novom ako menu) */
+.site-footer .footer__col > nav + nav {
+  margin-top: var(--space-8);
+}

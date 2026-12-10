@@ -263,6 +263,11 @@
 .strana--eventy { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(245, 197, 24, .24), rgba(245, 197, 24, 0) 70%); }
 .strana--ai     { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(17, 17, 17, .10), rgba(17, 17, 17, 0) 70%); }
 .strana--siete  { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(61, 186, 92, .24), rgba(61, 186, 92, 0) 70%); }
+/* Kto som (/ako-pracujem/): farby webu mimo oblastí (pozadie témy, modrá #007AFF), gradient modrý ako úvod hlavnej stránky (D-0041) */
+.strana--kto { --o-bg: #F7F7F7; --o-fg: #1C1C1E; --o-vy: #1C1C1E; --o-ac: #007AFF; --o-on: #fff;
+               --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(0, 122, 255, .16), rgba(0, 122, 255, 0) 70%); }
+[data-theme="dark"].strana--kto { --o-bg: #0D0D0D; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #0A84FF; --o-on: #fff;
+               --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(10, 132, 255, .22), rgba(10, 132, 255, 0) 70%); }
 /* Tmavá téma stmaví svetlé oblasti (tmavé systémové farby Apple: pozadie #1C1C1E a #2C2C2E, modrá #0A84FF);
    Eventy a IT siete sú tmavé v oboch témach, akcent oblasti ostáva */
 [data-theme="dark"] .oblast--weby, [data-theme="dark"].strana--weby { --o-bg: #1C1C1E; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #0A84FF; --o-on: #fff; }

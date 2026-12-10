@@ -41,8 +41,8 @@ Podrobne na stránke https://www.gavalier.sk/ako-pracujem/ (postup, záruka).
 
 Toto je hlavný dôvod, prečo sa klienti rozhodnú. Platia všetky štyri body naraz:
 
-1. **Cena platí tak, ako ju povie dopredu.** Bez „plus-mínus podľa situácie". Ak sa práca natiahne, dodatočné hodiny neúčtuje — riziko odhadu nesie Marcel.
-2. **Klient platí len za výsledok.** Ak dodané nesedí s tým, na čom sa dohodli, Marcel peniaze nepýta.
+1. **Cena platí tak, ako ju povie dopredu.** Bez „plus-mínus podľa situácie“. Ak sa práca natiahne, dodatočné hodiny neúčtuje — riziko odhadu nesie Marcel.
+2. **Klient platí len za výsledok.** Ak dodané nezodpovedá dohode, Marcel peniaze nepýta.
 3. **Odovzdaním to nekončí.** Keď klient po čase potrebuje niečo pridať alebo doladiť, stačí zavolať — nemusí hľadať nikoho nového a vysvetľovať projekt odznova.
 4. **Ručí vlastným menom** za každého subdodávateľa, ktorého k zákazke priberie.
 
@@ -50,7 +50,7 @@ Toto je hlavný dôvod, prečo sa klienti rozhodnú. Platia všetky štyri body 
 
 Marcel rieši problémy. Na cene sa s klientom dohodne vopred a klient vie, koľko stojí riešenie. Drobnosť na pol hodiny je rovnako dôležitý problém ako projekt na tri mesiace; malá vec nie je dôvod poslať klienta preč.
 
-Skoro všetko sa dá spraviť vo viacerých verziách: od tej, ktorá rieši to najdôležitejšie a funguje hneď, až po plnú. Zvyšok sa dorobí, keď na to príde čas.
+Takmer všetko sa dá spraviť vo viacerých verziách: od tej, ktorá rieši to najdôležitejšie a funguje hneď, až po plnú. Zvyšok sa dorobí, keď na to príde čas.
 
 Klient môže rozpočet povedať rovno — nie preto, aby podľa neho Marcel nacenil, ale aby vedel, akú verziu má zmysel navrhnúť. Zavolať sa dá kedykoľvek a nič to nestojí — hovor aj návrh riešenia sú nezáväzné.
 
@@ -60,12 +60,12 @@ Veľa vecí dnes stojí menej než pred dvoma rokmi.
 
 1. **Pomenujú problém.** Klient zavolá alebo napíše pár viet o tom, čo ho brzdí, nemusí to byť odborné. Marcel sa opýta na pár vecí, aby pochopil, o čo ide.
 2. **Marcel povie riešenie.** Často sa ukáže, že sa to dá spraviť jednoduchšie. Povie, čo by spravil, koľko to bude stáť a dokedy. Ak stačí menší zásah, povie to rovno.
-3. **Vyrieši to.** Ak to klientovi nesedí, nič sa nedeje — hovor aj návrh riešenia sú zadarmo a nezáväzné.
+3. **Vyrieši to.** Ak to klientovi nevyhovuje, nič sa nedeje — hovor aj návrh riešenia sú zadarmo a nezáväzné.
 4. **Ďalší problém.** Keď príde ďalšia vec, klient volá niekomu, kto ju už pozná, a nevysvetľuje to odznova.
 
 ## Ako pracuje
 
-Marcel je členom skupiny Cavaleers (https://cavaleers.com/) a pracuje s tímom preverených freelancerov, ktorých dlhoročne pozná. Časť rutiny odrobia AI agenti.
+Marcel je členom skupiny Cavaleers (https://cavaleers.com/) a pracuje s tímom preverených freelancerov, ktorých dlhoročne pozná. Časť rutiny vybavia AI agenti.
 
 Pri každom probléme vyhodnotí, čo si vezme na seba, koho zavolá a kde nasadí AI. Klient rieši výsledok, nie logistiku.
 

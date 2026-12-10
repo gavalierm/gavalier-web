@@ -408,7 +408,26 @@
   border-radius: 50%;
   object-fit: cover;
   object-position: top;
+  max-width: none;
   background: var(--theme-bg-secondary);
+}
+
+/* fotka je v <picture>: bez flex: none ho flexbox zúži a img (max-width: 100 %) sa zdeformuje */
+.prose .page-author > picture {
+  flex: none;
+}
+
+@media (max-width: 30rem) {
+  .prose .page-author {
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .prose .page-author__photo {
+    width: 4rem;
+    height: 4rem;
+  }
 }
 
 .prose .page-author__text p {

@@ -215,3 +215,38 @@
 .svc__row:hover {
   transform: none;
 }
+
+/* Ďalšie oblasti na podstránkach: navigácia po hlavných oblastiach (operátor 2026-12-10).
+   Každá bunka nesie farbu svojho pásu z hlavnej stránky (.oblast--* vo variables.css): pruh navrchu a zvýraznenie názvu. */
+.svc--oblasti {
+  border-top: 0;
+  row-gap: var(--space-6, 1.5rem);
+}
+
+.svc--oblasti .svc__item {
+  --mark-bg: var(--o-ac);
+  --mark-fg: var(--o-on);
+  border-top: 4px solid var(--o-ac);
+}
+
+.svc--oblasti .svc__row {
+  min-height: 14rem;
+  padding: var(--space-8, 2rem) var(--space-6, 1.5rem);
+}
+
+.svc--oblasti .svc__text {
+  font-size: 1.0625rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .svc--oblasti .svc__row:hover .svc__arrow {
+    background: var(--o-ac);
+    border-color: var(--o-ac);
+    color: var(--o-on);
+  }
+}
+
+/* AI agenti má akcent čierny: na tmavých podstránkach (Inovácie, Eventy, IT siete) by pruh splynul s pozadím, preto biely */
+.strana--inovacie .svc--oblasti .oblast--ai,
+.strana--eventy .svc--oblasti .oblast--ai,
+.strana--siete .svc--oblasti .oblast--ai { --o-ac: #fff; --o-on: #111; }

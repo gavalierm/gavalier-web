@@ -256,11 +256,16 @@
 .oblast--weby,   .strana--weby   { --o-bg: #EDEDF0; --o-fg: #1C1C1E; --o-vy: #1C1C1E; --o-ac: #0051D5; --o-on: #fff; --o-glow: none; }
 .oblast--eventy, .strana--eventy { --o-bg: #0A0A0B; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #F5C518; --o-on: #0A0A0B;
                                    --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(255, 236, 170, .30), rgba(255, 236, 170, 0) 70%); }
-/* Svetlo v úvode podstránky má iba Inovácie (operátor 2026-12-10: „Inovácie majú jediné halo efekt v podstránke v hero“); pás Eventy na hlavnej stránke ho má ďalej */
-.strana--eventy { --o-glow: none; }
 .oblast--ai,     .strana--ai     { --o-bg: #fff; --o-fg: #111; --o-vy: #111; --o-ac: #111; --o-on: #fff; --o-glow: none; }
 .oblast--siete,  .strana--siete  { --o-bg: #1D2125; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #3DBA5C; --o-on: #0A0A0B; --o-glow: none; }
+/* Gradient v úvode podstránky má každá oblasť ako Inovácie, vo farbe akcentu (operátor 2026-12-10: „Ten gradient v hero mala iba podstránka inovácie a chcem aby mala každá podstránka gradient“, variant A); pás na hlavnej stránke bez zmeny */
+.strana--weby   { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(0, 81, 213, .16), rgba(0, 81, 213, 0) 70%); }
+.strana--eventy { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(245, 197, 24, .24), rgba(245, 197, 24, 0) 70%); }
+.strana--ai     { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(17, 17, 17, .10), rgba(17, 17, 17, 0) 70%); }
+.strana--siete  { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(61, 186, 92, .24), rgba(61, 186, 92, 0) 70%); }
 /* Tmavá téma stmaví svetlé oblasti (tmavé systémové farby Apple: pozadie #1C1C1E a #2C2C2E, modrá #0A84FF);
    Eventy a IT siete sú tmavé v oboch témach, akcent oblasti ostáva */
 [data-theme="dark"] .oblast--weby, [data-theme="dark"].strana--weby { --o-bg: #1C1C1E; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #0A84FF; --o-on: #fff; }
 [data-theme="dark"] .oblast--ai,   [data-theme="dark"].strana--ai   { --o-bg: #2C2C2E; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #fff; --o-on: #111; }
+[data-theme="dark"].strana--weby { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(10, 132, 255, .22), rgba(10, 132, 255, 0) 70%); }
+[data-theme="dark"].strana--ai   { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 70%); }

@@ -33,6 +33,9 @@
 
 /* úvod: rovnaká skladba ako pás na hlavnej stránke, väčší */
 .strana .page-main:has(.strana-hero) { padding-top: 0; }
+/* podstránka bez úvodu s fotkou (SEO pod Webmi): gradient oblasti navrchu ako v úvode (operátor 2026-12-10: každá podstránka gradient) */
+.strana .page-main:not(:has(.strana-hero)) { background-image: var(--o-glow); background-repeat: no-repeat; background-size: 100% 600px; }
+.strana .page-main:not(:has(.strana-hero)) > .section:first-child { background-color: transparent; }
 .strana-hero {
   background-color: var(--o-bg); background-image: var(--o-glow);
   overflow: hidden; container-type: inline-size;

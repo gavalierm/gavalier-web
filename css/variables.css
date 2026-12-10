@@ -249,13 +249,15 @@
 
 /* Farby oblastí (D-0034): jeden zdroj pre pás na hlavnej stránke (.oblast--*) aj podstránku oblasti (.strana--*).
    bg pozadie, fg text, vy veta pod citátom, ac akcent, on text na akcente, glow svetlo nad scénou */
-/* Inovácie: tmavá v oboch témach, akcent modrofialová #8B5CF6 (violet-500, paleta Tailwind CSS; operátor 2026-12-10: viac fialová smerom do modra namiesto #BF5AF2 Apple), svetlo za postavou ako Eventy;
+/* Inovácie: tmavá v oboch témach, akcent modrofialová #8B5CF6 (violet-500, paleta Tailwind CSS; operátor 2026-12-10: viac fialová smerom do modra namiesto #BF5AF2 Apple), svetlo za postavou;
    text na fialovej biely, čierny bol podľa operátora nečitateľný (2026-12-10) */
 .oblast--inovacie, .strana--inovacie { --o-bg: #1C1C1E; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #8B5CF6; --o-on: #fff;
                                    --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(139, 92, 246, .28), rgba(139, 92, 246, 0) 70%); }
 .oblast--weby,   .strana--weby   { --o-bg: #EDEDF0; --o-fg: #1C1C1E; --o-vy: #1C1C1E; --o-ac: #0051D5; --o-on: #fff; --o-glow: none; }
 .oblast--eventy, .strana--eventy { --o-bg: #0A0A0B; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #F5C518; --o-on: #0A0A0B;
                                    --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(255, 236, 170, .30), rgba(255, 236, 170, 0) 70%); }
+/* Svetlo v úvode podstránky má iba Inovácie (operátor 2026-12-10: „Inovácie majú jediné halo efekt v podstránke v hero“); pás Eventy na hlavnej stránke ho má ďalej */
+.strana--eventy { --o-glow: none; }
 .oblast--ai,     .strana--ai     { --o-bg: #fff; --o-fg: #111; --o-vy: #111; --o-ac: #111; --o-on: #fff; --o-glow: none; }
 .oblast--siete,  .strana--siete  { --o-bg: #1D2125; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #3DBA5C; --o-on: #0A0A0B; --o-glow: none; }
 /* Tmavá téma stmaví svetlé oblasti (tmavé systémové farby Apple: pozadie #1C1C1E a #2C2C2E, modrá #0A84FF);

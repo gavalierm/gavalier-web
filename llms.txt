@@ -9,11 +9,9 @@ IČO: 47 786 825 · DIČ: 1080715911
 
 ## Služby (samostatné stránky)
 
-- [Inovácie](https://www.gavalier.sk/inovacie/): nápad na novú službu, produkt alebo spôsob práce; rozbor, návrh a prvá verzia s dnešnými nástrojmi (AI, web, technika na podujatia, siete). Marcel Gavalier povie rovno, či a ako sa nápad dá spraviť, čo to bude stáť a dokedy.
-- [AI poradenstvo pre firmy](https://www.gavalier.sk/ai-poradenstvo/): rozhovor o tom, kde sa AI vo firme oplatí, výber medzi automatizáciou a AI agentom a prvý krok; na požiadanie aj samotné riešenie. Rozsah a forma sa dohodnú individuálne.
-- [Automatizácia firemných procesov](https://www.gavalier.sk/automatizacia/): nahradenie opakovanej ručnej práce skriptami a prepojenie systémov, ktoré spolu nehovoria.
+- [Inovácie](https://www.gavalier.sk/inovacie/): nápad na novú službu, produkt alebo spôsob práce aj rozhovor o tom, kde sa vo firme oplatí AI; rozbor, návrh a prvá verzia s dnešnými nástrojmi (AI, web, technika na podujatia, siete). Marcel Gavalier povie rovno, či a ako sa nápad dá spraviť, čo to bude stáť a dokedy.
 - [Tvorba webu na mieru](https://www.gavalier.sk/tvorba-webu/): weby, eshopy a PWA aplikácie na mieru, vrátane hostingu, nasadenia a správy.
-- [AI agenti pre firmy](https://www.gavalier.sk/ai-agenti/): návrh a nasadenie AI agentov a dashboardov nad firemnými údajmi; kde agent beží, aké údaje vidí a kto zodpovedá za jeho chyby, sa dohodne vopred.
+- [AI agenti pre firmy](https://www.gavalier.sk/ai-agenti/): návrh a nasadenie AI agentov a dashboardov nad firemnými údajmi aj obyčajných skriptov, ktoré nahradia opakovanú ručnú prácu; kde agent beží, aké údaje vidí a kto zodpovedá za jeho chyby, sa dohodne vopred.
 - [SEO optimalizácia webu](https://www.gavalier.sk/seo-llm-optimalizacia/): SEO pre Google aj AI asistentov: štruktúrované dáta, sémantické HTML, sitemap, pravidlá pre crawlery a meranie.
 - [Zvuk, video a live streaming na podujatia](https://www.gavalier.sk/eventy/): konferencie, koncerty a firemné akcie; multi-cam produkcia, live stream kamkoľvek, FOH zvuk, DMX svetlá a akustické úpravy, kompletná technika aj obsluha z jedného miesta.
 - [IT siete a bezpečnosť](https://www.gavalier.sk/it-siete/): Marcel siete a infraštruktúru sám nerobí; zoženie preverených partnerov, koordinuje ich, skontroluje návrh a ručí za nich. Jeden kontakt, jedna zodpovednosť.

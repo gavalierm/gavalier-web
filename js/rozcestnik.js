@@ -140,7 +140,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { items.forEach(function (it) { it.L = null; }); wake(); });
 
   // striedanie nápadov: citát ostane, kým sa dá pokojne prečítať (citát aj veta pod ním, aspoň 9 s);
-  // čas plynie iba vtedy, keď je pás na obrazovke, aby sa citát nevymenil hneď po príchode k pásu.
+  // čas plynie iba vtedy, keď je celý citát na obrazovke, aby sa citát nevymenil hneď po príchode k pásu.
   // Po výmene sa citát odmeria dvakrát: hneď a po dobehnutí prechodu (transform posúva riadky)
   var TICK = 250;
   var dwell = function (el) { return Math.max(9000, 3500 + el.textContent.trim().split(/\s+/).length * 350); };
@@ -149,6 +149,8 @@
     if (document.hidden) return;
     items.forEach(function (it) {
       if (it.says.length < 2 || !it.vis) return;
+      var r = it.says[it.i].getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) return;  // celý citát na obrazovke
       it.t += TICK;
       if (it.t < dwell(it.says[it.i])) return;
       it.t = 0;

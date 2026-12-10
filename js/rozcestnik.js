@@ -139,18 +139,24 @@
   items.forEach(function (it) { ro.observe(it.inn); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { items.forEach(function (it) { it.L = null; }); wake(); });
 
-  // striedanie nápadov; po výmene sa citát odmeria dvakrát: hneď a po dobehnutí prechodu (transform posúva riadky)
-  items.forEach(function (it, k) {
-    if (it.says.length < 2) return;
-    setTimeout(function () {
-      setInterval(function () {
-        if (!it.vis || document.hidden) return;
-        var o = it.says[it.i]; it.i = (it.i + 1) % it.says.length;
-        o.classList.remove('is-on'); o.classList.add('is-out');
-        setTimeout(function () { o.classList.remove('is-out'); }, 700);
-        it.says[it.i].classList.add('is-on');
-        it.L = null; wake(); setTimeout(function () { it.L = null; wake(); }, 1150);
-      }, 5000);
-    }, k * 1200);
-  });
+  // striedanie nápadov: citát ostane, kým sa dá pokojne prečítať (citát aj veta pod ním, aspoň 9 s);
+  // čas plynie iba vtedy, keď je pás na obrazovke, aby sa citát nevymenil hneď po príchode k pásu.
+  // Po výmene sa citát odmeria dvakrát: hneď a po dobehnutí prechodu (transform posúva riadky)
+  var TICK = 250;
+  var dwell = function (el) { return Math.max(9000, 3500 + el.textContent.trim().split(/\s+/).length * 350); };
+  items.forEach(function (it) { it.t = 0; });
+  setInterval(function () {
+    if (document.hidden) return;
+    items.forEach(function (it) {
+      if (it.says.length < 2 || !it.vis) return;
+      it.t += TICK;
+      if (it.t < dwell(it.says[it.i])) return;
+      it.t = 0;
+      var o = it.says[it.i]; it.i = (it.i + 1) % it.says.length;
+      o.classList.remove('is-on'); o.classList.add('is-out');
+      setTimeout(function () { o.classList.remove('is-out'); }, 700);
+      it.says[it.i].classList.add('is-on');
+      it.L = null; wake(); setTimeout(function () { it.L = null; wake(); }, 1150);
+    });
+  }, TICK);
 })();

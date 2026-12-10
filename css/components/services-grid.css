@@ -216,48 +216,42 @@
   transform: none;
 }
 
-/* Ďalšie oblasti na podstránkach: navigácia po hlavných oblastiach (D-0068).
-   Každá bunka je malý pás oblasti z hlavnej stránky (farby .oblast--* vo variables.css): pozadie pásu,
-   šípka v akcente oblasti. Na mobile riadok názov + šípka bez prázdneho miesta (operátor 2026-12-10). */
-.svc--oblasti {
-  margin-top: var(--space-6, 1.5rem);
-  border-top: 0;
+/* Ďalšie oblasti na podstránkach: navigácia po hlavných oblastiach (D-0070, variant B).
+   Leží na pozadí podstránky, položky delia čiary mriežky .svc; farba oblasti (--o-ac z .oblast--* vo variables.css)
+   je iba štvorček pred názvom a výplň šípky pri prejdení myšou. Nie bloky s pozadím pásu ani pruh navrchu (operátor 2026-12-10). */
+#kam-dalej .section-lead {
+  margin-bottom: 0;
 }
 
-.svc--oblasti .svc__item {
-  --mark-bg: var(--o-ac);
-  --mark-fg: var(--o-on);
-  border: 0;
-  background: var(--o-bg);
-  box-shadow: inset 0 0 0 1px var(--theme-border-color-strong);
+.svc--oblasti {
+  margin-top: var(--space-8, 2rem);
+  border-top: 1px solid var(--theme-border-color-strong);
 }
 
 .svc--oblasti .svc__row {
   grid-template-columns: 1fr auto;
   grid-template-rows: auto;
   grid-template-areas: "body arrow";
-  align-items: end;
   column-gap: var(--space-4, 1rem);
   min-height: 11rem;
-  padding: var(--space-6, 1.5rem);
-  color: var(--o-fg);
 }
 
 .svc--oblasti .svc__meta { display: none; }
 
-.svc--oblasti .svc__name {
-  color: var(--o-fg);
-}
-
-.svc--oblasti .svc__text {
-  color: var(--o-vy);
-}
-
-.svc--oblasti .svc__arrow {
+.svc--oblasti .svc__name::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.4em;
   background: var(--o-ac);
-  border-color: var(--o-ac);
-  color: var(--o-on);
+  vertical-align: 0.08em;
 }
+
+/* AI agenti má akcent čierny: na tmavých podstránkach biely, aby bol vidieť */
+.strana--inovacie .svc--oblasti .oblast--ai,
+.strana--eventy .svc--oblasti .oblast--ai,
+.strana--siete .svc--oblasti .oblast--ai { --o-ac: #fff; --o-on: #111; }
 
 /* na počítači názvy v jednej línii navrchu, šípka dole */
 @media (min-width: 640px) {
@@ -265,17 +259,19 @@
   .svc--oblasti .svc__arrow { align-self: end; }
 }
 
+/* na mobile riadok: názov s otázkou a šípka vedľa, bez prázdneho miesta */
 @media (max-width: 639px) {
   .svc--oblasti .svc__row {
     min-height: 0;
     align-items: center;
-    padding: var(--space-5, 1.25rem) var(--space-5, 1.25rem);
+    padding: var(--space-5, 1.25rem) 0;
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
   .svc--oblasti .svc__row:hover .svc__arrow {
     background: var(--o-ac);
+    border-color: var(--o-ac);
     color: var(--o-on);
   }
 }

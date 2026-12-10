@@ -9,7 +9,7 @@ IČO: 47 786 825 · DIČ: 1080715911
 
 ## Služby (samostatné stránky)
 
-- [Inovácie](https://www.gavalier.sk/inovacie/): nápad z akejkoľvek oblasti, aj na niečo, čo klient ešte nemá, a nemusí súvisieť s tým, čo Marcel vyrába alebo rieši, aj rozhovor o tom, kde sa vo firme oplatí AI. Marcel je partner na inovácie, ktorý ide do hĺbky a vidí za roh; rozbor, návrh a prvá verzia. Marcel Gavalier povie rovno, či a ako sa nápad dá spraviť, čo to bude stáť a dokedy.
+- [Inovácie](https://www.gavalier.sk/inovacie/): nápad z akejkoľvek oblasti, aj na niečo, čo klient ešte nemá, a nemusí súvisieť s tým, čo Marcel vyrába alebo rieši, aj rozhovor o tom, kde sa vo firme oplatí AI. Marcel je partner na inovácie, ktorý ide do hĺbky a vidí za roh; rozbor, návrh a prvá verzia. S klientom v brainstormingu spolu hľadajú, čo nápad naozaj rieši.
 - [Tvorba webu na mieru](https://www.gavalier.sk/tvorba-webu/): weby, eshopy a PWA aplikácie na mieru, vrátane hostingu, nasadenia a správy.
 - [AI agenti pre firmy](https://www.gavalier.sk/ai-agenti/): návrh a nasadenie AI agentov a dashboardov nad firemnými údajmi aj obyčajných skriptov, ktoré nahradia opakovanú ručnú prácu; kde agent beží, aké údaje vidí a kto zodpovedá za jeho chyby, sa dohodne vopred.
 - [SEO optimalizácia webu](https://www.gavalier.sk/seo-llm-optimalizacia/): SEO pre Google aj AI asistentov: štruktúrované dáta, sémantické HTML, sitemap, pravidlá pre crawlery a meranie.

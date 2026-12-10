@@ -392,21 +392,26 @@
 /* Blok autora pred záverečným kontaktom */
 .prose .page-author {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: var(--space-5);
   margin: var(--space-10) 0 var(--space-6);
-  padding: var(--space-5) var(--space-6);
+  /* fotka stojí na spodnej čiare boxu: jej orezaný spodný okraj je na okraji boxu, nie voľne (D-0062) */
+  padding: var(--space-5) var(--space-6) 0;
   border: 1px solid var(--theme-border-color-strong);
   border-radius: var(--radius-lg);
 }
 
 .prose .page-author__photo {
   display: block;
-  width: 5.5rem;
+  width: 7.5rem;
   height: auto; /* celá fotka bez orezania: nie kruh ani object-fit cover (D-0062) */
   flex: none;
   max-width: none;
-  background: var(--theme-bg-secondary);
+}
+
+.prose .page-author__text {
+  align-self: center;
+  padding-bottom: var(--space-5);
 }
 
 /* fotka je v <picture>: bez flex: none ho flexbox zúži a img (max-width: 100 %) sa zdeformuje */
@@ -416,13 +421,12 @@
 
 @media (max-width: 30rem) {
   .prose .page-author {
-    align-items: flex-start;
     gap: var(--space-4);
-    padding: var(--space-5);
+    padding: var(--space-5) var(--space-5) 0;
   }
 
   .prose .page-author__photo {
-    width: 4rem;
+    width: 5.5rem;
   }
 }
 

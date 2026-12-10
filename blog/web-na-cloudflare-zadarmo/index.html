@@ -52,7 +52,8 @@
   <link rel="stylesheet" href="/css/variables.css?v=20261210f">
   <link rel="stylesheet" href="/css/layout.css?v=20261209a">
   <link rel="stylesheet" href="/css/components/footer.css?v=20261210a">
-  <link rel="stylesheet" href="/css/components/blog.css?v=20261201a">
+  <link rel="stylesheet" href="/css/components/services-grid.css?v=20261210m">
+  <link rel="stylesheet" href="/css/components/blog.css?v=20261210a">
 
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -168,7 +169,7 @@
         <li class="site-menu__item"><a href="/eventy/" class="site-menu__link">Eventy</a></li>
         <li class="site-menu__item"><a href="/it-siete/" class="site-menu__link">IT siete</a></li>
         <li class="site-menu__item"><a href="/blog/" class="site-menu__link" aria-current="true">Blog</a></li>
-        <li class="site-menu__item"><a href="#contact" class="site-menu__link">Kontakt</a></li>
+        <li class="site-menu__item"><a href="/kontakt/" class="site-menu__link">Kontakt</a></li>
       </ul>
     </nav>
     <div class="site-header__actions">
@@ -190,7 +191,7 @@
         <li class="site-nav__item"><a href="/eventy/" class="site-nav__link">Eventy</a></li>
         <li class="site-nav__item"><a href="/it-siete/" class="site-nav__link">IT siete</a></li>
         <li class="site-nav__item"><a href="/blog/" class="site-nav__link" aria-current="true">Blog</a></li>
-        <li class="site-nav__item"><a href="#contact" class="site-nav__link">Kontakt</a></li>
+        <li class="site-nav__item"><a href="/kontakt/" class="site-nav__link">Kontakt</a></li>
       </ul>
       <a href="tel:+421915697915" class="site-nav__phone">+421 915 697 915</a>
     </div>
@@ -201,7 +202,7 @@
 
     <article>
       <header class="in">
-        <p class="kicker">Tvorba webu</p>
+        <p class="kicker">Weby</p>
         <h1 class="a-title">Dá sa web hostovať na Cloudflare zadarmo a ako ho presunúť z bežného hostingu</h1>
         <p class="lede">Statický web sa dá hostovať na Cloudflare Workers zadarmo: podľa dokumentácie Cloudflare sú požiadavky na statické súbory „free and unlimited“. Doména zadarmo nie je. Web s databázou alebo PHP takto hostovať nejde.</p>
         <div class="byline">
@@ -287,11 +288,6 @@
       <div class="year"><span>Čítajte ďalej</span></div>
       <ul class="cards">
         <li class="card">
-          <h2 class="card__title"><a href="/tvorba-webu/">Tvorba webu na mieru</a></h2>
-          <p class="card__desc">Čo pri tejto službe robím a ako prebieha.</p>
-          <span class="card__go" aria-hidden="true">→</span>
-        </li>
-        <li class="card">
           <h2 class="card__title"><a href="/blog/ako-sa-objavit-v-odpovediach-chatgpt/">Ako sa objaviť v odpovediach ChatGPT a iných AI asistentov</a></h2>
           <p class="card__desc">Ďalší praktický článok z blogu.</p>
           <span class="card__go" aria-hidden="true">→</span>
@@ -304,6 +300,25 @@
       </ul>
     </section>
   </main>
+
+      <!-- Oblasti: navigácia po hlavných oblastiach vo farbe ich pásu, otázka zákazníka z hlavnej stránky (D-0070) -->
+    <nav class="section services" id="kam-dalej" aria-label="Oblasti">
+      <div class="container">
+
+        <header class="section-lead">
+          <h2 class="section-lead__headline"><span class="headline-mark">Oblasti</span></h2>
+        </header>
+
+        <ul class="svc svc--oblasti">
+          <li class="svc__item oblast--inovacie"><a class="svc__row" href="/inovacie/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">Inovácie</span></h3><q class="svc__text">Mám nápad na novú službu. Dá sa vôbec spraviť?</q></span></a></li>
+          <li class="svc__item oblast--ai"><a class="svc__row" href="/ai-agenti/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">AI agenti</span></h3><q class="svc__text">Ako spravíme, aby sa faktúry spracovávali samé?</q></span></a></li>
+          <li class="svc__item oblast--weby"><a class="svc__row" href="/tvorba-webu/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">Weby</span></h3><q class="svc__text">Vedeli by sme mať web, ktorý letí aj v&nbsp;mobile?</q></span></a></li>
+          <li class="svc__item oblast--eventy"><a class="svc__row" href="/eventy/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">Eventy</span></h3><q class="svc__text">Čo keby konferenciu videli aj ľudia doma?</q></span></a></li>
+          <li class="svc__item oblast--siete"><a class="svc__row" href="/it-siete/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">IT siete</span></h3><q class="svc__text">Ako dostaneme dobrú Wi-Fi do celej budovy?</q></span></a></li>
+        </ul>
+
+      </div>
+    </nav>
 
   <section id="contact" class="section section--narrow footer">
     <div class="container">
@@ -367,6 +382,7 @@
           <ul>
           <li><a href="/ako-pracujem/">Kto som</a></li>
           <li><a href="/referencie/">Referencie</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
           </ul>
         </nav>
         <nav aria-label="Blog">

@@ -26,6 +26,8 @@
 
   // pokojová poloha čipu: v každom páse inde (q citát, l jeho posledný riadok, g CTA, p fotka, c čip)
   var REST = {
+    inovacie: { d: function (q, l, g, p, c) { return [q.right + 56, q.top + 10]; },
+              m: function (q, l, g, p, c) { return [q.left + q.width * .6 - c.w / 2, q.top - 62]; } },
     weby:   { d: function (q, l, g, p, c) { return [q.right + 70, q.top - 14]; },
               m: function (q, l, g, p, c) { return [q.right - c.w, q.top - 62]; } },
     eventy: { d: function (q, l, g, p, c) { return [q.left + q.width * .5, q.top - 76]; },

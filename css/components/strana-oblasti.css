@@ -1,7 +1,7 @@
 /* Podstránka oblasti (D-0034): pokračuje v páse z hlavnej stránky.
-   <html class="strana strana--weby|eventy|ai|siete">: farby oblasti (variables.css, --o-*) prepíšu tému celej stránky
+   <html class="strana strana--inovacie|weby|eventy|ai|siete">: farby oblasti (variables.css, --o-*) prepíšu tému celej stránky
    (pozadie, text, čiary, zvýraznenie, tlačidlá, hlavička aj päta); úvod .strana-hero má fotku a svetlo ako pás.
-   Prepínač témy majú iba Weby a AI agenti (v tmavej téme stmavnú); Eventy a IT siete sú tmavé v oboch témach. */
+   Prepínač témy majú iba Weby a AI agenti (v tmavej téme stmavnú); Inovácie, Eventy a IT siete sú tmavé v oboch témach. */
 
 .strana,
 .strana body {
@@ -24,7 +24,7 @@
   color: var(--o-fg);
 }
 
-.strana--eventy .theme-btn, .strana--siete .theme-btn { display: none; }
+.strana--inovacie .theme-btn, .strana--eventy .theme-btn, .strana--siete .theme-btn { display: none; }
 
 /* tlačidlá v akcente oblasti */
 .strana .link-arrow,

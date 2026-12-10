@@ -50,8 +50,10 @@
 .strana-hero .section-lead { margin: 0; }
 .strana-hero .section-lead__subhead { max-width: 36em; }
 .strana-hero__foto { display: block; width: 100%; height: auto; }
-/* AI agenti: roboty siahajú k pravému okraju okna ako na hlavnej stránke */
-.strana--ai .strana-hero__foto { margin-right: min(0px, calc((1360px - 100vw) / 2)); }
+/* AI agenti a IT siete: robot a rack sú orezané už na zdrojovej fotke, preto fotka siaha k pravému okraju okna aj na širokej obrazovke (D-0062).
+   Posun o voľné miesto vedľa obsahu (100cqw je šírka úvodu bez posuvníka); margin-right v mriežke fotku neposunul (operátor 2026-12-10). */
+.strana--ai .strana-hero__foto,
+.strana--siete .strana-hero__foto { position: relative; left: max(0px, calc((100cqw - 1360px) / 2)); }
 /* roboty sú orezané už na zdrojovej fotke: vľavo sa okraj rozplynie do pozadia ako v páse na hlavnej stránke (D-0062) */
 .strana--ai .strana-hero__foto { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%); mask-image: linear-gradient(90deg, transparent, #000 18%); }
 
@@ -60,5 +62,6 @@
   .strana-hero__txt { padding: 40px 20px 8px; }
   .strana-hero__foto { width: min(64%, 360px); justify-self: end; }
   /* na mobile cez celú šírku: oba orezané okraje zdrojovej fotky sú na okrajoch obrazovky, fotka je celá (D-0062) */
-  .strana--ai .strana-hero__foto { width: 100%; margin-right: 0; -webkit-mask-image: none; mask-image: none; }
+  .strana--ai .strana-hero__foto { width: 100%; left: 0; -webkit-mask-image: none; mask-image: none; }
+  .strana--siete .strana-hero__foto { left: 0; }
 }

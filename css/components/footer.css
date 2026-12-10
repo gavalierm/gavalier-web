@@ -305,3 +305,8 @@
 .site-footer .footer__col > nav + nav {
   margin-top: var(--space-8);
 }
+
+/* podstránka Kontakt: kontakt je hlavný obsah hneď pod hlavičkou, bez druhej čiary pod ňou */
+.page-main > .footer:first-child {
+  border-top: 0;
+}

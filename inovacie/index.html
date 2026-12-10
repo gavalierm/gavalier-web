@@ -54,7 +54,7 @@
   <link rel="stylesheet" href="/css/sections/experience.css?v=20261124b">
   <link rel="stylesheet" href="/css/sections/how-it-works.css?v=20260514">
   <link rel="stylesheet" href="/css/components/page.css?v=20261210d">
-  <link rel="stylesheet" href="/css/components/services-grid.css?v=20261209a">
+  <link rel="stylesheet" href="/css/components/services-grid.css?v=20261210e">
   <link rel="stylesheet" href="/css/components/strana-oblasti.css?v=20261210d">
 
   <!-- Schema.org -->
@@ -269,31 +269,25 @@
           <p class="faq__a">Nie. Opíšte to bežnými slovami a na detaily sa spýtam.</p>
         </details>
       </div>
-      <h2>Povedzte mi o svojom nápade</h2>
-      <p>Stačí zavolať alebo napísať jednu vetu.</p>
-      <div class="page-cta">
-        <a href="tel:+421915697915" class="link-arrow">+421 915 697 915</a>
-        <a href="mailto:marcel@gavalier.sk?subject=N%C3%A1pad" class="link-arrow">Napísať</a>
-      </div>
     </div>
     </section>
-    <!-- Kam ďalej — rozcestník ako na úvodnej stránke -->
-    <section class="section services" id="kam-dalej">
+    <!-- Ďalšie oblasti: navigácia po hlavných oblastiach vo farbe ich pásu, otázka zákazníka z hlavnej stránky -->
+    <nav class="section services" id="kam-dalej" aria-label="Ďalšie oblasti">
       <div class="container">
 
         <header class="section-lead">
-          <h2 class="section-lead__headline"><span class="headline-mark">Kam ďalej</span></h2>
+          <h2 class="section-lead__headline"><span class="headline-mark">Ďalšie oblasti</span></h2>
         </header>
 
-        <ul class="svc">
-          <li class="svc__item"><a class="svc__row" href="/ai-agenti/"><span class="svc__meta"><span class="svc__index">01</span><span class="svc__group">Oblasť</span></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">AI agenti pre firmy</span></h3><span class="svc__text">Keď sa má práca s&nbsp;údajmi a&nbsp;textom robiť sama.</span></span></a></li>
-          <li class="svc__item"><a class="svc__row" href="/tvorba-webu/"><span class="svc__meta"><span class="svc__index">02</span><span class="svc__group">Oblasť</span></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">Tvorba webu na mieru</span></h3><span class="svc__text">Keď nápad potrebuje web alebo aplikáciu.</span></span></a></li>
-          <li class="svc__item"><a class="svc__row" href="/eventy/"><span class="svc__meta"><span class="svc__index">03</span><span class="svc__group">Oblasť</span></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">Zvuk, video a live streaming na podujatia</span></h3><span class="svc__text">Keď je nápad podujatie, ktoré majú vidieť aj ľudia doma.</span></span></a></li>
-          <li class="svc__item"><a class="svc__row" href="/it-siete/"><span class="svc__meta"><span class="svc__index">04</span><span class="svc__group">Oblasť</span></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">IT siete a bezpečnosť</span></h3><span class="svc__text">Keď nápad stojí na spoľahlivej sieti.</span></span></a></li>
+        <ul class="svc svc--oblasti">
+          <li class="svc__item oblast--ai"><a class="svc__row" href="/ai-agenti/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">AI agenti</span></h3><q class="svc__text">Ako spravíme, aby sa faktúry spracovávali samé?</q></span></a></li>
+          <li class="svc__item oblast--weby"><a class="svc__row" href="/tvorba-webu/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">Weby</span></h3><q class="svc__text">Vedeli by sme mať web, ktorý letí aj v&nbsp;mobile?</q></span></a></li>
+          <li class="svc__item oblast--eventy"><a class="svc__row" href="/eventy/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">Eventy</span></h3><q class="svc__text">Čo keby konferenciu videli aj ľudia doma?</q></span></a></li>
+          <li class="svc__item oblast--siete"><a class="svc__row" href="/it-siete/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">IT siete</span></h3><q class="svc__text">Ako dostaneme dobrú Wi-Fi do celej budovy?</q></span></a></li>
         </ul>
 
       </div>
-    </section>
+    </nav>
   </main>
 
   <section id="contact" class="section section--narrow footer">
@@ -301,6 +295,7 @@
 
       <header class="section-lead">
         <h2 class="section-lead__headline"><span class="headline-mark">Zavolajte.</span></h2>
+        <p class="section-lead__subhead">Povedzte mi o svojom nápade. Stačí jedna veta.</p>
       </header>
 
       <div class="footer__channels">
@@ -308,7 +303,7 @@
           <span class="footer__channel-label">Telefón</span>
           <span class="footer__channel-value">+421 915 697 915</span>
         </a>
-        <a href="mailto:marcel@gavalier.sk" class="footer__channel">
+        <a href="mailto:marcel@gavalier.sk?subject=N%C3%A1pad" class="footer__channel">
           <span class="footer__channel-label">Email</span>
           <span class="footer__channel-value">marcel@gavalier.sk</span>
         </a>

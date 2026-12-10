@@ -11,7 +11,7 @@
 /* farba textu pásu aj pod myšou: a:hover v base.css by texty prefarbil */
 a.oblast, a.oblast:hover { color: var(--fg); }
 
-/* farby oblastí (.oblast--weby, --eventy, --ai, --siete) sú v variables.css, spoločné s podstránkou oblasti */
+/* farby oblastí (.oblast--inovacie, --weby, --eventy, --ai, --siete) sú v variables.css, spoločné s podstránkou oblasti */
 
 .oblast__in {
   position: relative; max-width: 1360px; margin: 0 auto; min-height: 400px;
@@ -54,9 +54,10 @@ a.oblast, a.oblast:hover { color: var(--fg); }
 }
 .oblast__cta svg:first-child { animation: oblast-nudge 3s cubic-bezier(.16, 1, .3, 1) infinite; }
 .oblast__cta svg + svg { transform: translateX(-64px); }
-.oblast:nth-child(2) .oblast__cta svg:first-child { animation-delay: .75s; }
-.oblast:nth-child(3) .oblast__cta svg:first-child { animation-delay: 1.5s; }
-.oblast:nth-child(4) .oblast__cta svg:first-child { animation-delay: 2.25s; }
+.oblast:nth-child(2) .oblast__cta svg:first-child { animation-delay: .6s; }
+.oblast:nth-child(3) .oblast__cta svg:first-child { animation-delay: 1.2s; }
+.oblast:nth-child(4) .oblast__cta svg:first-child { animation-delay: 1.8s; }
+.oblast:nth-child(5) .oblast__cta svg:first-child { animation-delay: 2.4s; }
 .oblast:hover .oblast__cta svg:first-child, .oblast:focus-visible .oblast__cta svg:first-child { animation: none; transform: translateX(64px); }
 .oblast:hover .oblast__cta svg + svg, .oblast:focus-visible .oblast__cta svg + svg { transform: translateX(0); }
 @keyframes oblast-nudge {

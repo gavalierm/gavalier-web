@@ -62,7 +62,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core CSS -->
-  <link rel="stylesheet" href="css/variables.css?v=20261209c">
+  <link rel="stylesheet" href="css/variables.css?v=20261210a">
   <link rel="stylesheet" href="css/base.css?v=20261209a">
   <link rel="stylesheet" href="css/layout.css?v=20261209a">
   <link rel="stylesheet" href="css/components/rolovanie.css?v=20261210b">
@@ -71,7 +71,7 @@
   <link rel="stylesheet" href="css/components/site-nav.css?v=20261209a">
   <link rel="stylesheet" href="css/components/footer.css?v=20261124a">
   <link rel="stylesheet" href="css/sections/experience.css?v=20261124b">
-  <link rel="stylesheet" href="css/components/rozcestnik.css?v=20261209d">
+  <link rel="stylesheet" href="css/components/rozcestnik.css?v=20261210a">
 
 
   <!-- Schema.org Structured Data for SEO and AI -->
@@ -152,7 +152,7 @@
         "url": "https://www.gavalier.sk/",
         "logo": "https://www.gavalier.sk/assets/logo.min.svg",
         "image": "https://www.gavalier.sk/assets/gavo_edited.png",
-        "description": "Automatizácie a AI, weby a aplikácie, zvuk a video na eventy; siete a infraštruktúru koordinuje s preverenými partnermi. Klient napíše alebo zavolá, čo rieši, a Marcel Gavalier povie rovno, či a ako sa to dá, čo to bude stáť a dokedy. Rozsah sa dá spraviť vo viacerých verziách, od tej, ktorá rieši to najdôležitejšie, po plnú. Tri oblasti: AI a automatizácie, Web, Technika (zvuk, video a live streaming na podujatia; siete s preverenými partnermi). AI-first prístup, Claude Code v pipeline, tím preverených freelancerov. Hovor aj návrh riešenia sú zadarmo a nezáväzné.",
+        "description": "Automatizácie a AI, weby a aplikácie, zvuk a video na eventy; siete a infraštruktúru koordinuje s preverenými partnermi. Klient napíše alebo zavolá, čo rieši, a Marcel Gavalier povie rovno, či a ako sa to dá, čo to bude stáť a dokedy. Rozsah sa dá spraviť vo viacerých verziách, od tej, ktorá rieši to najdôležitejšie, po plnú. Oblasti: Inovácie (nápad na novú službu, produkt alebo spôsob práce), AI a automatizácie, Web, Technika (zvuk, video a live streaming na podujatia; siete s preverenými partnermi). AI-first prístup, Claude Code v pipeline, tím preverených freelancerov. Hovor aj návrh riešenia sú zadarmo a nezáväzné.",
         "telephone": "+421915697915",
         "email": "marcel@gavalier.sk",
         "taxID": "1080715911",
@@ -192,6 +192,26 @@
           "@type": "OfferCatalog",
           "name": "Služby",
           "itemListElement": [
+            {
+              "@type": "OfferCatalog",
+              "name": "Inovácie",
+              "description": "Nápad na novú službu, produkt alebo spôsob práce: rozbor, návrh a prvá verzia.",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "@id": "https://www.gavalier.sk/inovacie/#service",
+                    "name": "Inovácie",
+                    "description": "Nápad na novú službu, produkt alebo spôsob práce: rozbor, návrh a prvá verzia s dnešnými nástrojmi (AI, web, technika na podujatia, siete).",
+                    "url": "https://www.gavalier.sk/inovacie/",
+                    "provider": {
+                      "@id": "https://www.gavalier.sk/#service"
+                    }
+                  }
+                }
+              ]
+            },
             {
               "@type": "OfferCatalog",
               "name": "AI a automatizácie",
@@ -427,9 +447,10 @@
     <a href="/" class="site-header__brand">Marcel Gavalier</a>
     <nav class="site-menu" aria-label="Hlavné menu">
       <ul class="site-menu__list">
+        <li class="site-menu__item"><a href="/inovacie/" class="site-menu__link">Inovácie</a></li>
+        <li class="site-menu__item"><a href="/ai-agenti/" class="site-menu__link">AI agenti</a></li>
         <li class="site-menu__item"><a href="/tvorba-webu/" class="site-menu__link">Weby</a></li>
         <li class="site-menu__item"><a href="/eventy/" class="site-menu__link">Eventy</a></li>
-        <li class="site-menu__item"><a href="/ai-agenti/" class="site-menu__link">AI agenti</a></li>
         <li class="site-menu__item"><a href="/it-siete/" class="site-menu__link">IT siete</a></li>
         <li class="site-menu__item"><a href="/blog/" class="site-menu__link">Blog</a></li>
         <li class="site-menu__item"><a href="#contact" class="site-menu__link">Kontakt</a></li>
@@ -448,9 +469,10 @@
   <nav class="site-nav" id="siteNav" aria-label="Mobilné menu" hidden>
     <div class="site-nav__inner">
       <ul class="site-nav__list">
+        <li class="site-nav__item"><a href="/inovacie/" class="site-nav__link">Inovácie</a></li>
+        <li class="site-nav__item"><a href="/ai-agenti/" class="site-nav__link">AI agenti</a></li>
         <li class="site-nav__item"><a href="/tvorba-webu/" class="site-nav__link">Weby</a></li>
         <li class="site-nav__item"><a href="/eventy/" class="site-nav__link">Eventy</a></li>
-        <li class="site-nav__item"><a href="/ai-agenti/" class="site-nav__link">AI agenti</a></li>
         <li class="site-nav__item"><a href="/it-siete/" class="site-nav__link">IT siete</a></li>
         <li class="site-nav__item"><a href="/blog/" class="site-nav__link">Blog</a></li>
         <li class="site-nav__item"><a href="#contact" class="site-nav__link">Kontakt</a></li>
@@ -483,6 +505,38 @@
 
     <!-- Rozcestník: oblasti vo farbe svojich podstránok, nápady zákazníka s výsledkom (D-0034, D-0035, js/rozcestnik.js) -->
     <nav class="rozcestnik" aria-label="Oblasti">
+      <a class="oblast oblast--inovacie" data-oblast="inovacie" href="/inovacie/">
+        <div class="oblast__in">
+          <div class="oblast__txt">
+            <h2 class="oblast__nazov">Inovácie</h2>
+            <div class="oblast__napady">
+              <div class="oblast__napad is-on"><q class="oblast__citat"><span>Mám nápad na novú službu. Dá sa vôbec spraviť?</span></q><p class="oblast__vysledok">Poviem rovno, či a&nbsp;ako sa dá, čo to bude stáť a&nbsp;dokedy.</p></div>
+              <div class="oblast__napad"><q class="oblast__citat"><span>Čo keby to, čo robíme na papieri, šlo úplne inak?</span></q><p class="oblast__vysledok">Spolu prejdeme celý postup a&nbsp;navrhnem, ako ho spraviť moderne.</p></div>
+              <div class="oblast__napad"><q class="oblast__citat"><span>Kde začať, keď máme nápad, ale nie plán?</span></q><p class="oblast__vysledok">Začneme rozhovorom. Z&nbsp;nápadu spolu spravíme plán a&nbsp;prvú verziu.</p></div>
+            </div>
+            <span class="oblast__cta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <img class="oblast__foto" src="assets/rozcestnik/foto-5.webp" width="800" height="800" alt="Marcel Gavalier v čiernom tričku" loading="lazy" decoding="async">
+          <svg class="oblast__sipka" aria-hidden="true"><path/><path/></svg>
+          <span class="oblast__zakaznik" aria-hidden="true">Zákazník</span>
+        </div>
+      </a>
+      <a class="oblast oblast--ai" data-oblast="ai" href="/ai-agenti/">
+        <div class="oblast__in">
+          <div class="oblast__txt">
+            <h2 class="oblast__nazov">AI agenti</h2>
+            <div class="oblast__napady">
+              <div class="oblast__napad is-on"><q class="oblast__citat"><span>Ako spravíme, aby sa faktúry spracovávali samé?</span></q><p class="oblast__vysledok">AI agent si podklady vezme z&nbsp;mailu. Faktúra vznikne sama, vy ju iba potvrdíte.</p></div>
+              <div class="oblast__napad"><q class="oblast__citat"><span>Dokázali by sme zákazníkom odpovedať aj o&nbsp;polnoci?</span></q><p class="oblast__vysledok">AI agent odpovie na bežné otázky. Zložité veci pošle vám.</p></div>
+              <div class="oblast__napad"><q class="oblast__citat"><span>Nešlo by to, aby sa objednávky zapisovali samé?</span></q><p class="oblast__vysledok">AI agent objednávku prečíta a&nbsp;zapíše. Vy vidíte hotový zoznam.</p></div>
+            </div>
+            <span class="oblast__cta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <img class="oblast__foto" src="assets/rozcestnik/foto-3.webp" width="800" height="800" alt="Marcel Gavalier s tabletom medzi robotmi" loading="lazy" decoding="async">
+          <svg class="oblast__sipka" aria-hidden="true"><path/><path/></svg>
+          <span class="oblast__zakaznik" aria-hidden="true">Zákazník</span>
+        </div>
+      </a>
       <a class="oblast oblast--weby" data-oblast="weby" href="/tvorba-webu/">
         <div class="oblast__in">
           <div class="oblast__txt">
@@ -511,22 +565,6 @@
             <span class="oblast__cta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
           <img class="oblast__foto" src="assets/rozcestnik/foto-4.webp" width="800" height="800" alt="Marcel Gavalier so slúchadlami a visačkou CREW" loading="lazy" decoding="async">
-          <svg class="oblast__sipka" aria-hidden="true"><path/><path/></svg>
-          <span class="oblast__zakaznik" aria-hidden="true">Zákazník</span>
-        </div>
-      </a>
-      <a class="oblast oblast--ai" data-oblast="ai" href="/ai-agenti/">
-        <div class="oblast__in">
-          <div class="oblast__txt">
-            <h2 class="oblast__nazov">AI agenti</h2>
-            <div class="oblast__napady">
-              <div class="oblast__napad is-on"><q class="oblast__citat"><span>Ako spravíme, aby sa faktúry spracovávali samé?</span></q><p class="oblast__vysledok">AI agent si podklady vezme z&nbsp;mailu. Faktúra vznikne sama, vy ju iba potvrdíte.</p></div>
-              <div class="oblast__napad"><q class="oblast__citat"><span>Dokázali by sme zákazníkom odpovedať aj o&nbsp;polnoci?</span></q><p class="oblast__vysledok">AI agent odpovie na bežné otázky. Zložité veci pošle vám.</p></div>
-              <div class="oblast__napad"><q class="oblast__citat"><span>Nešlo by to, aby sa objednávky zapisovali samé?</span></q><p class="oblast__vysledok">AI agent objednávku prečíta a&nbsp;zapíše. Vy vidíte hotový zoznam.</p></div>
-            </div>
-            <span class="oblast__cta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-          <img class="oblast__foto" src="assets/rozcestnik/foto-3.webp" width="800" height="800" alt="Marcel Gavalier s tabletom medzi robotmi" loading="lazy" decoding="async">
           <svg class="oblast__sipka" aria-hidden="true"><path/><path/></svg>
           <span class="oblast__zakaznik" aria-hidden="true">Zákazník</span>
         </div>
@@ -600,6 +638,7 @@
         <nav aria-label="Služby">
           <span class="footer__links-title">Služby</span>
           <ul>
+          <li><a href="/inovacie/">Inovácie</a></li>
           <li><a href="/ai-poradenstvo/">AI poradenstvo pre firmy</a></li>
           <li><a href="/automatizacia/">Automatizácia firemných procesov</a></li>
           <li><a href="/ai-agenti/">AI agenti pre firmy</a></li>
@@ -642,7 +681,7 @@
   <script src="js/site-nav.js?v=20261209a" defer></script>
   <script src="js/code-layers.js?v=20261209b" defer></script>
   <script src="js/rolovanie.js?v=20261209d" defer></script>
-  <script src="js/rozcestnik.js?v=20261209d" defer></script>
+  <script src="js/rozcestnik.js?v=20261210a" defer></script>
 
   <!-- Cloudflare Web Analytics: počítadlo návštev a rýchlosti bez cookies (nepotrebuje súhlas, preto mimo js/suhlas.js) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "570f14d9274c46978dc13fc6789f06a0"}'></script>

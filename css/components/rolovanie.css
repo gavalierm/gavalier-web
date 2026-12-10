@@ -1,12 +1,20 @@
 /* ========================================
    Rolovanie — úvod: postava sa pri rolovaní prezlieka do profesií
-   Pozadie: svetlá téma modrá, tmavá téma tmavá scéna s modrým svetlom nad postavou
-   (rovnaké svetlo nad scénou ako pás Eventy, D-0034). Skript: js/rolovanie.js
+   Pozadie je ateliér so svetlom za postavou (D-0038, D-0041): svetlá téma modrá, za postavou svetlejšia,
+   dole a k okrajom tmavne; tmavá téma tmavá scéna s modrým svetlom (ako svetlo nad scénou v páse Eventy, D-0034).
+   Horný okraj ostáva čistá farba úvodu, aby nadväzoval na hlavičku. Skript: js/rolovanie.js
    ======================================== */
 
-:root { --rol-bg: #1881fa; --rol-glow: none; }
+:root {
+  --rol-bg: #1881fa;
+  --rol-glow: radial-gradient(ellipse 75% 55% at var(--rol-glow-x, 50%) 62%, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 120% 110% at 50% 0%, rgba(3, 40, 110, 0) 55%, rgba(3, 40, 110, .45) 100%);
+  /* farba dna ateliéru pod postavou (spodný prechod obrazu na mobile) */
+  --rol-floor: color-mix(in srgb, #1881fa 64%, rgb(3, 40, 110));
+}
 [data-theme='dark'] {
   --rol-bg: #0A0A0B;
+  --rol-floor: #0A0A0B;
   --rol-glow: radial-gradient(ellipse 75% 55% at var(--rol-glow-x, 50%) 62%, rgba(24, 129, 250, .5), rgba(24, 129, 250, 0) 70%);
 }
 @media (min-width: 821px) { :root { --rol-glow-x: 70%; } } /* počítač: postava stojí vpravo */
@@ -237,7 +245,7 @@
     right: 0;
     bottom: 0;
     height: calc(var(--s, 100cqw) * 0.16);
-    background: linear-gradient(color-mix(in srgb, var(--rol-bg) 0%, transparent), var(--rol-bg));
+    background: linear-gradient(color-mix(in srgb, var(--rol-floor) 0%, transparent), var(--rol-floor));
   }
   /* nadpis a pod ním popis hore nad hlavou, na stred, za postavou */
   .rol__steps {

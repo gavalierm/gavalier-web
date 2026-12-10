@@ -46,9 +46,10 @@
 
   <!-- CSS blogu (samostatné, bez ostatných štýlov webu) -->
   <link rel="stylesheet" href="/css/components/site-nav.css?v=20261209a">
-  <link rel="stylesheet" href="/css/variables.css?v=20261210e">
+  <link rel="stylesheet" href="/css/variables.css?v=20261210f">
   <link rel="stylesheet" href="/css/layout.css?v=20261209a">
-  <link rel="stylesheet" href="/css/components/footer.css?v=20261124a">
+  <link rel="stylesheet" href="/css/components/footer.css?v=20261210a">
+  <link rel="stylesheet" href="/css/components/services-grid.css?v=20261210m">
   <link rel="stylesheet" href="/css/components/blog.css?v=20261201a">
 
   <!-- Schema.org -->
@@ -343,6 +344,24 @@
         </div>
       </li>
     </ul>
+      <!-- Oblasti: navigácia po hlavných oblastiach vo farbe ich pásu, otázka zákazníka z hlavnej stránky (D-0070) -->
+    <nav class="section services" id="kam-dalej" aria-label="Oblasti">
+      <div class="container">
+
+        <header class="section-lead">
+          <h2 class="section-lead__headline"><span class="headline-mark">Oblasti</span></h2>
+        </header>
+
+        <ul class="svc svc--oblasti">
+          <li class="svc__item oblast--inovacie"><a class="svc__row" href="/inovacie/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">Inovácie</span></h3><q class="svc__text">Mám nápad na novú službu. Dá sa vôbec spraviť?</q></span></a></li>
+          <li class="svc__item oblast--ai"><a class="svc__row" href="/ai-agenti/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">AI agenti</span></h3><q class="svc__text">Ako spravíme, aby sa faktúry spracovávali samé?</q></span></a></li>
+          <li class="svc__item oblast--weby"><a class="svc__row" href="/tvorba-webu/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">Weby</span></h3><q class="svc__text">Vedeli by sme mať web, ktorý letí aj v&nbsp;mobile?</q></span></a></li>
+          <li class="svc__item oblast--eventy"><a class="svc__row" href="/eventy/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">Eventy</span></h3><q class="svc__text">Čo keby konferenciu videli aj ľudia doma?</q></span></a></li>
+          <li class="svc__item oblast--siete"><a class="svc__row" href="/it-siete/"><span class="svc__meta"></span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="svc__body"><h3 class="svc__name"><span class="svc__mark">IT siete</span></h3><q class="svc__text">Ako dostaneme dobrú Wi-Fi do celej budovy?</q></span></a></li>
+        </ul>
+
+      </div>
+    </nav>
   </main>
 
   <section id="contact" class="section section--narrow footer">
@@ -350,6 +369,7 @@
 
       <header class="section-lead">
         <h2 class="section-lead__headline"><span class="headline-mark">Zavolajte.</span></h2>
+        <p class="section-lead__subhead">Stačí jedna veta o&nbsp;vašom nápade. Zvyšok vymyslíme spolu.</p>
       </header>
 
       <div class="footer__channels">
@@ -389,16 +409,22 @@
             </div>
           </dl>
         </div>
-        <nav aria-label="Služby">
-          <span class="footer__links-title">Služby</span>
+        <nav aria-label="Oblasti">
+          <span class="footer__links-title">Oblasti</span>
           <ul>
           <li><a href="/inovacie/">Inovácie</a></li>
-          <li><a href="/ai-agenti/">AI agenti pre firmy</a></li>
-          <li><a href="/tvorba-webu/">Tvorba webu na mieru</a></li>
-          <li><a href="/seo-llm-optimalizacia/">SEO optimalizácia webu pre Google a AI</a></li>
-          <li><a href="/eventy/">Zvuk, video a live streaming na podujatia</a></li>
-          <li><a href="/it-siete/">IT siete a bezpečnosť</a></li>
-          <li><a href="/ako-pracujem/">Ako pracujem</a></li>
+          <li><a href="/ai-agenti/">AI agenti</a></li>
+          <li><a href="/tvorba-webu/">Weby</a></li>
+          <li><a href="/seo-llm-optimalizacia/">SEO pre Google a&nbsp;AI</a></li>
+          <li><a href="/eventy/">Eventy</a></li>
+          <li><a href="/it-siete/">IT siete</a></li>
+          </ul>
+        </nav>
+        <div class="footer__col">
+        <nav aria-label="O mne">
+          <span class="footer__links-title">O mne</span>
+          <ul>
+          <li><a href="/ako-pracujem/">Kto som</a></li>
           <li><a href="/referencie/">Referencie</a></li>
           </ul>
         </nav>
@@ -410,6 +436,7 @@
           <li><a href="/blog/">Všetky články</a></li>
           </ul>
         </nav>
+        </div>
       </div>
     </div>
   </footer>

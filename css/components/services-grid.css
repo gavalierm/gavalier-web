@@ -275,3 +275,13 @@
     color: var(--o-on);
   }
 }
+
+/* Oblasti na stránkach mimo oblastí (Kto som, 404): všetkých päť v jednom riadku na počítači */
+@media (min-width: 1100px) {
+  .svc--oblasti:has(> :nth-child(5)) { grid-template-columns: repeat(5, 1fr); }
+  .svc--oblasti:has(> :nth-child(5)) > .svc__item:nth-child(4n) { border-right: 1px solid var(--theme-border-color-strong); }
+  .svc--oblasti:has(> :nth-child(5)) > .svc__item:last-child { border-right: 0; }
+}
+
+/* AI agenti má akcent čierny: v tmavej téme biely, aby bol štvorček vidieť */
+[data-theme="dark"] .svc--oblasti .oblast--ai { --o-ac: #fff; --o-on: #111; }

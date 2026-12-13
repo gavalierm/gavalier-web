@@ -17,7 +17,7 @@
     s.innerHTML = s.innerHTML.replace(/(id="|url\(#|href="#|aria-labelledby=")([A-Za-z0-9]+)/g, `$1$2-${i}`);
     const anchor = i === 0 ? step.querySelector('.actions') : step.querySelector('.sw') || step.querySelector('p');
     /* kapitoly 0 a 1 majú iba okno rozhovoru: na mobile scénu orež na okno, nech pod ním nie je prázdne miesto */
-    if (i < 2) { const v = s.querySelector('svg'); v.setAttribute('viewBox', i ? '0 200 480 220' : '0 120 480 380'); v.classList.add('stage__svg--crop'); }
+    if (i < 2) { const v = s.querySelector('svg'); v.setAttribute('viewBox', i ? '0 138 480 282' : '0 58 480 442'); v.classList.add('stage__svg--crop'); }
     anchor.after(s);
   });
   const stages = [...document.querySelectorAll('.stage')];

@@ -1,4 +1,4 @@
-/* secondbrain.gavalier.sk: príbeh pri rolovaní (scéna sa mení podľa kapitoly), záznamy brainu, „to je zle“, záložky boardu a terminál.
+/* secondbrain.gavalier.sk: príbeh pri rolovaní (scéna sa mení podľa kapitoly), záznamy brainu, záložky boardu a terminál.
    Dáta sú vymyslené (kemp pri jazere), rovnaký svet ako snímky boardu. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -119,59 +119,20 @@
   }
 
   /* záznamy brainu: guľa alebo tlačidlo druhu ukáže príklady */
-  let learned = false;
   const RECORDS = {
     memory: [`Kemp má 40 miest pre stany a${NB}12 chatiek.`, 'Sezóna trvá od mája do septembra.', 'Platby idú cez platobnú bránu e-shopu.'],
     decision: ['Chatka sa rezervuje najmenej na 2 noci.', 'Cenník 2027 platí od 1. marca.', 'Web bude aj po nemecky.'],
-    skill: () => ['Pred zmenou cenníka skontroluj rezervácie, ktoré už sú zaplatené.'].concat(learned ? [`Nie testovací kľúč v${NB}ostrom režime, lebo brána vráti 401.`] : []),
+    skill: ['Pred zmenou cenníka skontroluj rezervácie, ktoré už sú zaplatené.'],
     topic: ['Rezervácie na leto 2027', 'Cenník 2027', 'Web po nemecky'],
   };
   const recList = document.getElementById('records');
-  let selKind = 'memory';
   function selectKind(k) {
-    selKind = k;
     document.querySelectorAll('.kind').forEach((b) => { const on = b.dataset.kind === k; b.classList.toggle('is-sel', on); b.setAttribute('aria-pressed', on); });
     document.querySelectorAll('.orb').forEach((o) => o.classList.toggle('is-sel', o.dataset.kind === k));
-    const r = RECORDS[k];
-    recList.replaceChildren(...(typeof r === 'function' ? r() : r).map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+    recList.replaceChildren(...RECORDS[k].map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
   }
   document.querySelectorAll('.kind, .orb').forEach((el) => el.addEventListener('click', () => selectKind(el.dataset.kind)));
   selectKind('memory');
-
-  /* učenie z chyby: „to je zle“ → skill → Skilly +1 (vo všetkých scénach) */
-  const btn = document.getElementById('learnBtn');
-  const out = document.getElementById('learned');
-  const counts = [...document.querySelectorAll('.skill-count')];
-  const skillOrbs = [...document.querySelectorAll('.orb[data-kind="skill"]')];
-  const timers = [];
-  const cls = (fn) => stages.forEach((s) => fn(s.classList));
-  btn.addEventListener('click', () => {
-    timers.splice(0).forEach(clearTimeout);
-    if (learned || stage.classList.contains('is-said')) {
-      learned = false;
-      cls((c) => c.remove('is-said', 'is-written', 'is-learned'));
-      counts.forEach((c) => { c.textContent = '1'; });
-      out.textContent = '';
-      btn.textContent = 'Povedať „to je zle“';
-      if (selKind === 'skill') selectKind('skill');
-      return;
-    }
-    const t = reduce ? 0.2 : 1;
-    cls((c) => c.add('is-said'));
-    out.textContent = 'Agent zapisuje skill…';
-    timers.push(setTimeout(() => cls((c) => c.add('is-written')), 700 * t));
-    timers.push(setTimeout(() => {
-      cls((c) => c.add('is-learned'));
-      learned = true;
-      if (selKind === 'skill') selectKind('skill');
-    }, 2600 * t));
-    timers.push(setTimeout(() => {
-      counts.forEach((c) => { c.textContent = '2'; });
-      skillOrbs.forEach((o) => { o.classList.remove('is-bump'); void o.getBBox(); o.classList.add('is-bump'); });
-      out.innerHTML = '<b>Skilly: 2.</b> Nabudúce si agent pred prepnutím brány skontroluje kľúč sám.';
-      btn.textContent = 'Skúsiť znova';
-    }, 3500 * t));
-  });
 
   /* záložky brain boardu */
   const tabs = [...document.querySelectorAll('.tab')];

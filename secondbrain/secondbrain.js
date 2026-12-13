@@ -15,7 +15,7 @@
     s.dataset.step = String(i);
     s.dataset.own = String(i);
     s.innerHTML = s.innerHTML.replace(/(id="|url\(#|href="#|aria-labelledby=")([A-Za-z0-9]+)/g, `$1$2-${i}`);
-    const anchor = i === 0 ? step.querySelector('.actions') : step.querySelector('p');
+    const anchor = i === 0 ? step.querySelector('.actions') : step.querySelector('.sw') || step.querySelector('p');
     anchor.after(s);
   });
   const stages = [...document.querySelectorAll('.stage')];
@@ -72,11 +72,34 @@
       }
     }
   }
+  /* kapitoly 3–6: prepínač „Zapnúť second brain“ (CTA). Najprv sa prehrá verzia bez second brainu, potom prepínač pulzuje (data-auto v scéne); zapnutý ukáže verziu s ním */
+  const mobile = matchMedia('(max-width: 900px)');
+  const ctl = (i) => (mobile.matches ? steps[i].querySelector('.stage--inline') : stage);
+  const sw = (i) => steps[i] && steps[i].querySelector('.sw');
+  function setMode(st, i, m) {
+    st.dataset.mode = m;
+    const b = sw(i);
+    if (b && ctl(i) === st) { b.setAttribute('aria-checked', String(m === 'b')); b.classList.remove('is-ready'); }
+  }
+  function play(st, i) {
+    clearTimeout(st._auto);
+    setMode(st, i, 'a');
+    const sc = st.querySelector('.sc' + i);
+    if (sc && sc.dataset.auto) st._auto = setTimeout(() => { const b = sw(i); if (b && ctl(i) === st && st.dataset.mode === 'a') b.classList.add('is-ready'); }, +sc.dataset.auto * 1000);
+  }
+  steps.forEach((step, i) => { const b = sw(i); if (b) b.addEventListener('click', () => {
+    const st = ctl(i);
+    clearTimeout(st._auto);
+    if (st.dataset.step !== String(i)) showStep(st, i, true);
+    setMode(st, i, b.getAttribute('aria-checked') === 'true' ? 'a' : 'b');
+  }); });
+
   function showStep(st, step, instant) {
     if (instant) st.classList.add('is-instant');
     st.dataset.step = String(step);
     partsFor(st, step, instant);
     if (instant) { void st.offsetWidth; st.classList.remove('is-instant'); }
+    else play(st, step);
   }
 
   /* počítač: jedna scéna vedľa textu, kapitola podľa rolovania (rozhoduje stred kroku) */

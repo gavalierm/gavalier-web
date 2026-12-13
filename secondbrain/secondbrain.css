@@ -163,6 +163,14 @@ code { font-size: .9em; color: var(--accent); }
 .stage[data-step="6"][data-mode="a"] .sc6 .la .vl,
 .stage[data-step="6"][data-mode="b"] .sc6 .lb .vl { opacity: 1; transition: opacity .45s var(--d); }
 .ln--big { font-size: 20px; }
+/* verzia bez second brainu: opakovanie (počítadlo vpravo) a podráždená odpoveď, ktorá sa zatrasie */
+.rep { fill: var(--stuck) !important; font-weight: 600; }
+.ln--hot { fill: #ffc2c2 !important; font-weight: 600; transform-box: fill-box; }
+.stage[data-step="3"][data-mode="a"] .sc3 .la .ln--hot,
+.stage[data-step="4"][data-mode="a"] .sc4 .la .ln--hot,
+.stage[data-step="5"][data-mode="a"] .sc5 .la .ln--hot,
+.stage[data-step="6"][data-mode="a"] .sc6 .la .ln--hot { animation: shake .5s calc(var(--d) + .35s); }
+@keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 .stage.is-instant .vl { transition: none !important; }
 /* učenie: skill pribudne v brainu, keď ho agent zapíše (verzia so second brainom, riadok „Zapisujem skill.“) */
 .orb__n { transition: opacity .3s; }

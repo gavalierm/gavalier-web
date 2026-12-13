@@ -1,0 +1,24 @@
+/* secondbrain.gavalier.sk: produktová stránka second brain pre AI agentov (plugin workflow). Vzhľad je zo štýlov www.gavalier.sk (podstránka oblasti AI agenti, strana--ai);
+   tu je iba rozloženie, ktoré tie štýly nemajú: úvod bez fotky, tlačidlá na GitHub a obrázky boardu. */
+
+/* úvod bez fotky: text cez celú šírku úvodu */
+.sb .strana-hero__in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.sb .strana-hero__txt { padding-bottom: 56px; }
+/* omrvinky a tlačidlá zarovnané s nadpisom ako na podstránke s fotkou (stĺpec textu 880 px, odsadenie ako .section-lead) */
+.sb .strana-hero .breadcrumb { margin-left: 0; }
+.sb-actions { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 32px; padding: 0 var(--space-4); }
+
+/* obrázky boardu: širšie ako text, mriežka 2 × 2 ako v README */
+.sb-shots { max-width: 1360px; margin: 0 auto; padding: 0 var(--space-4); }
+.sb-shots figure { margin: 0; }
+.sb-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--theme-border-color); }
+.sb-shots figcaption { margin-top: var(--space-4); font-size: 1rem; line-height: var(--leading-normal); color: var(--theme-text-secondary); }
+.sb-shots__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-9) var(--space-7); margin-top: var(--space-9); }
+.sb-tour { padding-top: var(--space-10); }
+
+@media (min-width: 768px) {
+  .sb-shots, .sb-actions { padding: 0 var(--space-6); }
+}
+@media (max-width: 767px) {
+  .sb-shots__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+}

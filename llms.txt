@@ -19,6 +19,10 @@ IČO: 47 786 825 · DIČ: 1080715911
 - [Kontakt](https://www.gavalier.sk/kontakt/): telefón, e-mail a sídlo v Poprade.
 - [Referencie](https://www.gavalier.sk/referencie/): referencie (live stream, weby, správa webu, FOH zvuk, project management) a logá.
 
+## Vlastné projekty
+
+- [Second brain pre AI agentov v Claude Code](https://secondbrain.gavalier.sk/): plugin workflow pre Claude Code (open source, MIT): pamäť projektu v samostatnom git repe (brain), témy namiesto chatu, učenie z chýb cez skilly, hooky ako strážcovia, pošta a budík pre viac agentov a strojov a brain board v prehliadači.
+
 ## Blog
 
 - [Ako sa objaviť v odpovediach ChatGPT a iných AI asistentov](https://www.gavalier.sk/blog/ako-sa-objavit-v-odpovediach-chatgpt/): ktoré crawlery OpenAI čo robia, čo nastaviť v robots.txt a ako písať text, ktorý vie AI použiť.

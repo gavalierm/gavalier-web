@@ -16,6 +16,9 @@ materialy
 local
 node_modules
 wrangler.jsonc
+# secondbrain.gavalier.sk je samostatný worker (wrangler.secondbrain.jsonc), na www sa nenahrá
+secondbrain
+wrangler.secondbrain.jsonc
 .wrangler
 deploy-do-cloudflare.sh
 blog/_sablona

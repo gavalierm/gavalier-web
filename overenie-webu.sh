@@ -13,13 +13,13 @@ code() { curl -s -o /dev/null -w "%{http_code}" "$1"; }
 check "apex https://gavalier.sk/" 301 "$(code https://gavalier.sk/)"
 loc=$(curl -sI https://gavalier.sk/ | tr -d '\r' | sed -n 's/^[Ll]ocation: //p')
 check "apex presmeruje na" "$W/" "$loc"
-for u in / /inovacie/ /ai-agenti/ /tvorba-webu/ /eventy/ /it-siete/ /seo-llm-optimalizacia/ /blog/ /robots.txt /sitemap.xml /llms.txt; do
+for u in / /inovacie/ /tvorba-webu/ /eventy/ /it-siete/ /seo-llm-optimalizacia/ /blog/ /robots.txt /sitemap.xml /llms.txt; do
   check "$u" 200 "$(code "$W$u")"
 done
 for u in /docs /docs/blog-postup.md /vystupy/dokumenty/otvorene-texty.md /zdroje /INDEX.md /deploy.sh /deploy-do-cloudflare.sh /overenie-webu.sh /.mcp.json /wrangler.jsonc; do
   check "$u (nepatrí na web)" 404 "$(code "$W$u")"
 done
-for u in /blog /index.html /AI-agenti/; do
+for u in /blog /index.html /AI-agenti/ /ai-agenti/; do
   check "$u (trvalé presmerovanie)" 301 "$(code "$W$u")"
 done
 check "/neexistuje-stranka (vlastná 404)" 404 "$(code "$W/neexistuje-stranka")"
@@ -32,6 +32,8 @@ for u in / /robots.txt /sitemap.xml /secondbrain.css /img/board-tour.webp /img/b
   check "secondbrain $u" 200 "$(code "$S$u")"
 done
 check "www /secondbrain/ (samostatný worker, nie na www)" 404 "$(code "$W/secondbrain/")"
+loc=$(curl -sI "$W/ai-agenti/" | tr -d '\r' | sed -n 's/^[Ll]ocation: //p')
+check "/ai-agenti/ presmeruje na" "$S/" "$loc"
 
 for a in "$@"; do
   p=${a%%=*}; t=

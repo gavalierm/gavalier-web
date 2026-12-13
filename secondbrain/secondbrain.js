@@ -146,9 +146,9 @@
   /* záznamy brainu: guľa alebo tlačidlo druhu ukáže príklady */
   const RECORDS = {
     memory: [`Kemp má 40 miest pre stany a${NB}12 chatiek.`, 'Sezóna trvá od mája do septembra.', 'Hosťom vždy vykáme.'],
-    decision: ['Chatka sa rezervuje najmenej na 2 noci.', 'Cenník 2027 platí od 1. marca.', 'Web bude aj po nemecky.'],
+    decision: ['Psy do kempu nepúšťame: veľa hostí má alergiu.', 'Platba vopred, nie pri príchode: hostia neprichádzali.', 'Cenník 2027 platí od 1. marca.'],
     skill: ['Pred zmenou cenníka skontroluj rezervácie, ktoré už sú zaplatené.'],
-    topic: ['Rezervácie na leto 2027', 'Cenník 2027', 'Web po nemecky'],
+    topic: ['Cenník 2027', 'Fotky chatiek', 'Rezervácie na leto 2027'],
   };
   const recList = document.getElementById('records');
   function selectKind(k) {

@@ -38,8 +38,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/secondbrain.css?v=20261213g">
-  <script src="/secondbrain.js?v=20261213g" defer></script>
+  <link rel="stylesheet" href="/secondbrain.css?v=20261213h">
+  <script src="/secondbrain.js?v=20261213h" defer></script>
 
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -127,7 +127,7 @@
   <main>
     <!-- Príbeh pri rolovaní: scéna vpravo sa mení podľa kapitoly vľavo (scrollytelling); kapitoly 3–6 ukazujú tú istú situáciu bez second brainu a s ním (D-0084). Dáta v scéne sú vymyslené (kemp pri jazere). -->
     <section class="story" aria-label="Ako second brain funguje">
-      <div class="stage stage--main" id="stage" data-step="0">
+      <div class="stage stage--main" id="stage" data-step="0" data-mode="a">
         <svg class="stage__svg" viewBox="0 0 480 620" role="img" aria-labelledby="stageTitle">
           <title id="stageTitle">Ilustrácia: session agenta, brain s pamäťou, rozhodnutiami, skillmi a témami; potom tá istá situácia bez second brainu a s ním: téma, učenie z chyby, strážcovia a pošta medzi agentmi</title>
           <defs>
@@ -211,77 +211,93 @@
             </g>
           </g>
 
-          <!-- 3: téma: nové vlákno pokračuje (D-0084: rovnaká situácia bez second brainu a s ním) -->
-          <g class="sc sc3">
-            <text class="lane__t" x="20" y="150">bez second brainu</text>
-            <line class="lane__rule" x1="20" y1="162" x2="460" y2="162"/>
-            <text class="vl ln" x="20" y="196" style="--d:0.3s"><tspan class="who">vy ›</tspan> Pokračuj s rezerváciami.</text>
-            <text class="vl ln" x="20" y="230" style="--d:0.8s"><tspan class="who who--a">agent ›</tspan> Na čom sme skončili?</text>
-            <text class="vl ln" x="20" y="264" style="--d:1.2s"><tspan class="who">vy ›</tspan> Kalendár je hotový, ďalej…</text>
-            <g class="vl" style="--d:1.8s"><path class="res__m" d="M22 295 l13 13 m0 -13 l-13 13"/><text class="res" x="48" y="310">Všetko vysvetľujete odznova.</text></g>
-            <text class="lane__t lane__t--on" x="20" y="392">so second brainom</text>
-            <text class="mono t3 small" x="460" y="392" text-anchor="end">načíta tému</text>
-            <line class="lane__rule" x1="20" y1="404" x2="460" y2="404"/>
-            <text class="vl ln" x="20" y="438" style="--d:2.3s"><tspan class="who">vy ›</tspan> Pokračuj s rezerváciami.</text>
-            <text class="vl ln" x="20" y="472" style="--d:2.8s"><tspan class="who who--a">agent ›</tspan> Kalendár je hotový.</text>
-            <text class="vl ln" x="20" y="506" style="--d:3.2s"><tspan class="who who--a">agent ›</tspan> Čakám na nový API kľúč.</text>
-            <g class="vl" style="--d:3.9s"><path class="res__m res__m--good" d="M21 544 l5 6 l11 -14"/><text class="res" x="48" y="552">Pokračuje, kde vlákno 1 skončilo.</text></g>
+          <!-- 3: téma: nové vlákno pokračuje (D-0086: tá istá situácia bez second brainu a s ním, prepínač v kapitole) -->
+          <g class="sc sc3" data-auto="3.4">
+            <g class="la">
+              <text class="vl lane__t" x="20" y="190" style="--d:0s">bez second brainu</text>
+              <line class="vl lane__rule" x1="20" y1="204" x2="460" y2="204" style="--d:0s"/>
+              <text class="vl ln ln--big" x="20" y="250" style="--d:0.35s"><tspan class="who">vy ›</tspan> Pokračuj s rezerváciami.</text>
+              <text class="vl ln ln--big" x="20" y="296" style="--d:0.95s"><tspan class="who who--a">agent ›</tspan> Na čom sme skončili?</text>
+              <text class="vl ln ln--big" x="20" y="342" style="--d:1.55s"><tspan class="who">vy ›</tspan> Kalendár je hotový, ďalej…</text>
+              <g class="vl" style="--d:2.35s"><path class="res__m" d="M22 385 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="402">Všetko vysvetľujete odznova.</text></g>
+            </g>
+            <g class="lb">
+              <text class="vl lane__t lane__t--on" x="20" y="190" style="--d:0s">so second brainom</text>
+              <text class="vl mono t3 small" x="460" y="190" text-anchor="end" style="--d:0s">načíta tému</text>
+              <line class="vl lane__rule" x1="20" y1="204" x2="460" y2="204" style="--d:0s"/>
+              <text class="vl ln ln--big" x="20" y="250" style="--d:0.35s"><tspan class="who">vy ›</tspan> Pokračuj s rezerváciami.</text>
+              <text class="vl ln ln--big" x="20" y="296" style="--d:0.95s"><tspan class="who who--a">agent ›</tspan> Kalendár je hotový.</text>
+              <text class="vl ln ln--big" x="20" y="342" style="--d:1.55s"><tspan class="who who--a">agent ›</tspan> Čakám na nový API kľúč.</text>
+              <g class="vl" style="--d:2.35s"><path class="res__m res__m--good" d="M21 393 l6 7 l12 -16"/><text class="res" x="50" y="402">Pokračuje, kde vlákno 1 skončilo.</text></g>
+            </g>
           </g>
 
-          <!-- 4: učenie z chyby (D-0084: rovnaká situácia bez second brainu a s ním) -->
-          <g class="sc sc4">
-            <text class="lane__t" x="20" y="128">bez second brainu</text>
-            <line class="lane__rule" x1="20" y1="140" x2="460" y2="140"/>
-            <text class="vl ln" x="20" y="171" style="--d:0.3s"><tspan class="who who--x">brána ›</tspan> 401, kľúč je testovací.</text>
-            <text class="vl ln" x="20" y="202" style="--d:0.8s"><tspan class="who">vy ›</tspan> To je zle.</text>
-            <text class="vl ln" x="20" y="233" style="--d:1.2s"><tspan class="who who--a">agent ›</tspan> Prepáčte, opravím to.</text>
-            <text class="vl mono t3 small" x="20" y="260" style="--d:1.6s">o týždeň, nová session</text>
-            <text class="vl ln" x="20" y="291" style="--d:2.1s"><tspan class="who who--x">brána ›</tspan> 401, kľúč je testovací.</text>
-            <g class="vl" style="--d:2.8s"><path class="res__m" d="M22 322 l13 13 m0 -13 l-13 13"/><text class="res" x="48" y="337">Tá istá chyba znova.</text></g>
-            <text class="lane__t lane__t--on" x="20" y="384">so second brainom</text>
-            <text class="mono t3 small" x="460" y="384" text-anchor="end">skill v brainu</text>
-            <line class="lane__rule" x1="20" y1="396" x2="460" y2="396"/>
-            <text class="vl ln" x="20" y="427" style="--d:3.3s"><tspan class="who who--x">brána ›</tspan> 401, kľúč je testovací.</text>
-            <text class="vl ln" x="20" y="458" style="--d:3.7s"><tspan class="who">vy ›</tspan> To je zle.</text>
-            <text class="vl ln" x="20" y="489" style="--d:4.2s"><tspan class="who who--a">agent ›</tspan> Zapisujem skill.</text>
-            <text class="vl mono t3 small" x="20" y="516" style="--d:4.6s">o týždeň, nová session</text>
-            <text class="vl ln" x="20" y="547" style="--d:5.1s"><tspan class="who who--a">agent ›</tspan> Kľúč je testovací, neprepnem.</text>
-            <g class="vl" style="--d:5.7s"><path class="res__m res__m--good" d="M21 585 l5 6 l11 -14"/><text class="res" x="48" y="593">Chyba sa nezopakuje.</text></g>
+          <!-- 4: učenie z chyby (D-0086: tá istá situácia bez second brainu a s ním, prepínač v kapitole) -->
+          <g class="sc sc4" data-auto="4.6">
+            <g class="la">
+              <text class="vl lane__t" x="20" y="190" style="--d:0s">bez second brainu</text>
+              <line class="vl lane__rule" x1="20" y1="204" x2="460" y2="204" style="--d:0s"/>
+              <text class="vl ln ln--big" x="20" y="250" style="--d:0.35s"><tspan class="who who--x">brána ›</tspan> 401, kľúč je testovací.</text>
+              <text class="vl ln ln--big" x="20" y="296" style="--d:0.95s"><tspan class="who">vy ›</tspan> To je zle.</text>
+              <text class="vl ln ln--big" x="20" y="342" style="--d:1.55s"><tspan class="who who--a">agent ›</tspan> Prepáčte, opravím to.</text>
+              <text class="vl mono t3 small" x="20" y="382" style="--d:2.15s">o týždeň, nová session</text>
+              <text class="vl ln ln--big" x="20" y="428" style="--d:2.75s"><tspan class="who who--x">brána ›</tspan> 401, kľúč je testovací.</text>
+              <g class="vl" style="--d:3.55s"><path class="res__m" d="M22 471 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="488">Tá istá chyba znova.</text></g>
+            </g>
+            <g class="lb">
+              <text class="vl lane__t lane__t--on" x="20" y="190" style="--d:0s">so second brainom</text>
+              <text class="vl mono t3 small" x="460" y="190" text-anchor="end" style="--d:0s">skill v brainu</text>
+              <line class="vl lane__rule" x1="20" y1="204" x2="460" y2="204" style="--d:0s"/>
+              <text class="vl ln ln--big" x="20" y="250" style="--d:0.35s"><tspan class="who who--x">brána ›</tspan> 401, kľúč je testovací.</text>
+              <text class="vl ln ln--big" x="20" y="296" style="--d:0.95s"><tspan class="who">vy ›</tspan> To je zle.</text>
+              <text class="vl ln ln--big" x="20" y="342" style="--d:1.55s"><tspan class="who who--a">agent ›</tspan> Zapisujem skill.</text>
+              <text class="vl mono t3 small" x="20" y="382" style="--d:2.15s">o týždeň, nová session</text>
+              <text class="vl ln ln--big" x="20" y="428" style="--d:2.75s"><tspan class="who who--a">agent ›</tspan> Kľúč je testovací, neprepnem.</text>
+              <g class="vl" style="--d:3.55s"><path class="res__m res__m--good" d="M21 479 l6 7 l12 -16"/><text class="res" x="50" y="488">Chyba sa nezopakuje.</text></g>
+            </g>
           </g>
 
-          <!-- 5: strážcovia (hooky) (D-0084: rovnaká situácia bez second brainu a s ním) -->
-          <g class="sc sc5">
-          <text class="sit" x="20" y="80">Agent dokončil ťah.</text>
-            <text class="lane__t" x="20" y="150">bez second brainu</text>
-            <line class="lane__rule" x1="20" y1="162" x2="460" y2="162"/>
-            <text class="vl ln" x="20" y="196" style="--d:0.3s"><tspan class="who who--a">agent ›</tspan> Hotovo.</text>
-            <text class="vl ln" x="20" y="230" style="--d:0.8s"><tspan class="who">vy ›</tspan> Hotovo s čím? Čakáš na mňa?</text>
-            <g class="vl" style="--d:1.4s"><path class="res__m" d="M22 261 l13 13 m0 -13 l-13 13"/><text class="res" x="48" y="276">Neviete, či na vás agent čaká.</text></g>
-            <text class="lane__t lane__t--on" x="20" y="392">so second brainom</text>
-            <text class="mono t3 small" x="460" y="392" text-anchor="end">hook</text>
-            <line class="lane__rule" x1="20" y1="404" x2="460" y2="404"/>
-            <text class="vl ln" x="20" y="438" style="--d:1.9s"><tspan class="who who--a">agent ›</tspan> Hotovo.</text>
-            <text class="vl ln" x="20" y="472" style="--d:2.4s"><tspan class="who who--s">hook ›</tspan> Chýba stav. Ťah nekončí.</text>
-            <text class="vl ln" x="20" y="506" style="--d:2.8s"><tspan class="who who--a">agent ›</tspan> Stav: otázka. Nový API kľúč?</text>
-            <g class="vl" style="--d:3.5s"><path class="res__m res__m--good" d="M21 544 l5 6 l11 -14"/><text class="res" x="48" y="552">Vždy viete, čo od vás agent chce.</text></g>
+          <!-- 5: strážcovia (hooky) (D-0086: tá istá situácia bez second brainu a s ním, prepínač v kapitole) -->
+          <g class="sc sc5" data-auto="2.8">
+            <text class="sit" x="20" y="80">Agent dokončil ťah.</text>
+            <g class="la">
+              <text class="vl lane__t" x="20" y="190" style="--d:0s">bez second brainu</text>
+              <line class="vl lane__rule" x1="20" y1="204" x2="460" y2="204" style="--d:0s"/>
+              <text class="vl ln ln--big" x="20" y="250" style="--d:0.35s"><tspan class="who who--a">agent ›</tspan> Hotovo.</text>
+              <text class="vl ln ln--big" x="20" y="296" style="--d:0.95s"><tspan class="who">vy ›</tspan> Hotovo s čím? Čakáš na mňa?</text>
+              <g class="vl" style="--d:1.75s"><path class="res__m" d="M22 339 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="356">Neviete, či na vás agent čaká.</text></g>
+            </g>
+            <g class="lb">
+              <text class="vl lane__t lane__t--on" x="20" y="190" style="--d:0s">so second brainom</text>
+              <text class="vl mono t3 small" x="460" y="190" text-anchor="end" style="--d:0s">hook</text>
+              <line class="vl lane__rule" x1="20" y1="204" x2="460" y2="204" style="--d:0s"/>
+              <text class="vl ln ln--big" x="20" y="250" style="--d:0.35s"><tspan class="who who--a">agent ›</tspan> Hotovo.</text>
+              <text class="vl ln ln--big" x="20" y="296" style="--d:0.95s"><tspan class="who who--s">hook ›</tspan> Chýba stav. Ťah nekončí.</text>
+              <text class="vl ln ln--big" x="20" y="342" style="--d:1.55s"><tspan class="who who--a">agent ›</tspan> Stav: otázka. Nový API kľúč?</text>
+              <g class="vl" style="--d:2.35s"><path class="res__m res__m--good" d="M21 393 l6 7 l12 -16"/><text class="res" x="50" y="402">Vždy viete, čo od vás agent chce.</text></g>
+            </g>
           </g>
 
-          <!-- 6: pošta a budík medzi vláknami (D-0084: rovnaká situácia bez second brainu a s ním) -->
-          <g class="sc sc6">
-          <text class="sit" x="20" y="80">Dve vlákna na dvoch počítačoch.</text>
-            <text class="lane__t" x="20" y="150">bez second brainu</text>
-            <line class="lane__rule" x1="20" y1="162" x2="460" y2="162"/>
-            <text class="vl ln" x="20" y="196" style="--d:0.3s"><tspan class="who who--a">Cenník ›</tspan> Ceny 2027 sú hotové.</text>
-            <text class="vl ln" x="20" y="230" style="--d:0.8s"><tspan class="who">vy ›</tspan> Rezervácie, ceny sú hotové.</text>
-            <text class="vl ln" x="20" y="264" style="--d:1.2s"><tspan class="who who--a">Rezervácie ›</tspan> Čakám na vás.</text>
-            <g class="vl" style="--d:1.8s"><path class="res__m" d="M22 295 l13 13 m0 -13 l-13 13"/><text class="res" x="48" y="310">Správy medzi vláknami nosíte vy.</text></g>
-            <text class="lane__t lane__t--on" x="20" y="392">so second brainom</text>
-            <text class="mono t3 small" x="460" y="392" text-anchor="end">agentic-comms</text>
-            <line class="lane__rule" x1="20" y1="404" x2="460" y2="404"/>
-            <text class="vl ln" x="20" y="438" style="--d:2.3s"><tspan class="who who--a">Cenník ›</tspan> Ceny 2027 sú hotové.</text>
-            <text class="vl ln" x="20" y="472" style="--d:2.8s"><tspan class="who who--s">pošta ›</tspan> Rezervácie: ceny 2027.</text>
-            <text class="vl ln" x="20" y="506" style="--d:3.2s"><tspan class="who who--s">budík 9:00 ›</tspan> Rezervácie pokračujú.</text>
-            <g class="vl" style="--d:3.9s"><path class="res__m res__m--good" d="M21 544 l5 6 l11 -14"/><text class="res" x="48" y="552">Agenti si správy nosia sami.</text></g>
+          <!-- 6: pošta a budík medzi vláknami (D-0086: tá istá situácia bez second brainu a s ním, prepínač v kapitole) -->
+          <g class="sc sc6" data-auto="3.4">
+            <text class="sit" x="20" y="80">Dve vlákna na dvoch počítačoch.</text>
+            <g class="la">
+              <text class="vl lane__t" x="20" y="190" style="--d:0s">bez second brainu</text>
+              <line class="vl lane__rule" x1="20" y1="204" x2="460" y2="204" style="--d:0s"/>
+              <text class="vl ln ln--big" x="20" y="250" style="--d:0.35s"><tspan class="who who--a">Cenník ›</tspan> Ceny 2027 sú hotové.</text>
+              <text class="vl ln ln--big" x="20" y="296" style="--d:0.95s"><tspan class="who">vy ›</tspan> Rezervácie, ceny sú hotové.</text>
+              <text class="vl ln ln--big" x="20" y="342" style="--d:1.55s"><tspan class="who who--a">Rezervácie ›</tspan> Čakám na vás.</text>
+              <g class="vl" style="--d:2.35s"><path class="res__m" d="M22 385 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="402">Správy medzi vláknami nosíte vy.</text></g>
+            </g>
+            <g class="lb">
+              <text class="vl lane__t lane__t--on" x="20" y="190" style="--d:0s">so second brainom</text>
+              <text class="vl mono t3 small" x="460" y="190" text-anchor="end" style="--d:0s">agentic-comms</text>
+              <line class="vl lane__rule" x1="20" y1="204" x2="460" y2="204" style="--d:0s"/>
+              <text class="vl ln ln--big" x="20" y="250" style="--d:0.35s"><tspan class="who who--a">Cenník ›</tspan> Ceny 2027 sú hotové.</text>
+              <text class="vl ln ln--big" x="20" y="296" style="--d:0.95s"><tspan class="who who--s">pošta ›</tspan> Rezervácie: ceny 2027.</text>
+              <text class="vl ln ln--big" x="20" y="342" style="--d:1.55s"><tspan class="who who--s">budík 9:00 ›</tspan> Rezervácie pokračujú.</text>
+              <g class="vl" style="--d:2.35s"><path class="res__m res__m--good" d="M21 393 l6 7 l12 -16"/><text class="res" x="50" y="402">Agenti si správy nosia sami.</text></g>
+            </g>
           </g>
         </svg>
       </div>
@@ -322,21 +338,37 @@
         <article class="step" data-step="3" id="kapitola-3">
           <h2>Témy namiesto chatu</h2>
           <p>Každá práca je téma so zadaním, hotovými krokmi, ďalším krokom a&nbsp;otázkami na vás. Nové vlákno ju načíta a&nbsp;pokračuje tam, kde predošlé skončilo, aj na inom počítači. Nemusíte nič vysvetľovať znova.</p>
+          <button type="button" class="sw" role="switch" aria-checked="false">
+            <span class="sw__track" aria-hidden="true"><span class="sw__knob"></span></span>
+            <span class="sw__off">Zapnúť second brain</span><span class="sw__on">Second brain je zapnutý</span>
+          </button>
         </article>
 
         <article class="step" data-step="4" id="kapitola-4">
           <h2>Učenie z&nbsp;chýb</h2>
           <p>Bez brainu sa „to je zle“ stratí s&nbsp;koncom session a&nbsp;agent chybu zopakuje. S&nbsp;brainom z&nbsp;nej zapíše skill a&nbsp;v&nbsp;novej session ho použije sám.</p>
+          <button type="button" class="sw" role="switch" aria-checked="false">
+            <span class="sw__track" aria-hidden="true"><span class="sw__knob"></span></span>
+            <span class="sw__off">Zapnúť second brain</span><span class="sw__on">Second brain je zapnutý</span>
+          </button>
         </article>
 
         <article class="step" data-step="5" id="kapitola-5">
           <h2>Strážcovia (hooky)</h2>
           <p>Agent napíše „hotovo“ a&nbsp;vy neviete, či na vás čaká. Hook ťah bez stavu nepustí: agent vždy povie, či je hotovo, na čo čaká alebo akú má otázku. Do brainu sa zapisuje iba skriptmi, nie ručne.</p>
+          <button type="button" class="sw" role="switch" aria-checked="false">
+            <span class="sw__track" aria-hidden="true"><span class="sw__knob"></span></span>
+            <span class="sw__off">Zapnúť second brain</span><span class="sw__on">Second brain je zapnutý</span>
+          </button>
         </article>
 
         <article class="step" data-step="6" id="kapitola-6">
           <h2>Viac agentov, viac strojov</h2>
           <p>Pošta a&nbsp;budík (repo <a href="https://github.com/gavalierm/agentic-comms-public">agentic-comms</a>) nosia správy medzi vláknami a&nbsp;budia agenta, keď má pokračovať. Správy už neprenášate vy.</p>
+          <button type="button" class="sw" role="switch" aria-checked="false">
+            <span class="sw__track" aria-hidden="true"><span class="sw__knob"></span></span>
+            <span class="sw__off">Zapnúť second brain</span><span class="sw__on">Second brain je zapnutý</span>
+          </button>
         </article>
       </div>
     </section>

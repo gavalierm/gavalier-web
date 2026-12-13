@@ -38,8 +38,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/secondbrain.css?v=20261213p">
-  <script src="/secondbrain.js?v=20261213p" defer></script>
+  <link rel="stylesheet" href="/secondbrain.css?v=20261213q">
+  <script src="/secondbrain.js?v=20261213q" defer></script>
 
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -138,9 +138,13 @@
 
           <!-- 0: rozhovor s agentom (okno v strede scény, bez guľe agenta: pôsobila ako tlačidlo, operátor 2026-12-13) -->
           <g class="sc sc0" transform="translate(0 95)">
+            <!-- kedy a kde: nadpis nad oknom, aby bolo vidno, že kapitola 1 je iný deň, iný počítač a iné vlákno (operátor 2026-12-13: „VELMI DOLEZITE“) -->
+            <text class="cap" x="12" y="-6">Dnes</text>
+            <text class="cap-sub" x="12" y="22">notebook · vlákno 1</text>
             <rect class="win" x="10" y="40" width="460" height="350" rx="6"/>
             <line class="win__bar" x1="10" y1="80" x2="470" y2="80"/>
             <text class="mono t3" x="30" y="66">claude · notebook</text>
+            <text class="mono t3" x="426" y="66" text-anchor="end">vlákno 1</text>
             <circle class="dot-run" cx="448" cy="60" r="5"/>
             <g class="chat">
               <text class="ln" x="30" y="122"><tspan class="who">vy ›</tspan> Psy do kempu nepúšťame.</text>
@@ -155,10 +159,12 @@
 
           <!-- 1: iné vlákno na inom počítači nevie o rozhodnutí -->
           <g class="sc sc1" transform="translate(0 175)">
-            <rect class="win" x="10" y="40" width="460" height="190" rx="6"/>
-            <line class="win__bar" x1="10" y1="80" x2="470" y2="80"/>
+            <text class="cap" x="12" y="-6">O týždeň neskôr</text>
+            <text class="cap-sub" x="12" y="22">druhý počítač · iné vlákno</text>
+            <rect class="win win--other" x="10" y="40" width="460" height="190" rx="6"/>
+            <line class="win__bar win--other" x1="10" y1="80" x2="470" y2="80"/>
             <text class="mono t3" x="30" y="66">claude · druhý počítač</text>
-            <text class="mono t3" x="450" y="66" text-anchor="end">iné vlákno</text>
+            <text class="mono other" x="450" y="66" text-anchor="end">vlákno 2</text>
             <text class="ln ln1" x="30" y="122"><tspan class="who">vy ›</tspan> Daj na web: psy sú vítané.</text>
             <text class="ln ln2" x="30" y="166"><tspan class="who who--a">agent ›</tspan> Hotovo, je to na webe.</text>
           </g>

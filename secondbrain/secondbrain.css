@@ -118,6 +118,13 @@ code { font-size: .9em; color: var(--accent); }
 .caret { fill: var(--accent); animation: type-in .5s 4s both, blink 1s steps(1) 4.5s infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .glow { opacity: .35; filter: url(#fGlow); }
+/* kedy a kde (kapitoly 0 a 1): nadpis nad oknom; druhé vlákno má výraznejší rám a označenie */
+.stage svg .cap { font-family: var(--head); font-size: 30px; font-weight: 700; fill: var(--text); }
+.stage svg .cap-sub { font-family: var(--mono); font-size: 17px; fill: var(--text-2); }
+.stage svg .other { fill: var(--accent); }
+.win--other { stroke: var(--line-3); stroke-width: 1.5; }
+.sc1 .cap, .sc1 .cap-sub { opacity: 0; transition: opacity .4s; }
+.stage[data-step="1"] .sc1 .cap, .stage[data-step="1"] .sc1 .cap-sub { opacity: 1; transition-delay: .2s; }
 .sc1 .ln { opacity: 0; transition: opacity .4s; }
 .stage[data-step="1"] .sc1 .ln1 { opacity: 1; transition-delay: .9s; }
 .stage[data-step="1"] .sc1 .ln2 { opacity: 1; transition-delay: 1.9s; }

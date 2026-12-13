@@ -28,7 +28,7 @@ canon=$(curl -s "$W/" | grep -o '<link rel="canonical" href="[^"]*"' | head -1)
 case "$canon" in *"$W/"*) check "canonical domovskej stránky" www www ;; *) check "canonical domovskej stránky" www "${canon:-chýba}" ;; esac
 
 S=https://secondbrain.gavalier.sk
-for u in / /robots.txt /sitemap.xml /secondbrain.css /img/board-tour.webp /img/board-todo.webp /img/board-brain.webp /img/board-topic.webp /img/board-map.webp; do
+for u in / /robots.txt /sitemap.xml /secondbrain.css /secondbrain.js /img/board-tour.webp /img/board-todo.webp /img/board-brain.webp /img/board-topic.webp /img/board-map.webp; do
   check "secondbrain $u" 200 "$(code "$S$u")"
 done
 check "www /secondbrain/ (samostatný worker, nie na www)" 404 "$(code "$W/secondbrain/")"

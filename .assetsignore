@@ -26,6 +26,7 @@ blog/ZOZNAM-TEM.md
 .DS_Store
 .mcp.json
 overenie-webu.sh
+kontrola-verzii.py
 .brain
 # workflow (dáta 2.1 a staršie): nikdy na web
 topics

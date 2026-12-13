@@ -265,8 +265,9 @@ code { font-size: .9em; color: var(--accent); }
 .prose li { margin: .45em 0; }
 .prose li::marker { color: var(--text-3); }
 .prose ol.steps-list { list-style: none; padding: 0; counter-reset: s; }
-.prose ol.steps-list li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 14px 0; margin: 0; border-top: 1px solid var(--line); }
-.prose ol.steps-list li::before { content: counter(s, decimal-leading-zero); font: 600 .9rem/1.9 var(--mono); color: var(--accent); }
+/* krok je obyčajný blok textu (text a odkaz v ňom tečú spolu), číslo stojí vľavo mimo toku */
+.prose ol.steps-list li { counter-increment: s; position: relative; padding: 14px 0 14px 44px; margin: 0; border-top: 1px solid var(--line); }
+.prose ol.steps-list li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 14px; font: 600 .9rem/1.9 var(--mono); color: var(--accent); }
 .note-box { padding: 18px 20px; background: var(--panel-3); color: var(--text) !important; }
 .faq { border-bottom: 1px solid var(--line); }
 .faq__item { border-top: 1px solid var(--line); }

@@ -11,3 +11,5 @@
   Cache-Control: public, max-age=2592000
 /secondbrain.css
   Cache-Control: public, max-age=86400
+/secondbrain.js
+  Cache-Control: public, max-age=86400

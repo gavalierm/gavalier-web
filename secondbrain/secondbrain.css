@@ -221,6 +221,12 @@ code { font-size: .9em; color: var(--accent); }
 .parts-list dt { font: 600 .95rem var(--mono); color: var(--accent); margin-bottom: 6px; }
 .parts-list dd { margin: 0; color: var(--text-2); }
 
+/* ponuka: jediná na stránke (D-0087) */
+.offer { padding-top: 120px; padding-bottom: 110px; }
+.offer h2 { font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: 1.02; margin-bottom: 26px; }
+.offer p { font-size: 1.25rem; color: var(--text-2); max-width: 720px; margin: 0 0 .6em; }
+.offer .offer__help { color: var(--text); font-weight: 600; }
+
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-top: 32px; padding-bottom: 48px; color: var(--text-3); font-size: .92rem;
   /* čiara nad pätou iba v šírke obsahu (border by siahal cez bočné odsadenie .wrap) */
   background: linear-gradient(var(--line), var(--line)) 50% 0 / calc(100% - 2 * var(--gut, 32px)) 1px no-repeat; }
@@ -252,6 +258,9 @@ code { font-size: .9em; color: var(--accent); }
   .hero__title { font-size: 2.25rem; margin-bottom: 16px; }
   .lead { font-size: 1.08rem; }
   .board { padding-top: 70px; }
+  .offer { padding-top: 80px; padding-bottom: 70px; }
+  .offer h2 { font-size: 2.4rem; }
+  .offer p { font-size: 1.1rem; }
   .tabs { gap: 2px 18px; }
   .install { grid-template-columns: minmax(0, 1fr); padding-top: 70px; }
   .parts-list { grid-template-columns: minmax(0, 1fr); }

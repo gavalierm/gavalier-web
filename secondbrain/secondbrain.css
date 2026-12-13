@@ -95,10 +95,13 @@ code { font-size: .9em; color: var(--accent); }
 .learned { min-height: 3.3em; margin-top: 18px; color: var(--text) !important; font-size: 1.05rem !important; }
 .learned b { color: var(--k-skill); font-weight: 600; }
 
+/* scéna v kapitole: iba mobil (secondbrain.js ju naklonuje do každej kapitoly) */
+.stage--inline { display: none; }
+
 /* SVG scéna */
 .stage svg text { font-family: var(--sans); fill: var(--text); }
-.stage svg .mono { font-family: var(--mono); font-size: 13px; }
-.stage svg .small { font-size: 12px; }
+.stage svg .mono { font-family: var(--mono); font-size: 16px; }
+.stage svg .small { font-size: 15px; }
 .t2 { fill: var(--text-2) !important; }
 .t3 { fill: var(--text-3) !important; }
 .run { fill: var(--run) !important; }
@@ -109,7 +112,7 @@ code { font-size: .9em; color: var(--accent); }
 .win { fill: rgba(11, 18, 26, .86); stroke: var(--line-2); }
 .win__bar { stroke: var(--line-2); }
 .dot-run { fill: var(--good); }
-.ln { font-family: var(--mono); font-size: 14px; }
+.ln { font-family: var(--mono); font-size: 18px; }
 .who { fill: var(--you); }
 .who--a { fill: var(--accent); }
 .sc0 .ln { animation: type-in .5s both; }
@@ -138,25 +141,25 @@ code { font-size: .9em; color: var(--accent); }
 .orb__body { fill: url(#gCore); stroke: var(--c); stroke-width: 1.6; transition: stroke-width .3s; }
 .orb.is-sel .orb__body { stroke-width: 4; }
 .orb:hover .orb__body { stroke-width: 3; }
-.orb__n { font-family: var(--head) !important; font-weight: 800; font-size: 42px; text-anchor: middle; fill: #f2f7fb !important; }
-.orb__label { font-family: var(--mono) !important; font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--c) !important; transition: font-size .6s; }
-.stage[data-step="3"] .orb__label, .stage[data-step="4"] .orb__label { font-size: 28px; }
+.orb__n { font-family: var(--head) !important; font-weight: 800; font-size: 46px; text-anchor: middle; fill: #f2f7fb !important; }
+.orb__label { font-family: var(--mono) !important; font-size: 18px; font-weight: 600; text-anchor: middle; fill: var(--c) !important; transition: font-size .6s; }
+.stage[data-step="3"] .orb__label, .stage[data-step="4"] .orb__label { font-size: 36px; }
 .orb.is-bump .orb__body { animation: bump .9s; }
 @keyframes bump { 30% { stroke-width: 9; } }
 
 /* téma */
 .topic { fill: url(#gCore); stroke: var(--k-topic); stroke-width: 2; }
 .topic--stuck { stroke: var(--stuck); transition: stroke .6s; }
-.topic__t { font-family: var(--head) !important; font-weight: 700; font-size: 19px; }
-.topic__s { font-size: 13px; fill: var(--you) !important; }
+.topic__t { font-family: var(--head) !important; font-weight: 700; font-size: 22px; }
+.topic__s { font-size: 16px !important; fill: var(--you) !important; }
 .wire { fill: none; stroke: var(--k-topic); stroke-width: 1.5; stroke-dasharray: 2 6; opacity: .7; animation: feed 1s linear infinite; }
 .branch { fill: none; stroke: var(--line-3); stroke-width: 1.5; }
 .branch--you { stroke: var(--you); }
 .branch--stuck { stroke: var(--stuck); }
-.k { font-family: var(--mono) !important; font-size: 12px; font-weight: 600; }
+.k { font-family: var(--mono) !important; font-size: 15px; font-weight: 600; }
 .k--brief { fill: var(--text-2) !important; } .k--done { fill: var(--good) !important; } .k--next { fill: var(--k-topic) !important; }
 .k--you { fill: var(--you) !important; } .k--stuck { fill: var(--stuck) !important; } .k--skill { fill: var(--k-skill) !important; }
-.v { font-size: 15px; }
+.v { font-size: 20px; }
 .handoff { fill: none; stroke: var(--line-3); stroke-dasharray: 4 6; }
 .handoff__dot { fill: var(--accent); }
 
@@ -167,7 +170,7 @@ code { font-size: .9em; color: var(--accent); }
 .note__box { fill: rgba(231, 102, 36, .1); stroke: var(--k-skill); }
 .stage.is-said .said { opacity: 1; }
 .stage.is-written .note { opacity: 1; }
-.stage.is-learned .note { opacity: 0; transform: translate(70px, -380px) scale(.08); transition: opacity .4s .7s, transform 1.1s cubic-bezier(.5, 0, .7, .4); }
+.stage.is-learned .note { opacity: 0; transform: translate(60px, -425px) scale(.08); transition: opacity .4s .7s, transform 1.1s cubic-bezier(.5, 0, .7, .4); }
 .stage.is-learned .topic--stuck { stroke: var(--k-topic); }
 .stage.is-learned .topic__s--stuck { opacity: 0; }
 .stage.is-learned .topic__s--ok { opacity: 1; }
@@ -177,7 +180,7 @@ code { font-size: .9em; color: var(--accent); }
 /* strážcovia: balík ťahu narazí na hook */
 .lane { stroke: var(--line-2); stroke-dasharray: 2 6; }
 .pk rect { stroke-width: 1.4; }
-.pk text { font-family: var(--mono) !important; font-size: 13px; }
+.pk text { font-family: var(--mono) !important; font-size: 16px; }
 .pk--bad rect { fill: rgba(235, 98, 99, .12); stroke: var(--stuck); }
 .pk--good rect { fill: rgba(43, 194, 74, .12); stroke: var(--good); }
 .gate rect { fill: var(--line-3); }
@@ -185,20 +188,20 @@ code { font-size: .9em; color: var(--accent); }
 .gate__msg { fill: var(--stuck) !important; opacity: 0; }
 .pk--l1, .pk--l2 { animation: pk-bad 8s infinite; }
 .pk--l1b, .pk--l2b { animation: pk-good 8s infinite; }
-.pk--l1, .pk--l1b { --y: 190px; } .pk--l2, .pk--l2b { --y: 440px; animation-delay: 1.2s; }
+.pk--l1, .pk--l1b { --y: 180px; } .pk--l2, .pk--l2b { --y: 440px; animation-delay: 1.2s; }
 .gate--1 rect { animation: gate 8s infinite; } .gate--1 .gate__msg { animation: gate-msg 8s infinite; }
 .gate--2 rect { animation: gate 8s 1.2s infinite; } .gate--2 .gate__msg { animation: gate-msg 8s 1.2s infinite; }
 @keyframes pk-bad {
-  0% { transform: translate(100px, var(--y)); opacity: 0; }
+  0% { transform: translate(52px, var(--y)); opacity: 0; }
   5% { opacity: 1; }
-  25%, 45% { transform: translate(176px, var(--y)); opacity: 1; }
-  50%, 100% { transform: translate(176px, var(--y)); opacity: 0; }
+  25%, 45% { transform: translate(110px, var(--y)); opacity: 1; }
+  50%, 100% { transform: translate(110px, var(--y)); opacity: 0; }
 }
 @keyframes pk-good {
-  0%, 50% { transform: translate(100px, var(--y)); opacity: 0; }
+  0%, 50% { transform: translate(52px, var(--y)); opacity: 0; }
   55% { opacity: 1; }
-  85% { transform: translate(400px, var(--y)); opacity: 1; }
-  92%, 100% { transform: translate(400px, var(--y)); opacity: 0; }
+  85% { transform: translate(276px, var(--y)); opacity: 1; }
+  92%, 100% { transform: translate(276px, var(--y)); opacity: 0; }
 }
 @keyframes gate { 0%, 22% { fill: var(--line-3); } 26%, 45% { fill: var(--stuck); } 50%, 64% { fill: var(--line-3); } 68%, 78% { fill: var(--good); } 82%, 100% { fill: var(--line-3); } }
 @keyframes gate-msg { 0%, 24% { opacity: 0; } 27%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
@@ -209,7 +212,7 @@ code { font-size: .9em; color: var(--accent); }
 .env { fill: var(--you); }
 .wake { fill: none; stroke: var(--wait); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: wake 4s ease-out infinite; }
 @keyframes wake { 0%, 60% { transform: scale(.6); opacity: 0; } 65% { opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
-.clock circle { fill: var(--panel); stroke: var(--wait); stroke-width: 1.6; }
+.clock circle { fill: var(--panel); stroke: var(--wait); stroke-width: 2; }
 .clock path { fill: none; stroke: var(--wait); stroke-width: 1.6; stroke-linecap: round; }
 .clock { animation: ring 4s infinite; }
 @keyframes ring { 0%, 50%, 70%, 100% { rotate: 0deg; } 54% { rotate: -14deg; } 58% { rotate: 14deg; } 62% { rotate: -10deg; } 66% { rotate: 8deg; } }
@@ -312,16 +315,16 @@ code { font-size: .9em; color: var(--accent); }
   .bar__link--wide { display: none; }
   .bar__nav { gap: 16px; }
   .bar__crumb { font-size: .85rem; gap: 6px; }
-  .stage svg .v { font-size: 16px; }
   .wrap { padding-left: 16px; padding-right: 16px; }
   .story { display: block; padding: 0; }
-  .stage { position: sticky; top: var(--bar-h); z-index: 2; height: auto; padding: 8px 16px 0; background: linear-gradient(var(--bg) 88%, rgba(6, 10, 15, 0)); }
-  .stage__svg { max-height: 48svh; }
-  .steps { position: relative; z-index: 1; padding: 0 16px; }
-  .step { min-height: 78svh; justify-content: flex-start; padding: 28px 0 40px; opacity: 1; max-width: none; }
-  .step:first-child { min-height: 0; padding-top: 36px; padding-bottom: 30svh; }
-  .step h2 { font-size: 1.75rem; margin-bottom: 14px; }
-  .step p { font-size: 1.05rem; }
+  .stage--main { display: none; }
+  .steps { padding: 0 16px; }
+  .step { min-height: 0; justify-content: flex-start; padding: 48px 0 8px; opacity: 1; max-width: none; }
+  .step:first-child { padding-top: calc(var(--bar-h) + 28px); }
+  .step h2 { font-size: 1.9rem; margin-bottom: 12px; }
+  .step p { font-size: 1.08rem; }
+  .stage--inline { display: block; position: relative; height: auto; padding: 0; margin: 20px -16px 0; }
+  .stage--inline .stage__svg { display: block; width: 100%; max-height: none; }
   .hero__title { font-size: 2.25rem; margin-bottom: 16px; }
   .lead { font-size: 1.08rem; }
   .board { padding-top: 70px; }
@@ -340,3 +343,6 @@ code { font-size: .9em; color: var(--accent); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
+
+/* skok do predošlého stavu scény bez animácie (secondbrain.js, mobil) */
+.stage.is-instant .orb, .stage.is-instant .sc, .stage.is-instant .orb__label { transition: none !important; }

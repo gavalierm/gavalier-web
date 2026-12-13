@@ -6,80 +6,117 @@
   const steps = [...document.querySelectorAll('.step')];
   const NB = ' ';
 
-  /* čiastočky: riadky session sa rozpadnú a zletia do gúľ brainu */
+  /* mobil: každá kapitola dostane vlastnú kópiu scény pod textom (kapitola = obrazovka); id v kópii dostanú príponu */
+  steps.forEach((step, i) => {
+    const s = stage.cloneNode(true);
+    s.removeAttribute('id');
+    s.classList.remove('stage--main');
+    s.classList.add('stage--inline');
+    s.dataset.step = String(i);
+    s.dataset.own = String(i);
+    s.innerHTML = s.innerHTML.replace(/(id="|url\(#|href="#|aria-labelledby=")([A-Za-z0-9]+)/g, `$1$2-${i}`);
+    const anchor = i === 0 ? step.querySelector('.actions') : step.querySelector('p');
+    anchor.after(s);
+  });
+  const stages = [...document.querySelectorAll('.stage')];
+
+  /* čiastočky: riadky session sa rozpadnú a zletia do gúľ brainu (v každej scéne vlastné) */
   const ORBS = {
-    memory: { x: 175, y: 175, r: 62, c: '#00a888' },
-    decision: { x: 465, y: 175, r: 62, c: '#338ced' },
-    skill: { x: 175, y: 430, r: 50, c: '#e76624' },
-    topic: { x: 465, y: 430, r: 56, c: '#c9529e' },
+    memory: { x: 125, y: 180, r: 58, c: '#00a888' },
+    decision: { x: 355, y: 180, r: 58, c: '#338ced' },
+    skill: { x: 125, y: 440, r: 48, c: '#e76624' },
+    topic: { x: 355, y: 440, r: 52, c: '#c9529e' },
   };
   const kinds = Object.keys(ORBS);
-  const partsG = document.getElementById('parts');
   const SVGNS = 'http://www.w3.org/2000/svg';
-  const parts = [];
-  for (let i = 0; i < 64; i++) {
-    const k = kinds[i % 4], o = ORBS[k];
-    const line = i % 6;
-    const a = Math.random() * Math.PI * 2, d = 230 + Math.random() * 110;
-    const ia = Math.random() * Math.PI * 2, id = Math.random() * o.r * 0.75;
-    const el = document.createElementNS(SVGNS, 'circle');
-    el.setAttribute('r', (1.6 + Math.random() * 1.6).toFixed(1));
-    el.style.opacity = 0;
-    partsG.appendChild(el);
-    parts.push({
-      el, k,
-      o: [92 + Math.random() * 330, 145 + line * 40 + (Math.random() * 6 - 3)],
-      s: [Math.max(-10, Math.min(650, 320 + Math.cos(a) * d)), Math.max(10, Math.min(590, 280 + Math.sin(a) * d * 0.85))],
-      t: [o.x + Math.cos(ia) * id, o.y + Math.sin(ia) * id],
-      d: Math.round(Math.random() * 380),
-    });
-  }
+  const ease = 'cubic-bezier(.2,.7,.2,1)';
   const place = (p, xy) => { p.el.style.transform = `translate(${xy[0].toFixed(1)}px, ${xy[1].toFixed(1)}px)`; };
-  parts.forEach((p) => place(p, p.o));
+  for (const st of stages) {
+    const g = st.querySelector('.parts');
+    st._parts = [];
+    for (let i = 0; i < 64; i++) {
+      const k = kinds[i % 4], o = ORBS[k];
+      const a = Math.random() * Math.PI * 2, d = 200 + Math.random() * 90;
+      const ia = Math.random() * Math.PI * 2, id = Math.random() * o.r * 0.75;
+      const el = document.createElementNS(SVGNS, 'circle');
+      el.setAttribute('r', (1.8 + Math.random() * 1.8).toFixed(1));
+      el.style.opacity = 0;
+      g.appendChild(el);
+      const p = {
+        el, k,
+        o: [30 + Math.random() * 330, 117 + (i % 6) * 44 + (Math.random() * 6 - 3)],
+        s: [Math.max(-10, Math.min(490, 240 + Math.cos(a) * d)), Math.max(10, Math.min(610, 290 + Math.sin(a) * d * 1.1))],
+        t: [o.x + Math.cos(ia) * id, o.y + Math.sin(ia) * id],
+        d: Math.round(Math.random() * 380),
+      };
+      place(p, p.o);
+      st._parts.push(p);
+    }
+  }
 
-  function partsFor(step) {
-    for (const p of parts) {
-      const ease = 'cubic-bezier(.2,.7,.2,1)';
-      if (step === 0) {
-        p.el.style.transition = `transform 1s ${ease}, opacity .4s`;
+  function partsFor(st, step, instant) {
+    for (const p of st._parts) {
+      const tr = (t) => { p.el.style.transition = instant ? 'none' : t; };
+      if (step <= 0) {
+        tr(`transform 1s ${ease}, opacity .4s`);
         place(p, p.o); p.el.style.opacity = 0;
       } else if (step === 1) {
-        p.el.style.transition = `transform 1.6s ${ease} ${p.d}ms, opacity .5s ${p.d}ms, fill .6s`;
+        tr(`transform 1.6s ${ease} ${p.d}ms, opacity .5s ${p.d}ms, fill .6s`);
         place(p, p.s); p.el.style.opacity = 0.55; p.el.style.fill = '#7d93a7';
       } else if (step === 2) {
-        p.el.style.transition = `transform 1.2s ${ease} ${p.d}ms, opacity .7s ${p.d + 1100}ms, fill .8s ${p.d}ms`;
+        tr(`transform 1.2s ${ease} ${p.d}ms, opacity .7s ${p.d + 1100}ms, fill .8s ${p.d}ms`);
         place(p, p.t); p.el.style.fill = ORBS[p.k].c; p.el.style.opacity = 0;
       } else {
-        p.el.style.transition = 'opacity .4s';
+        tr('opacity .4s');
         p.el.style.opacity = 0;
       }
     }
   }
-
-  /* kapitola podľa rolovania: aktívna je posledná, ktorej vrch prešiel čiarou */
-  let cur = -1;
-  function setStep(i) {
-    cur = i;
-    stage.dataset.step = String(i);
-    steps.forEach((s, j) => s.classList.toggle('is-active', j === i));
-    partsFor(i);
+  function showStep(st, step, instant) {
+    if (instant) st.classList.add('is-instant');
+    st.dataset.step = String(step);
+    partsFor(st, step, instant);
+    if (instant) { void st.offsetWidth; st.classList.remove('is-instant'); }
   }
+
+  /* počítač: jedna scéna vedľa textu, kapitola podľa rolovania (rozhoduje stred kroku) */
+  let cur = -1;
   let ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
-      const mobile = matchMedia('(max-width: 900px)').matches;
-      /* mobil: text kapitoly je hore v kroku, stačí jeho vrch; počítač: text je v strede kroku, rozhoduje stred */
       let idx = 0;
-      steps.forEach((s, j) => { const r = s.getBoundingClientRect(); if ((mobile ? r.top : r.top + r.height / 2) < innerHeight * (mobile ? 0.8 : 0.72)) idx = j; });
-      if (idx !== cur) setStep(idx);
+      steps.forEach((s, j) => { const r = s.getBoundingClientRect(); if (r.top + r.height / 2 < innerHeight * 0.72) idx = j; });
+      if (idx === cur) return;
+      cur = idx;
+      steps.forEach((s, j) => s.classList.toggle('is-active', j === idx));
+      showStep(stage, idx);
     });
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+
+  /* mobil: scéna kapitoly prejde z predošlého stavu do svojho, keď je na obrazovke; po odchode sa vráti, aby sa prehrala znova */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((en) => {
+      for (const e of en) {
+        const st = e.target, own = +st.dataset.own;
+        if (own === 0) continue;
+        if (e.isIntersecting && e.intersectionRatio >= 0.45) {
+          if (st._shown) continue;
+          st._shown = true;
+          showStep(st, own - 1, true);
+          requestAnimationFrame(() => requestAnimationFrame(() => showStep(st, own)));
+        } else if (!e.isIntersecting) {
+          st._shown = false;
+        }
+      }
+    }, { threshold: [0, 0.45] });
+    stages.filter((s) => s.classList.contains('stage--inline')).forEach((s) => io.observe(s));
+  }
 
   /* záznamy brainu: guľa alebo tlačidlo druhu ukáže príklady */
   let learned = false;
@@ -101,35 +138,36 @@
   document.querySelectorAll('.kind, .orb').forEach((el) => el.addEventListener('click', () => selectKind(el.dataset.kind)));
   selectKind('memory');
 
-  /* učenie z chyby: „to je zle“ → skill → Skilly +1 */
+  /* učenie z chyby: „to je zle“ → skill → Skilly +1 (vo všetkých scénach) */
   const btn = document.getElementById('learnBtn');
   const out = document.getElementById('learned');
-  const count = document.getElementById('skillCount');
-  const skillOrb = document.querySelector('.orb[data-kind="skill"]');
+  const counts = [...document.querySelectorAll('.skill-count')];
+  const skillOrbs = [...document.querySelectorAll('.orb[data-kind="skill"]')];
   const timers = [];
+  const cls = (fn) => stages.forEach((s) => fn(s.classList));
   btn.addEventListener('click', () => {
     timers.splice(0).forEach(clearTimeout);
     if (learned || stage.classList.contains('is-said')) {
       learned = false;
-      stage.classList.remove('is-said', 'is-written', 'is-learned');
-      count.textContent = '1';
+      cls((c) => c.remove('is-said', 'is-written', 'is-learned'));
+      counts.forEach((c) => { c.textContent = '1'; });
       out.textContent = '';
       btn.textContent = 'Povedať „to je zle“';
       if (selKind === 'skill') selectKind('skill');
       return;
     }
     const t = reduce ? 0.2 : 1;
-    stage.classList.add('is-said');
+    cls((c) => c.add('is-said'));
     out.textContent = 'Agent zapisuje skill…';
-    timers.push(setTimeout(() => stage.classList.add('is-written'), 700 * t));
+    timers.push(setTimeout(() => cls((c) => c.add('is-written')), 700 * t));
     timers.push(setTimeout(() => {
-      stage.classList.add('is-learned');
+      cls((c) => c.add('is-learned'));
       learned = true;
       if (selKind === 'skill') selectKind('skill');
     }, 2600 * t));
     timers.push(setTimeout(() => {
-      count.textContent = '2';
-      skillOrb.classList.remove('is-bump'); void skillOrb.getBBox(); skillOrb.classList.add('is-bump');
+      counts.forEach((c) => { c.textContent = '2'; });
+      skillOrbs.forEach((o) => { o.classList.remove('is-bump'); void o.getBBox(); o.classList.add('is-bump'); });
       out.innerHTML = '<b>Skilly: 2.</b> Nabudúce si agent pred prepnutím brány skontroluje kľúč sám.';
       btn.textContent = 'Skúsiť znova';
     }, 3500 * t));

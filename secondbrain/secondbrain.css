@@ -253,7 +253,9 @@ code { font-size: .9em; color: var(--accent); }
 .parts-list dt { font: 600 .95rem var(--mono); color: var(--accent); margin-bottom: 6px; }
 .parts-list dd { margin: 0; color: var(--text-2); }
 
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-top: 32px; padding-bottom: 48px; border-top: 1px solid var(--line); color: var(--text-3); font-size: .92rem; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-top: 32px; padding-bottom: 48px; color: var(--text-3); font-size: .92rem;
+  /* čiara nad pätou iba v šírke obsahu (border by siahal cez bočné odsadenie .wrap) */
+  background: linear-gradient(var(--line), var(--line)) 50% 0 / calc(100% - 2 * var(--gut, 32px)) 1px no-repeat; }
 .foot p { margin: 0 0 .3em; }
 .foot .mono { font-size: .78rem; }
 .foot__name { font: 800 1rem var(--head); color: var(--text); }
@@ -268,6 +270,7 @@ code { font-size: .9em; color: var(--accent); }
   .bar__nav { gap: 16px; }
   .bar__crumb { font-size: .85rem; gap: 6px; }
   .wrap { padding-left: 16px; padding-right: 16px; }
+  .foot { --gut: 16px; }
   .story { display: block; padding: 0; }
   .stage--main { display: none; }
   .steps { padding: 0 16px; }

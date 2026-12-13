@@ -38,8 +38,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/secondbrain.css?v=20261213l">
-  <script src="/secondbrain.js?v=20261213k" defer></script>
+  <link rel="stylesheet" href="/secondbrain.css?v=20261213o">
+  <script src="/secondbrain.js?v=20261213o" defer></script>
 
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -133,13 +133,11 @@
           <title id="stageTitle">Ilustrácia: rozhovor s agentom, brain s pamäťou, rozhodnutiami, skillmi a témami; potom tá istá situácia bez second brainu a s ním: téma, učenie z chyby, strážcovia a pošta medzi agentmi</title>
           <defs>
             <radialGradient id="gCore" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#22364a"/><stop offset="1" stop-color="#080f17"/></radialGradient>
-            <radialGradient id="gAgent" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c8f3ff"/><stop offset=".4" stop-color="#35d0ff"/><stop offset="1" stop-color="#0a5a7a"/></radialGradient>
-            <radialGradient id="gYou" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c7"/><stop offset=".45" stop-color="#fbb315"/><stop offset="1" stop-color="#7a5200"/></radialGradient>
             <filter id="fGlow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="12"/></filter>
           </defs>
 
-          <!-- 0: session s agentom -->
-          <g class="sc sc0">
+          <!-- 0: rozhovor s agentom (okno v strede scény, bez guľe agenta: pôsobila ako tlačidlo, operátor 2026-12-13) -->
+          <g class="sc sc0" transform="translate(0 95)">
             <rect class="win" x="10" y="40" width="460" height="350" rx="6"/>
             <line class="win__bar" x1="10" y1="80" x2="470" y2="80"/>
             <text class="mono t3" x="30" y="66">claude · rozhovor 1</text>
@@ -150,23 +148,19 @@
               <text class="ln" x="30" y="210"><tspan class="who">vy ›</tspan> Pridaj ešte fotky chatiek.</text>
               <text class="ln" x="30" y="254"><tspan class="who who--a">agent ›</tspan> Pošlete mi ich, prosím?</text>
               <text class="ln" x="30" y="298"><tspan class="who">vy ›</tspan> Pošlem zajtra. Končíme.</text>
-              <text class="ln" x="30" y="342"><tspan class="who who--a">agent ›</tspan> <tspan class="caret">▍</tspan></text>
+              <text class="ln" x="30" y="342"><tspan class="who who--a">agent ›</tspan></text>
+              <rect class="caret" x="118" y="327" width="10" height="19"/>
             </g>
-            <circle class="glow" cx="200" cy="490" r="38" fill="#35d0ff"/>
-            <circle class="pulse" cx="200" cy="490" r="28"/>
-            <circle cx="200" cy="490" r="28" fill="url(#gAgent)"/>
-            <text class="mono t2" x="246" y="496">agent</text>
           </g>
 
-          <!-- 1: nová session začína od nuly -->
-          <g class="sc sc1">
-            <rect class="win" x="10" y="40" width="460" height="350" rx="6"/>
+          <!-- 1: nový rozhovor začína od nuly -->
+          <g class="sc sc1" transform="translate(0 175)">
+            <rect class="win" x="10" y="40" width="460" height="190" rx="6"/>
             <line class="win__bar" x1="10" y1="80" x2="470" y2="80"/>
             <text class="mono t3" x="30" y="66">claude · rozhovor 2</text>
+            <text class="mono t3" x="450" y="66" text-anchor="end">bez pamäte</text>
             <text class="ln ln1" x="30" y="122"><tspan class="who">vy ›</tspan> Pokračuj s rezerváciami.</text>
             <text class="ln ln2" x="30" y="166"><tspan class="who who--a">agent ›</tspan> S akými? Začínam od nuly.</text>
-            <circle cx="160" cy="490" r="28" fill="url(#gAgent)" opacity=".45"/>
-            <text class="mono t3" x="204" y="496">agent bez pamäte</text>
           </g>
 
           <!-- 2: brain, agent ho načíta -->
@@ -175,8 +169,10 @@
             <line class="feed" x1="240" y1="300" x2="355" y2="180"/>
             <line class="feed" x1="240" y1="300" x2="125" y2="440"/>
             <line class="feed" x1="240" y1="300" x2="355" y2="440"/>
-            <circle class="glow" cx="240" cy="300" r="28" fill="#35d0ff"/>
-            <circle cx="240" cy="300" r="20" fill="url(#gAgent)"/>
+            <!-- nový rozhovor ako malé okno (ako v kapitolách 0 a 1), nie guľa: guľa pôsobila ako tlačidlo -->
+            <rect class="win" x="196" y="276" width="88" height="48" rx="4" style="fill:#0b121a"/>
+            <line class="win__bar" x1="196" y1="290" x2="284" y2="290"/>
+            <circle class="dot-run" cx="274" cy="283" r="3"/>
             <text class="mono t2" x="240" y="346" text-anchor="middle">nový rozhovor</text>
           </g>
 

@@ -96,7 +96,9 @@
     if (!sc) return null;
     for (const c of [...sc.children]) c.style.display = 'none';
     const fx = mk('g', { class: 'hx', 'aria-hidden': 'true' }, sc);
-    const links = DEV.map((d) => mk('line', { x1: d.a[0], y1: d.a[1], x2: CORE[0], y2: CORE[1], class: 'hx-link' }, fx));
+    /* čiara končí na okraji brainu (r 56), nie v strede: inak prechádza cez číslo */
+    const edge = (p) => { const dx = CORE[0] - p[0], dy = CORE[1] - p[1], l = Math.hypot(dx, dy); return [CORE[0] - dx / l * 56, CORE[1] - dy / l * 56]; };
+    const links = DEV.map((d) => { const e = edge(d.a); return mk('line', { x1: d.a[0], y1: d.a[1], x2: e[0].toFixed(1), y2: e[1].toFixed(1), class: 'hx-link' }, fx); });
     const dust = [];
     for (let i = 0; i < 46; i++) {
       const an = Math.random() * Math.PI * 2, r = 120 + Math.random() * 110;
@@ -114,8 +116,10 @@
     const core = mk('g', { class: 'hx-core' }, og);
     mk('circle', { r: 74, class: 'hx-cglow' }, core);
     mk('circle', { r: 54, class: 'hx-cbody' }, core);
-    const lab = mk('text', { y: -12, class: 'hx-clab' }, core); lab.textContent = 'brain';
-    const num = mk('text', { y: 26, class: 'hx-cnum' }, core); num.textContent = '7';
+    const lab = mk('text', { y: -16, class: 'hx-clab' }, core); lab.textContent = 'brain';
+    /* počet záznamov: veľkosť skutočného brainu po šiestich týždňoch práce (Forestshop 2026-12-14: 363 záznamov, 6 957 zmien) */
+    const num = mk('text', { y: 18, class: 'hx-cnum' }, core); num.textContent = '362';
+    const sub = mk('text', { y: 38, class: 'hx-clab hx-csub' }, core); sub.textContent = 'záznamov';
     const devs = DEV.map((d) => {
       const g = mk('g', { class: 'hx-dev' }, fx);
       const box = mk('rect', { class: 'win hx-win', x: d.x, y: d.y, width: 220, height: 66, rx: 6 }, g);
@@ -125,7 +129,7 @@
       return { g, box, msg };
     });
     const pulses = [0, 1, 2].map(() => mk('circle', { r: 6, class: 'hx-spark' }, fx));
-    return { fx, links, dust, core, num, devs, pulses, anims: [], tm: [], n: 7, first: true };
+    return { fx, links, dust, core, num, devs, pulses, anims: [], tm: [], n: 362, first: true };
   }
   const CYCLE = 9000;
   const E = 'cubic-bezier(.2,.7,.2,1)';
@@ -149,7 +153,7 @@
       for (const p of h.dust) p.el.animate([{ transform: `translate(${p.s[0]}px, ${p.s[1]}px)`, opacity: 0 }, { opacity: 0.85, offset: 0.3 }, { transform: `translate(${CORE[0]}px, ${CORE[1]}px)`, opacity: 0 }],
         { delay: p.d, duration: p.t, iterations: Infinity, easing: 'cubic-bezier(.4,0,.8,.6)' });
     }
-    h.n = 7; h.num.textContent = '7';
+    h.n = 362; h.num.textContent = '362';
     PH.forEach((ph, p) => {
       const b = 600 + p * 3000, others = [0, 1, 2].filter((i) => i !== ph.src);
       T(b, () => { say(h, ph.src, 'vy', ph.say); h.devs[ph.src].box.animate([{ stroke: '#35d0ff' }, { stroke: '#35d0ff', offset: 0.6 }, { stroke: '#24394d' }], { duration: 1400 }); });

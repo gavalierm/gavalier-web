@@ -17,7 +17,7 @@
     s.innerHTML = s.innerHTML.replace(/(id="|url\(#|href="#|aria-labelledby=")([A-Za-z0-9]+)/g, `$1$2-${i}`);
     const anchor = i === 0 ? step.querySelector('.actions') : step.querySelector('.sw') || step.querySelector('p');
     /* kapitoly 0 a 1 majú iba okno rozhovoru: na mobile scénu orež na okno, nech pod ním nie je prázdne miesto */
-    if (i < 2) { const v = s.querySelector('svg'); v.setAttribute('viewBox', i ? '0 200 480 260' : '0 120 480 380'); v.classList.add('stage__svg--crop'); }
+    if (i < 2) { const v = s.querySelector('svg'); v.setAttribute('viewBox', '0 120 480 380'); v.classList.add('stage__svg--crop'); }
     anchor.after(s);
   });
   const stages = [...document.querySelectorAll('.stage')];
@@ -146,7 +146,7 @@
   /* záznamy brainu: guľa alebo tlačidlo druhu ukáže príklady */
   const RECORDS = {
     memory: [`Kemp má 40 miest pre stany a${NB}12 chatiek.`, 'Sezóna trvá od mája do septembra.', 'Hosťom vždy vykáme.'],
-    decision: ['Od sezóny 2027 bez psov: hostia s alergiou sa sťažovali.', 'Platba vopred od apríla: traja hostia neprišli a nezaplatili.', 'Cenník 2027 platí od 1. marca.'],
+    decision: ['Od sezóny 2027 oheň iba v ohnisku: pri stane chytila tráva.', 'Platba vopred od apríla: traja hostia neprišli a nezaplatili.', 'Cenník 2027 platí od 1. marca.'],
     skill: ['Pred zmenou cenníka skontroluj rezervácie, ktoré už sú zaplatené.'],
     topic: ['Cenník 2027', 'Fotky nových chatiek', 'Rezervácie na leto 2027'],
   };

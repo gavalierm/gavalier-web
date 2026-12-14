@@ -121,6 +121,8 @@ code { font-size: .9em; color: var(--accent); }
 .sc1 .ln { opacity: 0; transition: opacity .4s; }
 .stage[data-step="1"] .sc1 .ln1 { opacity: 1; transition-delay: .9s; }
 .stage[data-step="1"] .sc1 .ln2 { opacity: 1; transition-delay: 1.9s; }
+.stage[data-step="1"] .sc1 .ln3 { opacity: 1; transition-delay: 3.2s; }
+.stage[data-step="1"] .sc1 .ln4 { opacity: 1; transition-delay: 4.4s; }
 .feed { stroke: var(--line-3); stroke-width: 1.5; stroke-dasharray: 3 7; animation: feed 1s linear infinite; }
 @keyframes feed { to { stroke-dashoffset: 10; } }
 

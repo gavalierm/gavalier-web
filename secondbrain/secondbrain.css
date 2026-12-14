@@ -113,18 +113,23 @@ code { font-size: .9em; color: var(--accent); }
 .who--a { fill: var(--accent); }
 @keyframes type-in { from { opacity: 0; transform: translateX(-8px); } }
 .caret { fill: var(--accent); animation: blink 1s steps(1) infinite; }
-/* úvod: rozhovor sa zmení na brain (secondbrain.js, heroCycle); bez JS a pri obmedzení pohybu ostane statický rozhovor */
-.hx-hl { fill: var(--accent); fill-opacity: .1; stroke: var(--accent); stroke-opacity: .5; opacity: 0; }
+/* úvod: sieť agentov okolo brainu (secondbrain.js, heroCycle); bez JS a pri obmedzení pohybu ostane statický rozhovor */
+.hx-link { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 6; opacity: .25; animation: feed 1s linear infinite; }
 .hx-p { opacity: 0; }
-.hx-orb { opacity: 0; }
-.hx-body { fill: #0d1822; stroke-width: 2; }
-.hx-glow { opacity: .18; filter: blur(10px); }
-.stage svg .hx-n { font-family: var(--sans); font-weight: 700; fill: var(--text); text-anchor: middle; }
-.stage svg .hx-l { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; }
+.hx-orbit { animation: hx-spin 16s linear infinite; }
+@keyframes hx-spin { to { transform: rotate(360deg); } }
+.hx-ring { fill: none; stroke: var(--line-2); stroke-dasharray: 2 6; }
+.hx-oglow { opacity: .3; filter: blur(8px); }
+.hx-obody { fill: #0d1822; stroke-width: 2.5; }
+.hx-cglow { fill: var(--accent); opacity: .16; filter: blur(16px); animation: hx-breathe 3s ease-in-out infinite; }
+@keyframes hx-breathe { 50% { opacity: .3; } }
+.hx-cbody { fill: url(#gCore); stroke: var(--accent); stroke-width: 2; }
+.stage svg .hx-clab { font-family: var(--mono); font-size: 14px; fill: var(--text-2); text-anchor: middle; }
+.stage svg .hx-cnum { font-family: var(--sans); font-size: 34px; font-weight: 700; fill: var(--text); text-anchor: middle; }
+.stage svg .hx-dh { font-size: 13px; }
+.stage svg .hx-msg { font-family: var(--sans); font-size: 15px; }
+.step[data-step="0"] > .stage--inline { margin-bottom: 28px; }
 .hx-spark { fill: #fff; opacity: 0; filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 14px var(--accent)); }
-.hx-beam { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 140; stroke-dashoffset: 140; opacity: 0; filter: drop-shadow(0 0 4px var(--accent)); }
-.hx-w2 { opacity: 0; }
-.stage svg .hx-ln { font-size: 17px; }
 @keyframes blink { 50% { opacity: 0; } }
 .glow { opacity: .35; filter: url(#fGlow); }
 .sc1 .ln { opacity: 0; transition: opacity .4s; }

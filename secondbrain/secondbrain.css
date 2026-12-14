@@ -115,7 +115,10 @@ code { font-size: .9em; color: var(--accent); }
 .caret { fill: var(--accent); animation: blink 1s steps(1) infinite; }
 /* úvod: sieť agentov okolo brainu (secondbrain.js, heroCycle); bez JS a pri obmedzení pohybu ostane statický rozhovor */
 .hx-link { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 6; opacity: .25; animation: feed 1s linear infinite; }
-.hx-p { opacity: 0; }
+.hx-rec { opacity: 0; }
+.hx-rbox { fill: rgba(11, 18, 26, .94); stroke-width: 1.2; }
+.stage svg .hx-rk { font-family: var(--mono); font-size: 11px; }
+.stage svg .hx-rt { font-family: var(--sans); font-size: 14px; fill: var(--text); }
 .hx-orbit { animation: hx-spin 16s linear infinite; }
 @keyframes hx-spin { to { transform: rotate(360deg); } }
 .hx-ring { fill: none; stroke: var(--line-2); stroke-dasharray: 2 6; }

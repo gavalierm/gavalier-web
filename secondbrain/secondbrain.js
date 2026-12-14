@@ -76,7 +76,7 @@
     }
   }
   /* úvod (hero): sieť agentov okolo brainu. Hneď po načítaní: brain v strede, okolo krúžia guľe (Pamäť, Rozhodnutia, Skilly, Témy
-     ako v boarde Mozog), čiastočky prúdia dnu; každé 3 s jedno okno (notebook, počítač doma, kolega) pošle pokyn, impulz preletí cez brain
+     ako v boarde Mozog), záznamy ako samostatné boxy sa objavia a vletia dnu (každý +1); každé 3 s jedno okno (notebook, počítač doma, kolega) pošle pokyn, impulz preletí cez brain
      do ostatných okien a agenti tam hneď odpovedia, že ho poznajú. Operátor 2026-12-14: animácia má byť hlavné hero, rýchla a pútavá. */
   const mk = (tag, at, parent) => { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
   const CORE = [240, 215];
@@ -99,12 +99,6 @@
     /* čiara končí na okraji brainu (r 56), nie v strede: inak prechádza cez číslo */
     const edge = (p) => { const dx = CORE[0] - p[0], dy = CORE[1] - p[1], l = Math.hypot(dx, dy); return [CORE[0] - dx / l * 56, CORE[1] - dy / l * 56]; };
     const links = DEV.map((d) => { const e = edge(d.a); return mk('line', { x1: d.a[0], y1: d.a[1], x2: e[0].toFixed(1), y2: e[1].toFixed(1), class: 'hx-link' }, fx); });
-    const dust = [];
-    for (let i = 0; i < 46; i++) {
-      const an = Math.random() * Math.PI * 2, r = 120 + Math.random() * 110;
-      dust.push({ el: mk('circle', { r: (1.2 + Math.random() * 1.8).toFixed(1), fill: ORBC[i % 4], class: 'hx-p' }, fx),
-        s: [CORE[0] + Math.cos(an) * r, CORE[1] + Math.sin(an) * r * 0.8], d: Math.random() * 2600, t: 1800 + Math.random() * 1400 });
-    }
     const og = mk('g', { transform: `translate(${CORE[0]} ${CORE[1]})` }, fx);
     const orbit = mk('g', { class: 'hx-orbit' }, og);
     ORBC.forEach((c, i) => {
@@ -129,7 +123,38 @@
       return { g, box, msg };
     });
     const pulses = [0, 1, 2].map(() => mk('circle', { r: 6, class: 'hx-spark' }, fx));
-    return { fx, links, dust, core, num, devs, pulses, anims: [], tm: [], n: 362, first: true };
+    return { fx, og, links, core, num, devs, pulses, anims: [], tm: [], n: 362, first: true };
+  }
+  /* záznamy, ktoré plnia brain: vymyslený kemp z príbehu kapitol (operátor 2026-12-14: boxy sa objavia a zmiznú, akoby sa brain plnil) */
+  const RECS = [
+    [0, '40 miest pre stany'], [1, 'Oheň iba v ohnisku'], [3, 'Fotky nových chatiek'], [0, '12 chatiek pri jazere'],
+    [1, 'Platba vopred'], [2, 'Postup: zmena cenníka'], [0, 'Sezóna máj až september'], [3, 'Rezervácie leto 2027'],
+    [1, 'Cenník od 1. marca'], [0, 'Hosťom vykáme'], [2, 'Kontrola rezervácií'], [3, 'Cenník 2027'], [1, 'Tichý čas od 22:00'],
+  ];
+  const KIND = ['pamäť', 'rozhodnutie', 'skill', 'téma'];
+  let recI = 0;
+  function box(h, slot, delay) {
+    const [k, txt] = RECS[recI++ % RECS.length], c = ORBC[k];
+    const g = mk('g', { class: 'hx-rec' });
+    h.fx.insertBefore(g, h.og); /* pod brainom: box zmizne v ňom, neprekryje číslo */
+    const r = mk('rect', { y: -21, height: 42, rx: 4, class: 'hx-rbox', stroke: c }, g);
+    const l = mk('text', { y: -5, class: 'hx-rk', style: `fill:${c}` }, g); l.textContent = KIND[k];
+    const t = mk('text', { y: 12, class: 'hx-rt' }, g); t.textContent = txt;
+    let w = 0;
+    try { w = Math.max(l.getComputedTextLength(), t.getComputedTextLength()); } catch (e) { /* skrytá scéna */ }
+    w = Math.ceil(w || txt.length * 7) + 20;
+    r.setAttribute('x', -w / 2); r.setAttribute('width', w); l.setAttribute('x', -w / 2 + 10); t.setAttribute('x', -w / 2 + 10);
+    /* ľavý alebo pravý okraj, horný alebo dolný rad: dva boxy naraz sa neprekryjú ani nezakryjú okná */
+    const left = slot % 2 === 0, x = left ? 8 + w / 2 + Math.random() * 14 : 472 - w / 2 - Math.random() * 14;
+    const y = (Math.floor(slot / 2) % 2 ? 282 : 150) + (Math.random() * 20 - 10);
+    const a = g.animate([
+      { transform: `translate(${x}px, ${y}px) scale(.7)`, opacity: 0 },
+      { transform: `translate(${x}px, ${y}px) scale(1)`, opacity: 1, offset: 0.16 },
+      { transform: `translate(${x}px, ${y}px) scale(1)`, opacity: 1, offset: 0.62 },
+      { transform: `translate(${CORE[0]}px, ${CORE[1]}px) scale(.12)`, opacity: 0.2 }],
+    { delay, duration: 1800, easing: 'cubic-bezier(.55,0,.35,1)', fill: 'both' });
+    a.onfinish = a.oncancel = () => g.remove();
+    h.anims.push(a);
   }
   const CYCLE = 9000;
   const E = 'cubic-bezier(.2,.7,.2,1)';
@@ -150,10 +175,13 @@
       h.first = false;
       h.core.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 700, easing: E, fill: 'backwards' });
       h.devs.forEach((d, i) => d.g.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { delay: 200 + i * 120, duration: 500, easing: E, fill: 'backwards' }));
-      for (const p of h.dust) p.el.animate([{ transform: `translate(${p.s[0]}px, ${p.s[1]}px)`, opacity: 0 }, { opacity: 0.85, offset: 0.3 }, { transform: `translate(${CORE[0]}px, ${CORE[1]}px)`, opacity: 0 }],
-        { delay: p.d, duration: p.t, iterations: Infinity, easing: 'cubic-bezier(.4,0,.8,.6)' });
     }
-    h.n = 362; h.num.textContent = '362';
+    /* boxy: každých 560 ms nový, posledný dorazí pred koncom cyklu; každý pridá brainu jeden záznam (počet sa nevracia) */
+    for (let i = 0; i < 13; i++) {
+      const d = 200 + i * 560;
+      box(h, i, d);
+      T(d + 1700, () => { h.n += 1; h.num.textContent = String(h.n); h.core.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)', offset: 0.4 }, { transform: 'scale(1)' }], { duration: 300, easing: E }); });
+    }
     PH.forEach((ph, p) => {
       const b = 600 + p * 3000, others = [0, 1, 2].filter((i) => i !== ph.src);
       T(b, () => { say(h, ph.src, 'vy', ph.say); h.devs[ph.src].box.animate([{ stroke: '#35d0ff' }, { stroke: '#35d0ff', offset: 0.6 }, { stroke: '#24394d' }], { duration: 1400 }); });

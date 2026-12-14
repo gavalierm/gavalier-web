@@ -74,6 +74,99 @@
       }
     }
   }
+  /* úvod (hero): rozhovor sa zmení na brain. Okno sa rozpadne na čiastočky, z nich sa poskladajú guľe brainu ako v boarde (Mozog),
+     rozhodnutie vletí do gule Rozhodnutia a lúč ho prenesie do druhého okna „počítač doma“, kde agent odpovie správne. Ide dokola.
+     Zdroj: obrazovka Mozog v brain boarde (guľe Pamäť, Rozhodnutia, Skilly, Témy); operátor 2026-12-14: „Do hero musi ist nejaka putava animacia! Musi to mat wow efekt“. */
+  const HERO = [
+    { l: 'Pamäť', x: 80, y: 150, r: 34, c: '#00a888', n: '3' },
+    { l: 'Rozhodnutia', x: 205, y: 118, r: 46, c: '#338ced', n: '2', n2: '3' },
+    { l: 'Skilly', x: 320, y: 165, r: 30, c: '#e76624', n: '1' },
+    { l: 'Témy', x: 415, y: 128, r: 34, c: '#c9529e', n: '3' },
+  ];
+  const mk = (tag, at, parent) => { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+  function heroInit(st) {
+    const sc = st.querySelector('.sc0');
+    if (!sc) return null;
+    const chat = mk('g', { class: 'hx-chat' });
+    while (sc.firstChild) chat.appendChild(sc.firstChild);
+    sc.appendChild(chat);
+    const lines = [...chat.querySelectorAll('.chat .ln')];
+    const caret = chat.querySelector('.caret');
+    const cw = mk('g', {}, caret.parentNode); cw.appendChild(caret);
+    const fx = mk('g', { class: 'hx', 'aria-hidden': 'true' }, sc);
+    const hl = mk('rect', { x: 20, y: 100, width: 440, height: 110, rx: 4, class: 'hx-hl' }, fx);
+    const parts = [];
+    for (let i = 0; i < 84; i++) {
+      const o = HERO[i % 4], a = Math.random() * Math.PI * 2, d = Math.random() * o.r * 0.7;
+      parts.push({ el: mk('circle', { r: (1.6 + Math.random() * 2).toFixed(1), fill: o.c, class: 'hx-p' }, fx),
+        s: [30 + Math.random() * 420, 100 + Math.random() * 270], t: [o.x + Math.cos(a) * d, o.y + Math.sin(a) * d], d: Math.round(Math.random() * 450) });
+    }
+    const orbs = HERO.map((o) => {
+      const g = mk('g', { transform: `translate(${o.x} ${o.y})` }, fx);
+      const s = mk('g', { class: 'hx-orb' }, g);
+      const glow = mk('circle', { r: o.r + 14, fill: o.c, class: 'hx-glow' }, s);
+      mk('circle', { r: o.r, class: 'hx-body', stroke: o.c }, s);
+      const n1 = mk('text', { y: o.r * 0.3, class: 'hx-n', 'font-size': Math.round(o.r * 0.85) }, s); n1.textContent = o.n;
+      let n2 = null;
+      if (o.n2) { n2 = mk('text', { y: o.r * 0.3, class: 'hx-n', 'font-size': Math.round(o.r * 0.85) }, s); n2.textContent = o.n2; }
+      const lab = mk('text', { y: -o.r - 12, class: 'hx-l', fill: o.c }, s); lab.textContent = o.l;
+      return { s, glow, n1, n2, lab };
+    });
+    const spark = mk('circle', { r: 7, class: 'hx-spark' }, fx);
+    const beam = mk('line', { x1: 205, y1: 166, x2: 240, y2: 290, class: 'hx-beam' }, fx);
+    const w2 = mk('g', { class: 'hx-w2' }, fx);
+    mk('rect', { class: 'win', x: 40, y: 290, width: 400, height: 112, rx: 6 }, w2);
+    mk('line', { class: 'win__bar', x1: 40, y1: 322, x2: 440, y2: 322 }, w2);
+    const head = mk('text', { class: 'mono t3', x: 58, y: 312 }, w2); head.textContent = 'claude · počítač doma';
+    const l1 = mk('text', { class: 'ln hx-ln', x: 58, y: 352 }, w2);
+    l1.innerHTML = '<tspan class="who">vy ›</tspan> Môžu si hostia opiecť špekáčky?';
+    const l2 = mk('text', { class: 'ln hx-ln', x: 58, y: 384 }, w2);
+    l2.innerHTML = '<tspan class="who who--a">agent ›</tspan> Áno, ale iba v ohnisku pri jazere.';
+    return { chat, lines, cw, hl, parts, orbs, spark, beam, w2, l1, l2, anims: [] };
+  }
+  const CYCLE = 15200;
+  function heroCycle(h) {
+    h.anims.forEach((a) => a.cancel());
+    const A = (el, kf, o) => { h.anims.push(el.animate(kf, { fill: 'both', easing: 'cubic-bezier(.2,.7,.2,1)', ...o })); };
+    const out = { delay: 14500, duration: 600, fill: 'forwards' };
+    // 1 rozhovor
+    h.lines.forEach((l, i) => A(l, [{ opacity: 0, transform: 'translateX(-8px)' }, { opacity: 1, transform: 'none' }], { delay: [300, 1000, 1800, 2500][i] || 2500, duration: 500 }));
+    A(h.cw, [{ opacity: 0 }, { opacity: 1 }], { delay: 3300, duration: 300 });
+    // 2 rozhodnutie sa rozsvieti, okno sa rozpadne
+    A(h.hl, [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { delay: 4800, duration: 1500 });
+    A(h.chat, [{ opacity: 1 }, { opacity: 0, offset: 0.05 }, { opacity: 0, offset: 0.97 }, { opacity: 1 }], { delay: 6000, duration: CYCLE - 6000 - 50, easing: 'linear' });
+    for (const p of h.parts) {
+      A(p.el, [{ transform: `translate(${p.s[0]}px, ${p.s[1]}px)`, opacity: 0 }, { opacity: 0.9, offset: 0.1 },
+        { transform: `translate(${p.t[0]}px, ${p.t[1]}px)`, opacity: 0.9, offset: 0.85 }, { transform: `translate(${p.t[0]}px, ${p.t[1]}px)`, opacity: 0 }], { delay: 6000 + p.d, duration: 1500 });
+    }
+    // 3 guľe brainu, rozhodnutie vletí do Rozhodnutí
+    h.orbs.forEach((o, i) => {
+      A(o.s, [{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: 0.7 }, { transform: 'scale(1)', opacity: 1 }], { delay: 6900 + i * 90, duration: 700 });
+      A(o.s, [{ opacity: 1 }, { opacity: 0 }], out);
+    });
+    A(h.spark, [{ transform: 'translate(300px, 150px) scale(0)', opacity: 0 }, { transform: 'translate(300px, 150px) scale(1)', opacity: 1, offset: 0.25 },
+      { transform: 'translate(300px, 150px) scale(1)', opacity: 1, offset: 0.45 }, { transform: 'translate(205px, 118px) scale(.6)', opacity: 1, offset: 0.97 }, { transform: 'translate(205px, 118px) scale(0)', opacity: 0 }], { delay: 5000, duration: 2800 });
+    const dec = h.orbs[1];
+    A(dec.glow, [{ transform: 'scale(1)', opacity: 0.18 }, { transform: 'scale(1.45)', opacity: 0.5, offset: 0.35 }, { transform: 'scale(1)', opacity: 0.18 }], { delay: 7800, duration: 1000 });
+    A(dec.n1, [{ opacity: 1 }, { opacity: 0 }], { delay: 7800, duration: 200 });
+    A(dec.n2, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { delay: 7900, duration: 350 });
+    // 4 druhé okno a lúč
+    A(h.w2, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { delay: 8800, duration: 600 });
+    A(h.w2, [{ opacity: 1 }, { opacity: 0 }], out);
+    A(h.beam, [{ strokeDashoffset: 140, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, offset: 0.6 }, { strokeDashoffset: 0, opacity: 0 }], { delay: 9400, duration: 1600 });
+    A(h.spark, [{ transform: 'translate(205px, 166px) scale(.7)', opacity: 0 }, { opacity: 1, offset: 0.15 }, { transform: 'translate(240px, 290px) scale(.7)', opacity: 1, offset: 0.9 }, { transform: 'translate(240px, 290px) scale(0)', opacity: 0 }], { delay: 9400, duration: 900, fill: 'forwards' });
+    A(h.l1, [{ opacity: 0, transform: 'translateX(-8px)' }, { opacity: 1, transform: 'none' }], { delay: 10300, duration: 500 });
+    A(h.l2, [{ opacity: 0, transform: 'translateX(-8px)' }, { opacity: 1, transform: 'none' }], { delay: 11300, duration: 500 });
+  }
+  if (!reduce) {
+    for (const st of stages) {
+      const h = heroInit(st);
+      if (!h) continue;
+      heroCycle(h);
+      setInterval(() => { if (!document.hidden) heroCycle(h); }, CYCLE);
+    }
+  }
+
   /* kapitoly 3–6: prepínač „Zapnúť second brain“ (CTA). Najprv sa prehrá verzia bez second brainu, potom prepínač pulzuje (data-auto v scéne); zapnutý ukáže verziu s ním */
   const mobile = matchMedia('(max-width: 900px)');
   const ctl = (i) => (mobile.matches ? steps[i].querySelector('.stage--inline') : stage);

@@ -38,8 +38,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/secondbrain.css?v=20261213q">
-  <script src="/secondbrain.js?v=20261213q" defer></script>
+  <link rel="stylesheet" href="/secondbrain.css?v=20261214a">
+  <script src="/secondbrain.js?v=20261214a" defer></script>
 
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -138,35 +138,26 @@
 
           <!-- 0: rozhovor s agentom (okno v strede scény, bez guľe agenta: pôsobila ako tlačidlo, operátor 2026-12-13) -->
           <g class="sc sc0" transform="translate(0 95)">
-            <!-- kedy a kde: nadpis nad oknom, aby bolo vidno, že kapitola 1 je iný deň, iný počítač a iné vlákno (operátor 2026-12-13: „VELMI DOLEZITE“) -->
-            <text class="cap" x="12" y="-6">Dnes</text>
-            <text class="cap-sub" x="12" y="22">notebook · vlákno 1</text>
             <rect class="win" x="10" y="40" width="460" height="350" rx="6"/>
             <line class="win__bar" x1="10" y1="80" x2="470" y2="80"/>
             <text class="mono t3" x="30" y="66">claude · notebook</text>
-            <text class="mono t3" x="426" y="66" text-anchor="end">vlákno 1</text>
             <circle class="dot-run" cx="448" cy="60" r="5"/>
             <g class="chat">
-              <text class="ln" x="30" y="122"><tspan class="who">vy ›</tspan> Psy do kempu nepúšťame.</text>
-              <text class="ln" x="30" y="166"><tspan class="who who--a">agent ›</tspan> Prečo? Nech to viem vysvetliť.</text>
-              <text class="ln" x="30" y="210"><tspan class="who">vy ›</tspan> Veľa hostí má alergiu.</text>
-              <text class="ln" x="30" y="254"><tspan class="who who--a">agent ›</tspan> Rozumiem. Dám to na web.</text>
-              <text class="ln" x="30" y="298"><tspan class="who">vy ›</tspan> Výborne, končíme.</text>
-              <text class="ln" x="30" y="342"><tspan class="who who--a">agent ›</tspan></text>
-              <rect class="caret" x="118" y="327" width="10" height="19"/>
+              <text class="ln" x="30" y="122"><tspan class="who">vy ›</tspan> Od budúcej sezóny nechcem psov.<tspan x="54" dy="26">Hostia s alergiou sa sťažovali.</tspan><tspan x="54" dy="26">Uprav to na webe aj v podmienkach.</tspan></text>
+              <text class="ln" x="30" y="218"><tspan class="who who--a">agent ›</tspan> Upravím. Do podmienok napíšem<tspan x="54" dy="26">aj dôvod, nech ho viete vysvetliť.</tspan></text>
+              <text class="ln" x="30" y="288"><tspan class="who">vy ›</tspan> Výborne, ďakujem.</text>
+              <text class="ln" x="30" y="332"><tspan class="who who--a">agent ›</tspan></text>
+              <rect class="caret" x="118" y="317" width="10" height="19"/>
             </g>
           </g>
 
-          <!-- 1: iné vlákno na inom počítači nevie o rozhodnutí -->
+          <!-- 1: o týždeň doma, nový rozhovor nevie o rozhodnutí; e-mail hosťa (rozpor zvonka, nie vlastný pokyn) -->
           <g class="sc sc1" transform="translate(0 175)">
-            <text class="cap" x="12" y="-6">O týždeň neskôr</text>
-            <text class="cap-sub" x="12" y="22">druhý počítač · iné vlákno</text>
-            <rect class="win win--other" x="10" y="40" width="460" height="190" rx="6"/>
-            <line class="win__bar win--other" x1="10" y1="80" x2="470" y2="80"/>
-            <text class="mono t3" x="30" y="66">claude · druhý počítač</text>
-            <text class="mono other" x="450" y="66" text-anchor="end">vlákno 2</text>
-            <text class="ln ln1" x="30" y="122"><tspan class="who">vy ›</tspan> Daj na web: psy sú vítané.</text>
-            <text class="ln ln2" x="30" y="166"><tspan class="who who--a">agent ›</tspan> Hotovo, je to na webe.</text>
+            <rect class="win" x="10" y="40" width="460" height="230" rx="6"/>
+            <line class="win__bar" x1="10" y1="80" x2="470" y2="80"/>
+            <text class="mono t3" x="30" y="66">claude · počítač doma</text>
+            <text class="ln ln1" x="30" y="122"><tspan class="who">vy ›</tspan> Píše pani Nováková, či môže<tspan x="54" dy="26">prísť s jazvečíkom. Odpíš jej.</tspan></text>
+            <text class="ln ln2" x="30" y="192"><tspan class="who who--a">agent ›</tspan> Odpísal som: „Psy sú u nás<tspan x="54" dy="26">vítané, tešíme sa na vás.“</tspan></text>
           </g>
 
           <!-- 2: brain, agent ho načíta -->
@@ -214,29 +205,27 @@
             </g>
           </g>
 
-          <!-- 3: rozhodnutie s dôvodom: nový pokyn proti starému (D-0086: tá istá situácia bez second brainu a s ním, prepínač v kapitole) -->
-          <g class="sc sc3" data-auto="5.2">
+          <!-- 3: rozhodnutie s dôvodom: stály hosť chce platiť na mieste (D-0086: tá istá situácia bez second brainu a s ním, prepínač v kapitole) -->
+          <g class="sc sc3" data-auto="4.0">
             <g class="la">
               <text class="vl lane__t" x="20" y="160" style="--d:0s">bez second brainu</text>
               <line class="vl lane__rule" x1="20" y1="174" x2="460" y2="174" style="--d:0s"/>
-              <text class="vl ln ln--big" x="20" y="214" style="--d:0.35s"><tspan class="who">vy ›</tspan> Zapni platbu až pri príchode.</text>
-              <text class="vl ln ln--big" x="20" y="254" style="--d:0.95s"><tspan class="who who--a">agent ›</tspan> Hotovo, je zapnutá.</text>
-              <text class="vl mono t3 small" x="20" y="288" style="--d:1.55s">o mesiac</text>
-              <text class="vl rep mono small" x="460" y="288" text-anchor="end" style="--d:1.55s">3 neprišli</text>
-              <text class="vl ln ln--big" x="20" y="328" style="--d:2.15s"><tspan class="who">vy ›</tspan> Traja hostia neprišli, nezaplatili.</text>
-              <text class="vl ln ln--big" x="20" y="368" style="--d:2.75s"><tspan class="who who--a">agent ›</tspan> Mám platbu pri príchode vypnúť?</text>
-              <text class="vl ln ln--big ln--hot" x="20" y="408" style="--d:3.35s"><tspan class="who">vy ›</tspan> Presne preto sme ju v apríli zrušili!</text>
-              <g class="vl" style="--d:4.15s"><path class="res__m" d="M22 451 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="468">Nový pokyn potichu prepíše starý.</text></g>
+              <text class="vl ln ln--big" x="20" y="214" style="--d:0.35s"><tspan class="who">vy ›</tspan> Pán Horváth k nám chodí roky,<tspan x="44" dy="24">chce platiť až na mieste.</tspan><tspan x="44" dy="24">Vybav to, prosím.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="302" style="--d:0.95s"><tspan class="who who--a">agent ›</tspan> Vybavené. Zapol som platbu<tspan x="44" dy="24">pri príchode.</tspan></text>
+              <text class="vl mono t3 small" x="20" y="360" style="--d:1.55s">v auguste</text>
+              <text class="vl rep mono small" x="460" y="360" text-anchor="end" style="--d:1.55s">3 neprišli</text>
+              <text class="vl ln ln--big ln--hot" x="20" y="400" style="--d:2.15s"><tspan class="who">vy ›</tspan> Na mieste zrazu platia všetci<tspan x="44" dy="24">a traja hostia neprišli!</tspan></text>
+              <g class="vl" style="--d:2.95s"><path class="res__m" d="M22 467 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="484">Agent zmenil pravidlo pre všetkých.</text></g>
             </g>
             <g class="lb">
               <text class="vl lane__t lane__t--on" x="20" y="160" style="--d:0s">so second brainom</text>
               <text class="vl mono t3 small" x="460" y="160" text-anchor="end" style="--d:0s">rozhodnutie v brainu</text>
               <line class="vl lane__rule" x1="20" y1="174" x2="460" y2="174" style="--d:0s"/>
-              <text class="vl ln ln--big" x="20" y="220" style="--d:0.35s"><tspan class="who">vy ›</tspan> Zapni platbu až pri príchode.</text>
-              <text class="vl ln ln--big" x="20" y="266" style="--d:0.95s"><tspan class="who who--a">agent ›</tspan> V apríli ste ju zrušili:</text>
-              <text class="vl ln ln--big" x="20" y="312" style="--d:1.55s"><tspan class="who who--a">agent ›</tspan> hostia neprišli a nezaplatili.</text>
-              <text class="vl ln ln--big" x="20" y="358" style="--d:2.15s"><tspan class="who who--a">agent ›</tspan> Mám to rozhodnutie zmeniť?</text>
-              <g class="vl" style="--d:2.95s"><path class="res__m res__m--good" d="M21 409 l6 7 l12 -16"/><text class="res" x="50" y="418">Agent sa spýta, skôr než niečo pokazí.</text></g>
+              <text class="vl ln ln--big" x="20" y="220" style="--d:0.35s"><tspan class="who">vy ›</tspan> Pán Horváth k nám chodí roky,<tspan x="44" dy="24">chce platiť až na mieste.</tspan><tspan x="44" dy="24">Vybav to, prosím.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="314" style="--d:0.95s"><tspan class="who who--a">agent ›</tspan> Od apríla platia hostia<tspan x="44" dy="24">vopred, lebo neprichádzali.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="384" style="--d:1.55s"><tspan class="who who--a">agent ›</tspan> Mám urobiť výnimku iba<tspan x="44" dy="24">pre pána Horvátha?</tspan></text>
+              <text class="vl ln ln--big" x="20" y="454" style="--d:2.15s"><tspan class="who">vy ›</tspan> Áno, iba pre neho.</text>
+              <g class="vl" style="--d:2.95s"><path class="res__m res__m--good" d="M21 505 l6 7 l12 -16"/><text class="res" x="50" y="514">Výnimka pre jedného, pravidlo platí.</text></g>
             </g>
           </g>
 
@@ -245,80 +234,78 @@
             <g class="la">
               <text class="vl lane__t" x="20" y="160" style="--d:0s">bez second brainu</text>
               <line class="vl lane__rule" x1="20" y1="174" x2="460" y2="174" style="--d:0s"/>
-              <text class="vl ln ln--big" x="20" y="214" style="--d:0.35s"><tspan class="who">vy ›</tspan> Cenník, daj na web ceny 2027.</text>
-              <text class="vl ln ln--big" x="20" y="254" style="--d:0.95s"><tspan class="who">vy ›</tspan> Fotky, pridaj na web fotky chatiek.</text>
-              <text class="vl ln ln--big" x="20" y="294" style="--d:1.55s"><tspan class="who who--a">Cenník ›</tspan> Hotovo, ceny sú na webe.</text>
-              <text class="vl ln ln--big" x="20" y="334" style="--d:2.15s"><tspan class="who who--a">Fotky ›</tspan> Hotovo, fotky sú na webe.</text>
-              <text class="vl mono t3 small" x="20" y="368" style="--d:2.75s">večer</text>
-              <text class="vl rep mono small" x="460" y="368" text-anchor="end" style="--d:2.75s">práca stratená</text>
-              <text class="vl ln ln--big ln--hot" x="20" y="408" style="--d:3.35s"><tspan class="who">vy ›</tspan> Kde sú nové ceny?! Zmizli!</text>
-              <g class="vl" style="--d:4.15s"><path class="res__m" d="M22 451 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="468">Jeden agent prepíše prácu druhého.</text></g>
+              <text class="vl ln ln--big" x="20" y="214" style="--d:0.35s"><tspan class="who">vy ›</tspan> Uprav na webe cenník 2027.</text>
+              <text class="vl ln ln--big" x="20" y="254" style="--d:0.95s"><tspan class="who">vy ›</tspan> V druhom okne: pridaj na web<tspan x="44" dy="24">fotky dvoch nových chatiek.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="318" style="--d:1.55s"><tspan class="who who--a">Cenník ›</tspan> Hotovo, ceny sú na webe.</text>
+              <text class="vl ln ln--big" x="20" y="358" style="--d:2.15s"><tspan class="who who--a">Fotky ›</tspan> Hotovo, fotky sú na webe.</text>
+              <text class="vl mono t3 small" x="20" y="392" style="--d:2.75s">večer</text>
+              <text class="vl rep mono small" x="460" y="392" text-anchor="end" style="--d:2.75s">práca stratená</text>
+              <text class="vl ln ln--big ln--hot" x="20" y="432" style="--d:3.35s"><tspan class="who">vy ›</tspan> Na webe sú zase staré ceny!</text>
+              <g class="vl" style="--d:4.15s"><path class="res__m" d="M22 475 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="492">Agent s fotkami prepísal cenník.</text></g>
             </g>
             <g class="lb">
               <text class="vl lane__t lane__t--on" x="20" y="160" style="--d:0s">so second brainom</text>
               <text class="vl mono t3 small" x="460" y="160" text-anchor="end" style="--d:0s">téma vo vlastnej kópii</text>
               <line class="vl lane__rule" x1="20" y1="174" x2="460" y2="174" style="--d:0s"/>
-              <text class="vl ln ln--big" x="20" y="220" style="--d:0.35s"><tspan class="who">vy ›</tspan> Cenník, daj na web ceny 2027.</text>
-              <text class="vl ln ln--big" x="20" y="266" style="--d:0.95s"><tspan class="who">vy ›</tspan> Fotky, pridaj na web fotky chatiek.</text>
-              <text class="vl ln ln--big" x="20" y="312" style="--d:1.55s"><tspan class="who who--a">Cenník ›</tspan> Hotovo, spájam s webom.</text>
-              <text class="vl ln ln--big" x="20" y="358" style="--d:2.15s"><tspan class="who who--a">Fotky ›</tspan> Hotovo, spájam s webom.</text>
-              <g class="vl" style="--d:2.95s"><path class="res__m res__m--good" d="M21 409 l6 7 l12 -16"/><text class="res" x="50" y="418">Na webe sú ceny aj fotky.</text></g>
+              <text class="vl ln ln--big" x="20" y="220" style="--d:0.35s"><tspan class="who">vy ›</tspan> Uprav na webe cenník 2027.</text>
+              <text class="vl ln ln--big" x="20" y="266" style="--d:0.95s"><tspan class="who">vy ›</tspan> V druhom okne: pridaj na web<tspan x="44" dy="24">fotky dvoch nových chatiek.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="336" style="--d:1.55s"><tspan class="who who--a">Cenník ›</tspan> Ceny mám hotové vo svojej<tspan x="44" dy="24">kópii, spájam ich s webom.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="406" style="--d:2.15s"><tspan class="who who--a">Fotky ›</tspan> Fotky mám hotové, spájam<tspan x="44" dy="24">ich s webom.</tspan></text>
+              <g class="vl" style="--d:2.95s"><path class="res__m res__m--good" d="M21 481 l6 7 l12 -16"/><text class="res" x="50" y="490">Na webe sú nové ceny aj fotky.</text></g>
             </g>
           </g>
 
           <!-- 5: strážcovia (hooky) (D-0086: tá istá situácia bez second brainu a s ním, prepínač v kapitole) -->
-          <g class="sc sc5" data-auto="5.8">
+          <g class="sc sc5" data-auto="5.2">
             <g class="la">
               <text class="vl lane__t" x="20" y="160" style="--d:0s">bez second brainu</text>
               <line class="vl lane__rule" x1="20" y1="174" x2="460" y2="174" style="--d:0s"/>
-              <text class="vl ln ln--big" x="20" y="214" style="--d:0.35s"><tspan class="who">vy ›</tspan> Doplň fotky chatiek na web.</text>
-              <text class="vl ln ln--big" x="20" y="254" style="--d:0.95s"><tspan class="who who--a">agent ›</tspan> Hotovo.</text>
-              <text class="vl ln ln--big" x="20" y="294" style="--d:1.55s"><tspan class="who">vy ›</tspan> Výborne, ďakujem.</text>
-              <text class="vl mono t3 small" x="20" y="328" style="--d:2.15s">na druhý deň</text>
-              <text class="vl rep mono small" x="460" y="328" text-anchor="end" style="--d:2.15s">deň stratený</text>
-              <text class="vl ln ln--big" x="20" y="368" style="--d:2.75s"><tspan class="who">vy ›</tspan> Fotky na webe nie sú. Prečo?</text>
-              <text class="vl ln ln--big" x="20" y="408" style="--d:3.35s"><tspan class="who who--a">agent ›</tspan> Čakal som na vaše fotky.</text>
-              <text class="vl ln ln--big ln--hot" x="20" y="448" style="--d:3.95s"><tspan class="who">vy ›</tspan> Tak prečo píšeš hotovo?!</text>
-              <g class="vl" style="--d:4.75s"><path class="res__m" d="M22 491 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="508">Deň stratený: agent čakal na vás.</text></g>
+              <text class="vl ln ln--big" x="20" y="214" style="--d:0.35s"><tspan class="who">vy ›</tspan> Pridaj na web fotky<tspan x="44" dy="24">nových chatiek.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="278" style="--d:0.95s"><tspan class="who who--a">agent ›</tspan> Hotovo.</text>
+              <text class="vl mono t3 small" x="20" y="312" style="--d:1.55s">o tri dni</text>
+              <text class="vl rep mono small" x="460" y="312" text-anchor="end" style="--d:1.55s">3 dni stratené</text>
+              <text class="vl ln ln--big" x="20" y="352" style="--d:2.15s"><tspan class="who">vy ›</tspan> Hosť sa pýta, ako chatky<tspan x="44" dy="24">vyzerajú. Fotky na webe</tspan><tspan x="44" dy="24">nie sú. Prečo?</tspan></text>
+              <text class="vl ln ln--big" x="20" y="440" style="--d:2.75s"><tspan class="who who--a">agent ›</tspan> Čakal som, kým mi<tspan x="44" dy="24">ich pošlete.</tspan></text>
+              <text class="vl ln ln--big ln--hot" x="20" y="504" style="--d:3.35s"><tspan class="who">vy ›</tspan> Tak prečo si napísal hotovo?!</text>
+              <g class="vl" style="--d:4.15s"><path class="res__m" d="M22 547 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="564">Agent čakal na vás a vy na neho.</text></g>
             </g>
             <g class="lb">
               <text class="vl lane__t lane__t--on" x="20" y="160" style="--d:0s">so second brainom</text>
               <text class="vl mono t3 small" x="460" y="160" text-anchor="end" style="--d:0s">strážca</text>
               <line class="vl lane__rule" x1="20" y1="174" x2="460" y2="174" style="--d:0s"/>
-              <text class="vl ln ln--big" x="20" y="220" style="--d:0.35s"><tspan class="who">vy ›</tspan> Doplň fotky chatiek na web.</text>
-              <text class="vl ln ln--big" x="20" y="266" style="--d:0.95s"><tspan class="who who--a">agent ›</tspan> Hotovo.</text>
-              <text class="vl ln ln--big" x="20" y="312" style="--d:1.55s"><tspan class="who who--s">strážca ›</tspan> Hotovo s čím? Napíš stav.</text>
-              <text class="vl ln ln--big" x="20" y="358" style="--d:2.15s"><tspan class="who who--a">agent ›</tspan> Čakám na vaše fotky chatiek.</text>
-              <g class="vl" style="--d:2.95s"><path class="res__m res__m--good" d="M21 409 l6 7 l12 -16"/><text class="res" x="50" y="418">Vždy viete, čo od vás agent chce.</text></g>
+              <text class="vl ln ln--big" x="20" y="220" style="--d:0.35s"><tspan class="who">vy ›</tspan> Pridaj na web fotky<tspan x="44" dy="24">nových chatiek.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="290" style="--d:0.95s"><tspan class="who who--a">agent ›</tspan> Hotovo.</text>
+              <text class="vl ln ln--big" x="20" y="336" style="--d:1.55s"><tspan class="who who--s">strážca ›</tspan> Hotovo s čím? Napíš stav.</text>
+              <text class="vl ln ln--big" x="20" y="382" style="--d:2.15s"><tspan class="who who--a">agent ›</tspan> Čakám na vás: pošlite mi<tspan x="44" dy="24">fotky oboch chatiek.</tspan></text>
+              <g class="vl" style="--d:2.95s"><path class="res__m res__m--good" d="M21 457 l6 7 l12 -16"/><text class="res" x="50" y="466">Hneď viete, že máte poslať fotky.</text></g>
             </g>
           </g>
 
           <!-- 6: pošta a budík medzi vláknami (D-0086: tá istá situácia bez second brainu a s ním, prepínač v kapitole) -->
           <g class="sc sc6" data-auto="5.8">
-            <text class="sit" x="20" y="80">Dve vlákna na dvoch počítačoch.</text>
             <g class="la">
               <text class="vl lane__t" x="20" y="160" style="--d:0s">bez second brainu</text>
               <line class="vl lane__rule" x1="20" y1="174" x2="460" y2="174" style="--d:0s"/>
-              <text class="vl ln ln--big" x="20" y="214" style="--d:0.35s"><tspan class="who">vy ›</tspan> Cenník, priprav ceny na rok 2027.</text>
-              <text class="vl ln ln--big" x="20" y="254" style="--d:0.95s"><tspan class="who who--a">Cenník ›</tspan> Ceny 2027 sú hotové.</text>
-              <text class="vl ln ln--big" x="20" y="294" style="--d:1.55s"><tspan class="who">vy ›</tspan> Rezervácie, použi ceny 2027.</text>
-              <text class="vl ln ln--big" x="20" y="334" style="--d:2.15s"><tspan class="who who--a">Rezervácie ›</tspan> Ktoré ceny? Pošlite mi ich.</text>
-              <text class="vl ln ln--big" x="20" y="374" style="--d:2.75s"><tspan class="who">vy ›</tspan> Kopírujem ich z druhého okna…</text>
-              <text class="vl mono t3 small" x="20" y="408" style="--d:3.35s">ráno</text>
-              <text class="vl rep mono small" x="460" y="408" text-anchor="end" style="--d:3.35s">5. správa</text>
-              <text class="vl ln ln--big ln--hot" x="20" y="448" style="--d:3.95s"><tspan class="who">vy ›</tspan> Zase nosím správy medzi agentmi!</text>
-              <g class="vl" style="--d:4.75s"><path class="res__m" d="M22 491 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="508">Správy medzi vláknami nosíte vy.</text></g>
+              <text class="vl ln ln--big" x="20" y="214" style="--d:0.35s"><tspan class="who">vy ›</tspan> Na notebooku: priprav<tspan x="44" dy="24">cenník 2027.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="278" style="--d:0.95s"><tspan class="who who--a">Cenník ›</tspan> Ceny 2027 sú hotové.</text>
+              <text class="vl ln ln--big" x="20" y="318" style="--d:1.55s"><tspan class="who">vy ›</tspan> Doma: daj ceny 2027<tspan x="44" dy="24">do rezervácií.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="382" style="--d:2.15s"><tspan class="who who--a">Rezervácie ›</tspan> Aké sú nové ceny?<tspan x="44" dy="24">Pošlite mi ich, prosím.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="446" style="--d:2.75s"><tspan class="who">vy ›</tspan> Kopírujem ich z notebooku…</text>
+              <text class="vl mono t3 small" x="20" y="480" style="--d:3.35s">na druhý deň</text>
+              <text class="vl rep mono small" x="460" y="480" text-anchor="end" style="--d:3.35s">5. správa</text>
+              <text class="vl ln ln--big ln--hot" x="20" y="520" style="--d:3.95s"><tspan class="who">vy ›</tspan> Zase nosím správy<tspan x="44" dy="24">medzi agentmi!</tspan></text>
+              <g class="vl" style="--d:4.75s"><path class="res__m" d="M22 587 l15 15 m0 -15 l-15 15"/><text class="res" x="50" y="604">Správy medzi počítačmi nosíte vy.</text></g>
             </g>
             <g class="lb">
               <text class="vl lane__t lane__t--on" x="20" y="160" style="--d:0s">so second brainom</text>
               <text class="vl mono t3 small" x="460" y="160" text-anchor="end" style="--d:0s">pošta a budík</text>
               <line class="vl lane__rule" x1="20" y1="174" x2="460" y2="174" style="--d:0s"/>
-              <text class="vl ln ln--big" x="20" y="220" style="--d:0.35s"><tspan class="who">vy ›</tspan> Cenník, priprav ceny na rok 2027.</text>
-              <text class="vl ln ln--big" x="20" y="266" style="--d:0.95s"><tspan class="who who--a">Cenník ›</tspan> Hotovo. Posielam ich Rezerváciám.</text>
-              <text class="vl ln ln--big" x="20" y="312" style="--d:1.55s"><tspan class="who who--s">pošta ›</tspan> Rezervácie: správa od Cenníka.</text>
-              <text class="vl ln ln--big" x="20" y="358" style="--d:2.15s"><tspan class="who who--s">budík 9:00 ›</tspan> Rezervácie, pokračujte.</text>
-              <text class="vl ln ln--big" x="20" y="404" style="--d:2.75s"><tspan class="who who--a">Rezervácie ›</tspan> Ceny 2027 mám, dopĺňam ich.</text>
-              <g class="vl" style="--d:3.55s"><path class="res__m res__m--good" d="M21 455 l6 7 l12 -16"/><text class="res" x="50" y="464">Agenti si správy nosia sami.</text></g>
+              <text class="vl ln ln--big" x="20" y="220" style="--d:0.35s"><tspan class="who">vy ›</tspan> Na notebooku: priprav<tspan x="44" dy="24">cenník 2027.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="290" style="--d:0.95s"><tspan class="who who--a">Cenník ›</tspan> Hotovo. Ceny posielam<tspan x="44" dy="24">agentovi rezervácií.</tspan></text>
+              <text class="vl ln ln--big" x="20" y="360" style="--d:1.55s"><tspan class="who who--s">pošta ›</tspan> Rezervácie: nová správa.</text>
+              <text class="vl ln ln--big" x="20" y="406" style="--d:2.15s"><tspan class="who who--s">budík 9:00 ›</tspan> Rezervácie, pokračujte.</text>
+              <text class="vl ln ln--big" x="20" y="452" style="--d:2.75s"><tspan class="who who--a">Rezervácie ›</tspan> Ceny 2027 mám,<tspan x="44" dy="24">dopĺňam ich.</tspan></text>
+              <g class="vl" style="--d:3.55s"><path class="res__m res__m--good" d="M21 527 l6 7 l12 -16"/><text class="res" x="50" y="536">Agenti si správy nosia sami.</text></g>
             </g>
           </g>
         </svg>
@@ -336,13 +323,13 @@
         </article>
 
         <article class="step" data-step="1" id="kapitola-1">
-          <h2>Iné vlákno nevie, čo ste rozhodli.</h2>
-          <p>Na druhom počítači, v&nbsp;inom vlákne alebo u&nbsp;kolegu agent nevie, čo ste rozhodli inde, ani prečo. Nový pokyn potichu prepíše starý. Všimli by ste si to včas?</p>
+          <h2>Nový rozhovor nevie, čo ste rozhodli.</h2>
+          <p>O&nbsp;týždeň večer sedíte doma pri stolnom počítači. Prišiel e-mail od hosťa, a&nbsp;tak otvoríte nový rozhovor. Agent v&nbsp;ňom o&nbsp;zákaze psov nevie a&nbsp;hosťovi napíše opak. Rovnako by to dopadlo v&nbsp;inom vlákne alebo u&nbsp;kolegu. Všimli by ste si to včas?</p>
         </article>
 
         <article class="step" data-step="2" id="kapitola-2">
           <h2>Brain: pamäť projektu</h2>
-          <p>Rozhodnutia, pamäť, skilly a&nbsp;témy ležia vedľa projektu v&nbsp;samostatnom priečinku s&nbsp;históriou zmien. Načíta ich každý agent, v&nbsp;každom vlákne a&nbsp;na každom počítači.</p>
+          <p>So second brainom by to agent doma vedel. Rozhodnutia, pamäť, skilly a&nbsp;témy ležia vedľa projektu v&nbsp;samostatnom priečinku s&nbsp;históriou zmien. Načíta ich každý agent, v&nbsp;každom vlákne a&nbsp;na každom počítači.</p>
           <div class="kinds" role="group" aria-label="Druhy záznamov v brainu">
             <button type="button" class="kind is-sel" data-kind="memory" style="--c:#00a888">Pamäť</button>
             <button type="button" class="kind" data-kind="decision" style="--c:#338ced">Rozhodnutia</button>
@@ -359,7 +346,7 @@
 
         <article class="step" data-step="3" id="kapitola-3">
           <h2>Rozhodnutia s&nbsp;dôvodom</h2>
-          <p>Každé rozhodnutie má dôvod a&nbsp;zamietnuté možnosti. Keď nový pokyn odporuje platnému rozhodnutiu, agent ho nevykoná potichu: povie, čo platí a&nbsp;prečo, a&nbsp;spýta sa vás.</p>
+          <p>V&nbsp;apríli ste zaviedli platbu vopred, lebo traja hostia neprišli a&nbsp;nezaplatili. V&nbsp;júli sa ozve stály hosť, či môže zaplatiť až na mieste. Každé rozhodnutie má v&nbsp;brainu dôvod. Keď požiadavka ide proti nemu, agent pravidlo potichu nezmení: povie, čo platí a&nbsp;prečo, a&nbsp;spýta sa vás.</p>
           <button type="button" class="sw" role="switch" aria-checked="false">
             <span class="sw__track" aria-hidden="true"><span class="sw__knob"></span></span>
             <span class="sw__off">Zapnúť second brain</span><span class="sw__on">Second brain je zapnutý</span>
@@ -368,7 +355,7 @@
 
         <article class="step" data-step="4" id="kapitola-4">
           <h2>Viac agentov na jednom projekte</h2>
-          <p>Každá práca je téma s&nbsp;vlastnou kópiou projektu a&nbsp;tému drží vždy iba jedno vlákno. Agenti si navzájom neprepisujú súbory. Práca sa spojí s&nbsp;projektom, až keď je hotová.</p>
+          <p>Pred sezónou pribudnú dve nové chatky. Jeden agent mení na webe cenník, druhý v&nbsp;tom istom čase pridáva fotky chatiek. Každá práca je téma s&nbsp;vlastnou kópiou projektu a&nbsp;tému drží vždy iba jedno vlákno. Práca sa spojí s&nbsp;webom, až keď je hotová.</p>
           <button type="button" class="sw" role="switch" aria-checked="false">
             <span class="sw__track" aria-hidden="true"><span class="sw__knob"></span></span>
             <span class="sw__off">Zapnúť second brain</span><span class="sw__on">Second brain je zapnutý</span>
@@ -377,7 +364,7 @@
 
         <article class="step" data-step="5" id="kapitola-5">
           <h2>Strážcovia (hooky)</h2>
-          <p>Agent napíše „hotovo“ a&nbsp;vy neviete, či na vás čaká. Strážca (hook) ho bez stavu nepustí skončiť: agent vždy povie, či je hotovo, na čo čaká alebo akú má otázku. Do brainu agent zapisuje iba pripravenými príkazmi, nie ručne.</p>
+          <p>Fotky nových chatiek ešte nemáte nafotené. Agent napíše „hotovo“ a&nbsp;vy neviete, či na vás čaká. Strážca (hook) ho bez stavu nepustí skončiť: agent vždy povie, či je hotovo, na čo čaká alebo akú má otázku. Do brainu agent zapisuje iba pripravenými príkazmi, nie ručne.</p>
           <button type="button" class="sw" role="switch" aria-checked="false">
             <span class="sw__track" aria-hidden="true"><span class="sw__knob"></span></span>
             <span class="sw__off">Zapnúť second brain</span><span class="sw__on">Second brain je zapnutý</span>
@@ -386,7 +373,7 @@
 
         <article class="step" data-step="6" id="kapitola-6">
           <h2>Viac agentov, viac strojov</h2>
-          <p>Pošta a&nbsp;budík (repo <a href="https://github.com/gavalierm/agentic-comms-public">agentic-comms</a>) nosia správy medzi vláknami a&nbsp;budia agenta, keď má pokračovať. Správy už neprenášate vy.</p>
+          <p>Cenník pripravuje agent na notebooku, rezervácie agent na počítači doma. Pošta a&nbsp;budík (repo <a href="https://github.com/gavalierm/agentic-comms-public">agentic-comms</a>) nosia správy medzi vláknami a&nbsp;budia agenta, keď má pokračovať. Správy už neprenášate vy.</p>
           <button type="button" class="sw" role="switch" aria-checked="false">
             <span class="sw__track" aria-hidden="true"><span class="sw__knob"></span></span>
             <span class="sw__off">Zapnúť second brain</span><span class="sw__on">Second brain je zapnutý</span>

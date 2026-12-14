@@ -123,9 +123,10 @@ code { font-size: .9em; color: var(--accent); }
 .hx-obody { fill: #0d1822; stroke-width: 2.5; }
 .hx-cglow { fill: var(--accent); opacity: .16; filter: blur(16px); animation: hx-breathe 3s ease-in-out infinite; }
 @keyframes hx-breathe { 50% { opacity: .3; } }
-.hx-cbody { fill: url(#gCore); stroke: var(--accent); stroke-width: 2; }
+.hx-cbody { fill: #0d1822; stroke: var(--accent); stroke-width: 2; }
 .stage svg .hx-clab { font-family: var(--mono); font-size: 14px; fill: var(--text-2); text-anchor: middle; }
-.stage svg .hx-cnum { font-family: var(--sans); font-size: 34px; font-weight: 700; fill: var(--text); text-anchor: middle; }
+.stage svg .hx-cnum { font-family: var(--sans); font-size: 32px; font-weight: 700; fill: var(--text); text-anchor: middle; }
+.stage svg .hx-csub { font-size: 12px; }
 .stage svg .hx-dh { font-size: 13px; }
 .stage svg .hx-msg { font-family: var(--sans); font-size: 15px; }
 .step[data-step="0"] > .stage--inline { margin-bottom: 28px; }

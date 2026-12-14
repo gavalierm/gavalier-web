@@ -111,11 +111,20 @@ code { font-size: .9em; color: var(--accent); }
 .ln { font-family: var(--mono); font-size: 18px; }
 .who { fill: var(--you); }
 .who--a { fill: var(--accent); }
-.sc0 .ln { animation: type-in .5s both; }
-.sc0 .ln:nth-child(1) { animation-delay: .3s; } .sc0 .ln:nth-child(2) { animation-delay: 1s; } .sc0 .ln:nth-child(3) { animation-delay: 1.8s; }
-.sc0 .ln:nth-child(4) { animation-delay: 2.5s; } .sc0 .ln:nth-child(5) { animation-delay: 3.3s; } .sc0 .ln:nth-child(6) { animation-delay: 4s; }
 @keyframes type-in { from { opacity: 0; transform: translateX(-8px); } }
-.caret { fill: var(--accent); animation: type-in .5s 4s both, blink 1s steps(1) 4.5s infinite; }
+.caret { fill: var(--accent); animation: blink 1s steps(1) infinite; }
+/* úvod: rozhovor sa zmení na brain (secondbrain.js, heroCycle); bez JS a pri obmedzení pohybu ostane statický rozhovor */
+.hx-hl { fill: var(--accent); fill-opacity: .1; stroke: var(--accent); stroke-opacity: .5; opacity: 0; }
+.hx-p { opacity: 0; }
+.hx-orb { opacity: 0; }
+.hx-body { fill: #0d1822; stroke-width: 2; }
+.hx-glow { opacity: .18; filter: blur(10px); }
+.stage svg .hx-n { font-family: var(--sans); font-weight: 700; fill: var(--text); text-anchor: middle; }
+.stage svg .hx-l { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; }
+.hx-spark { fill: #fff; opacity: 0; filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 14px var(--accent)); }
+.hx-beam { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 140; stroke-dashoffset: 140; opacity: 0; filter: drop-shadow(0 0 4px var(--accent)); }
+.hx-w2 { opacity: 0; }
+.stage svg .hx-ln { font-size: 17px; }
 @keyframes blink { 50% { opacity: 0; } }
 .glow { opacity: .35; filter: url(#fGlow); }
 .sc1 .ln { opacity: 0; transition: opacity .4s; }

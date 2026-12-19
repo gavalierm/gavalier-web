@@ -21,6 +21,7 @@ IČO: 47 786 825 · DIČ: 1080715911
 
 ## Blog
 
+- [Keď si e-shop nasadí AI agentov sám: čo sme našli v dátach](https://www.gavalier.sk/blog/ked-eshop-nasadi-ai-sam/): ako si e-shop nasadil AI agentov sám, prečo časť stránok klesla v Google a ako vyzerá cesta späť.
 - [Ako sa objaviť v odpovediach ChatGPT a iných AI asistentov](https://www.gavalier.sk/blog/ako-sa-objavit-v-odpovediach-chatgpt/): ktoré crawlery OpenAI čo robia, čo nastaviť v robots.txt a ako písať text, ktorý vie AI použiť.
 - [Ako automatizovať fakturáciu a e-maily v malej firme](https://www.gavalier.sk/blog/ako-automatizovat-fakturaciu-a-emaily/): postup od zmapovania procesu po prvú automatizáciu a výpočet úspory.
 - [Čo sú skills a hooks v Claude Code a ako nimi naučím AI agenta svoj postup](https://www.gavalier.sk/blog/skills-a-hooks-v-claude-code/): ako Claude Code naučiť váš postup cez skill a vynútiť pravidlá cez hook.

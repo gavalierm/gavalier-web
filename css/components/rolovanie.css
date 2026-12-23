@@ -222,6 +222,11 @@
   stroke-linejoin: round;
 }
 
+/* novinka (D-0100): prvé tlačidlo úvodu, telefón hneď pod ním */
+.rol__btn--novinka + .rol__btn {
+  margin-top: 12px;
+}
+
 .rol__btn:hover {
   transform: translateY(-2px);
 }
@@ -285,7 +290,18 @@
   .rol__step:first-child .rol__title {
     font-size: min(9.6cqw, 64px, calc(var(--h) * 0.08));
   }
-  .rol__step:first-child .rol__btn {
+  /* na mobile ostáva novinka pod popisom, telefón je dole pred postavou */
+  .rol__step:first-child .rol__btn--novinka {
+    position: relative;
+    z-index: 3;
+    height: 48px;
+    margin-top: 14px;
+  }
+  .rol__step:first-child .rol__btn--novinka i {
+    width: 34px;
+    height: 34px;
+  }
+  .rol__step:first-child .rol__btn:not(.rol__btn--novinka) {
     position: absolute;
     z-index: 3;
     left: 50%;

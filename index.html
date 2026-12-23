@@ -65,7 +65,7 @@
   <link rel="stylesheet" href="css/variables.css?v=20261210f">
   <link rel="stylesheet" href="css/base.css?v=20261209a">
   <link rel="stylesheet" href="css/layout.css?v=20261209a">
-  <link rel="stylesheet" href="css/components/rolovanie.css?v=20261210b">
+  <link rel="stylesheet" href="css/components/rolovanie.css?v=20261224a">
   <link rel="stylesheet" href="css/components/code-layers.css?v=20261114">
   <link rel="stylesheet" href="css/components/utilities.css?v=20261123b">
   <link rel="stylesheet" href="css/components/site-nav.css?v=20261209a">
@@ -431,8 +431,8 @@
     <a href="/" class="site-header__brand">Marcel Gavalier</a>
     <nav class="site-menu" aria-label="Hlavné menu">
       <ul class="site-menu__list">
-        <li class="site-menu__item"><a href="/tvorba-webu/" class="site-menu__link">Weby</a></li>
         <li class="site-menu__item"><a href="https://secondbrain.gavalier.sk/" class="site-menu__link">Druhý mozog</a></li>
+        <li class="site-menu__item"><a href="/tvorba-webu/" class="site-menu__link">Weby</a></li>
         <li class="site-menu__item"><a href="/inovacie/" class="site-menu__link">Inovácie</a></li>
         <li class="site-menu__item"><a href="/eventy/" class="site-menu__link">Eventy</a></li>
         <li class="site-menu__item"><a href="/it-siete/" class="site-menu__link">IT siete</a></li>
@@ -453,8 +453,8 @@
   <nav class="site-nav" id="siteNav" aria-label="Mobilné menu" hidden>
     <div class="site-nav__inner">
       <ul class="site-nav__list">
-        <li class="site-nav__item"><a href="/tvorba-webu/" class="site-nav__link">Weby</a></li>
         <li class="site-nav__item"><a href="https://secondbrain.gavalier.sk/" class="site-nav__link">Druhý mozog</a></li>
+        <li class="site-nav__item"><a href="/tvorba-webu/" class="site-nav__link">Weby</a></li>
         <li class="site-nav__item"><a href="/inovacie/" class="site-nav__link">Inovácie</a></li>
         <li class="site-nav__item"><a href="/eventy/" class="site-nav__link">Eventy</a></li>
         <li class="site-nav__item"><a href="/it-siete/" class="site-nav__link">IT siete</a></li>
@@ -481,6 +481,7 @@
           <div class="rol__cap">
             <h1 class="rol__title">Váš nápad,<br>spravený moderne.</h1>
             <p class="rol__text">Weby a&nbsp;e&#8209;shopy pre menšie firmy. Technické rozhodnutie aj jeho vykonanie zveríte jednému človeku.</p>
+            <a class="rol__btn rol__btn--novinka" href="https://secondbrain.gavalier.sk/">Novinka: druhý mozog <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a>
             <a class="rol__btn" href="tel:+421915697915">+421 915 697 915 <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a>
           </div>
         </div>
@@ -489,22 +490,6 @@
 
     <!-- Rozcestník: oblasti vo farbe svojich podstránok, nápady zákazníka s výsledkom (D-0034, D-0035, js/rozcestnik.js) -->
     <nav class="rozcestnik" aria-label="Weby a e-shopy, druhý mozog">
-      <a class="oblast oblast--weby" data-oblast="weby" href="/tvorba-webu/">
-        <div class="oblast__in">
-          <div class="oblast__txt">
-            <h2 class="oblast__nazov">Weby a e&#8209;shopy</h2>
-            <div class="oblast__napady">
-              <div class="oblast__napad is-on"><q class="oblast__citat"><span>Potrebujeme nový web. Kto sa oň bude starať o&nbsp;rok?</span></q><p class="oblast__vysledok">Ten, kto ho postavil. Voláte stále tomu istému človeku.</p></div>
-              <div class="oblast__napad"><q class="oblast__citat"><span>Chceme predávať cez internet. Aký e&#8209;shop sa nám oplatí?</span></q><p class="oblast__vysledok">Vyberiem jedno riešenie, poviem prečo a&nbsp;postavím ho.</p></div>
-              <div class="oblast__napad"><q class="oblast__citat"><span>Dá sa spraviť, aby nás ľudia našli na Google aj cez ChatGPT?</span></q><p class="oblast__vysledok">Web, ktorému rozumie vyhľadávač aj AI asistent.</p></div>
-            </div>
-            <span class="oblast__cta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-          <img class="oblast__foto" src="assets/rozcestnik/foto-1.webp" width="800" height="800" alt="Marcel Gavalier s notebookom" loading="lazy" decoding="async">
-          <svg class="oblast__sipka" aria-hidden="true"><path/><path/></svg>
-          <span class="oblast__zakaznik" aria-hidden="true">Zákazník</span>
-        </div>
-      </a>
       <a class="oblast oblast--ai" data-oblast="ai" href="https://secondbrain.gavalier.sk/">
         <div class="oblast__in">
           <div class="oblast__txt">
@@ -517,6 +502,22 @@
             <span class="oblast__cta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
           <img class="oblast__foto" src="assets/rozcestnik/foto-3.webp" width="800" height="800" alt="Marcel Gavalier s tabletom medzi robotmi" loading="lazy" decoding="async">
+          <svg class="oblast__sipka" aria-hidden="true"><path/><path/></svg>
+          <span class="oblast__zakaznik" aria-hidden="true">Zákazník</span>
+        </div>
+      </a>
+      <a class="oblast oblast--weby" data-oblast="weby" href="/tvorba-webu/">
+        <div class="oblast__in">
+          <div class="oblast__txt">
+            <h2 class="oblast__nazov">Weby a e&#8209;shopy</h2>
+            <div class="oblast__napady">
+              <div class="oblast__napad is-on"><q class="oblast__citat"><span>Potrebujeme nový web. Kto sa oň bude starať o&nbsp;rok?</span></q><p class="oblast__vysledok">Ten, kto ho postavil. Voláte stále tomu istému človeku.</p></div>
+              <div class="oblast__napad"><q class="oblast__citat"><span>Chceme predávať cez internet. Aký e&#8209;shop sa nám oplatí?</span></q><p class="oblast__vysledok">Vyberiem jedno riešenie, poviem prečo a&nbsp;postavím ho.</p></div>
+              <div class="oblast__napad"><q class="oblast__citat"><span>Dá sa spraviť, aby nás ľudia našli na Google aj cez ChatGPT?</span></q><p class="oblast__vysledok">Web, ktorému rozumie vyhľadávač aj AI asistent.</p></div>
+            </div>
+            <span class="oblast__cta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <img class="oblast__foto" src="assets/rozcestnik/foto-1.webp" width="800" height="800" alt="Marcel Gavalier s notebookom" loading="lazy" decoding="async">
           <svg class="oblast__sipka" aria-hidden="true"><path/><path/></svg>
           <span class="oblast__zakaznik" aria-hidden="true">Zákazník</span>
         </div>
@@ -590,9 +591,9 @@
         <nav aria-label="Oblasti">
           <span class="footer__links-title">Oblasti</span>
           <ul>
+          <li><a href="https://secondbrain.gavalier.sk/">Druhý mozog</a></li>
           <li><a href="/tvorba-webu/">Weby a e&#8209;shopy</a></li>
           <li><a href="/seo-llm-optimalizacia/">SEO pre Google a&nbsp;AI</a></li>
-          <li><a href="https://secondbrain.gavalier.sk/">Druhý mozog</a></li>
           <li><a href="/inovacie/">Inovácie</a></li>
           <li><a href="/eventy/">Eventy</a></li>
           <li><a href="/it-siete/">IT siete</a></li>

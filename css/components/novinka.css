@@ -1,0 +1,37 @@
+/* Banner novinky „Druhý mozog“ na hlavnej stránke (D-0100): vzhľad z produktovej stránky secondbrain.gavalier.sk
+   (secondbrain/secondbrain.css: tmavé pozadie so svetlami, akcent #35d0ff, písmo mono, hranaté tlačidlo, farebné štvorčeky druhov),
+   aby sa od pásov oblastí jasne líšil. Tmavý v oboch témach. */
+.novinka {
+  color: #dbe6f0;
+  background-color: #060a0f;
+  background-image:
+    radial-gradient(900px 600px at 76% 12%, rgba(53, 208, 255, .16), transparent 70%),
+    radial-gradient(800px 600px at 6% 90%, rgba(152, 135, 239, .14), transparent 70%);
+  container-type: inline-size;
+}
+.novinka__in {
+  max-width: 1360px; margin: 0 auto; padding: 96px 64px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center;
+}
+.novinka__stitok {
+  display: inline-block; margin: 0 0 20px; padding: 6px 12px; border-radius: 3px; background: #35d0ff; color: #04121a;
+  font: 700 14px/1 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase;
+}
+.novinka__nadpis { margin: 0; color: #35d0ff; font-size: clamp(44px, 7cqw, 96px); font-weight: 800; letter-spacing: -.04em; line-height: 1; text-transform: none; }
+.novinka__veta { margin: 24px 0 0; color: #f2f7fb; font-size: clamp(20px, 2cqw, 26px); font-weight: 700; line-height: 1.35; max-width: 22em; }
+.novinka__body { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; font-size: 17px; }
+.novinka__body li { display: flex; gap: 12px; align-items: baseline; }
+.novinka__body li::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--druh); }
+.novinka__cta {
+  display: inline-flex; align-items: center; min-height: 52px; margin-top: 32px; padding: 0 26px;
+  border-radius: 3px; background: #35d0ff; font-weight: 700; text-decoration: none;
+}
+.novinka a.novinka__cta, .novinka a.novinka__cta:hover { color: #04121a; }
+.novinka__cta:hover { background: #8fe5ff; }
+.novinka__cta:focus-visible { outline: 2px solid #35d0ff; outline-offset: 3px; }
+.novinka__meta { margin: 16px 0 0; color: #8fa5b8; font: 400 13px/1.5 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+.novinka__obraz { margin: 0; }
+.novinka__obraz img { display: block; width: 100%; height: auto; border: 1px solid #24394d; border-radius: 8px; }
+@container (max-width: 900px) {
+  .novinka__in { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 64px 20px; }
+}

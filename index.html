@@ -65,13 +65,14 @@
   <link rel="stylesheet" href="css/variables.css?v=20261210f">
   <link rel="stylesheet" href="css/base.css?v=20261209a">
   <link rel="stylesheet" href="css/layout.css?v=20261209a">
-  <link rel="stylesheet" href="css/components/rolovanie.css?v=20261224a">
+  <link rel="stylesheet" href="css/components/rolovanie.css?v=20261210b">
   <link rel="stylesheet" href="css/components/code-layers.css?v=20261114">
   <link rel="stylesheet" href="css/components/utilities.css?v=20261123b">
   <link rel="stylesheet" href="css/components/site-nav.css?v=20261209a">
   <link rel="stylesheet" href="css/components/footer.css?v=20261210b">
   <link rel="stylesheet" href="css/sections/experience.css?v=20261124b">
-  <link rel="stylesheet" href="css/components/rozcestnik.css?v=20261224a">
+  <link rel="stylesheet" href="css/components/rozcestnik.css?v=20261210d">
+  <link rel="stylesheet" href="css/components/novinka.css?v=20261224b">
   <link rel="stylesheet" href="css/components/services-grid.css?v=20261224a">
 
 
@@ -481,31 +482,33 @@
           <div class="rol__cap">
             <h1 class="rol__title">Váš nápad,<br>spravený moderne.</h1>
             <p class="rol__text">Weby a&nbsp;e&#8209;shopy pre menšie firmy. Technické rozhodnutie aj jeho vykonanie zveríte jednému človeku.</p>
-            <a class="rol__btn rol__btn--novinka" href="https://secondbrain.gavalier.sk/">Novinka: druhý mozog <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a>
             <a class="rol__btn" href="tel:+421915697915">+421 915 697 915 <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Rozcestník: oblasti vo farbe svojich podstránok, nápady zákazníka s výsledkom (D-0034, D-0035, js/rozcestnik.js) -->
-    <nav class="rozcestnik" aria-label="Weby a e-shopy, druhý mozog">
-      <a class="oblast oblast--ai" data-oblast="ai" href="https://secondbrain.gavalier.sk/">
-        <div class="oblast__in">
-          <div class="oblast__txt">
-            <h2 class="oblast__nazov">Novinka: Druhý mozog</h2>
-            <div class="oblast__napady">
-              <div class="oblast__napad is-on"><q class="oblast__citat"><span>Čo keby AI agent nezačínal od nuly, ale pokračoval ako kolega?</span></q><p class="oblast__vysledok">Druhý mozog mu dá pamäť projektu. Vie, čo ste rozhodli a&nbsp;prečo. Je zadarmo.</p></div>
-              <div class="oblast__napad"><q class="oblast__citat"><span>Naučí sa agent z&nbsp;chyby, ktorú raz spravil?</span></q><p class="oblast__vysledok">Áno. Správny postup si zapíše a&nbsp;nabudúce ho použije sám.</p></div>
-              <div class="oblast__napad"><q class="oblast__citat"><span>Dá sa pustiť viac agentov naraz a&nbsp;nestratiť prehľad?</span></q><p class="oblast__vysledok">Každý má svoju tému, správy si nosia sami a&nbsp;vy rozhodujete.</p></div>
-            </div>
-            <span class="oblast__cta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-          <img class="oblast__foto" src="assets/rozcestnik/foto-3.webp" width="800" height="800" alt="Marcel Gavalier s tabletom medzi robotmi" loading="lazy" decoding="async">
-          <svg class="oblast__sipka" aria-hidden="true"><path/><path/></svg>
-          <span class="oblast__zakaznik" aria-hidden="true">Zákazník</span>
+    <!-- Novinka: druhý mozog ako samostatný banner v dizajne produktovej stránky (D-0100) -->
+    <section class="novinka" aria-labelledby="novinka-nadpis">
+      <div class="novinka__in">
+        <div>
+          <p class="novinka__stitok">Novinka</p>
+          <h2 class="novinka__nadpis" id="novinka-nadpis">Druhý mozog</h2>
+          <p class="novinka__veta">Mení to, ako sa pracuje s&nbsp;AI agentmi. Agent nezačína od nuly, pokračuje ako kolega.</p>
+          <ul class="novinka__body">
+            <li style="--druh:#00a888">Pamätá si váš projekt</li>
+            <li style="--druh:#338ced">Vie, čo ste rozhodli a&nbsp;prečo</li>
+            <li style="--druh:#e76624">Učí sa z&nbsp;chýb</li>
+          </ul>
+          <a class="novinka__cta" href="https://secondbrain.gavalier.sk/">Pozrieť druhý mozog</a>
+          <p class="novinka__meta">plugin pre Claude Code · zadarmo · licencia FSL</p>
         </div>
-      </a>
+        <figure class="novinka__obraz"><img src="assets/novinka/druhy-mozog-board.webp" width="2560" height="1520" loading="lazy" decoding="async" alt="Prehľad druhého mozgu: pamäť, rozhodnutia, skilly a témy s ukážkovými dátami"></figure>
+      </div>
+    </section>
+
+    <!-- Rozcestník: oblasti vo farbe svojich podstránok, nápady zákazníka s výsledkom (D-0034, D-0035, js/rozcestnik.js) -->
+    <nav class="rozcestnik" aria-label="Weby a e-shopy">
       <a class="oblast oblast--weby" data-oblast="weby" href="/tvorba-webu/">
         <div class="oblast__in">
           <div class="oblast__txt">

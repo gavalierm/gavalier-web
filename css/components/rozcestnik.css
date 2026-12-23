@@ -92,7 +92,6 @@ html:not(.roz-js) .oblast__zakaznik, html:not(.roz-js) .oblast__sipka { display:
   .oblast__nazov { font-size: 17px; }
   .oblast__zakaznik { font-size: 13px; padding: 6px 10px 7px; }
   .oblast__napady { margin-top: 40px; }
-  .oblast--ai .oblast__napady { margin-top: 72px; } /* čip Zákazník neprekryje názov „Novinka: Druhý mozog“ */
   .oblast__citat { font-size: 26px; }
   .oblast__vysledok { font-size: 16px; padding-left: 28px; margin-top: 14px; }
   .oblast__vysledok::before { width: 16px; }

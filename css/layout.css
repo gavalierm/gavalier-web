@@ -113,11 +113,6 @@ strong {
   margin: 0;
 }
 
-/* Hlavná stránka: ručenie nad výzvou Zavolajte */
-.footer__zaruka {
-  margin-bottom: var(--space-4);
-}
-
 .section-lead__subhead strong {
   font-weight: var(--font-bold);
 }

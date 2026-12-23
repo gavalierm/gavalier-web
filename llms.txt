@@ -1,6 +1,6 @@
 # Marcel Gavalier
 
-> Automatizácie a AI, weby a aplikácie, zvuk a video na eventy; siete a infraštruktúru nastaví sám, na špecialistov priberie preverených partnerov. Marcel Gavalier z Popradu rieši to, na čo by ste inak zháňali troch dodávateľov. Cenu povie dopredu, klient platí len za výsledok. Rieši problémy, nie zákazky. Na cene sa s klientom dohodne vopred a klient vie, koľko stojí riešenie. Väčšina klientov prichádza na odporúčanie od iných klientov.
+> Weby a e-shopy pre menšie firmy: technické rozhodnutie aj jeho vykonanie zveríte jednému človeku, Marcelovi Gavalierovi z Popradu. Ďalej druhý mozog (second brain) pre AI agentov, SEO optimalizácia, inovácie, zvuk a video na podujatia a IT siete (na špecialistov priberie preverených partnerov). Väčšina klientov prichádza na odporúčanie od iných klientov.
 
 Kontakt: +421 915 697 915 · marcel@gavalier.sk
 Web: https://www.gavalier.sk
@@ -9,10 +9,10 @@ IČO: 47 786 825 · DIČ: 1080715911
 
 ## Služby (samostatné stránky)
 
-- [Inovácie](https://www.gavalier.sk/inovacie/): nápad z akejkoľvek oblasti, aj na niečo, čo klient ešte nemá, a nemusí súvisieť s tým, čo Marcel vyrába alebo rieši. Marcel je partner na inovácie, ktorý ide do hĺbky a vidí za roh; rozbor, návrh a prvá verzia. S klientom v brainstormingu spolu hľadajú, čo nápad naozaj rieši.
 - [Tvorba webu na mieru](https://www.gavalier.sk/tvorba-webu/): weby, eshopy a PWA aplikácie na mieru, vrátane hostingu, nasadenia a správy.
-- [Second brain pre AI agentov](https://secondbrain.gavalier.sk/): second brain pre AI agentov v Claude Code (plugin workflow, licencia FSL, zdarma): pamäť projektu v samostatnom git repe, témy namiesto chatu, učenie z chýb cez skilly, hooky ako strážcovia, pošta a budík pre viac agentov a brain board. Second brain je zdarma; s nasadením Marcel pomôže a prispôsobí ho potrebám klienta, do detailu.
 - [SEO optimalizácia webu](https://www.gavalier.sk/seo-llm-optimalizacia/): SEO pre Google aj AI asistentov: štruktúrované dáta, sémantické HTML, sitemap, pravidlá pre crawlery a meranie.
+- [Druhý mozog (second brain) pre AI agentov](https://secondbrain.gavalier.sk/): second brain pre AI agentov v Claude Code (plugin workflow, licencia FSL, zdarma): pamäť projektu v samostatnom git repe, témy namiesto chatu, učenie z chýb cez skilly, hooky ako strážcovia, pošta a budík pre viac agentov a brain board. Second brain je zdarma; s nasadením Marcel pomôže a prispôsobí ho potrebám klienta, do detailu.
+- [Inovácie](https://www.gavalier.sk/inovacie/): nápad z akejkoľvek oblasti, aj na niečo, čo klient ešte nemá, a nemusí súvisieť s tým, čo Marcel vyrába alebo rieši. Marcel je partner na inovácie, ktorý ide do hĺbky a vidí za roh; rozbor, návrh a prvá verzia. S klientom v brainstormingu spolu hľadajú, čo nápad naozaj rieši.
 - [Zvuk, video a live streaming na podujatia](https://www.gavalier.sk/eventy/): konferencie, koncerty a firemné akcie; multi-cam produkcia, live stream kamkoľvek, FOH zvuk, DMX svetlá a akustické úpravy, kompletná technika aj obsluha z jedného miesta. Keď sa na akcii niečo pokazí, Marcel to opraví na mieste: akcia musí prebehnúť.
 - [IT siete a bezpečnosť](https://www.gavalier.sk/it-siete/): Marcel siete a infraštruktúru nastaví sám; na bezpečnostný audit, penetračné testy a kabeláž priberie preverených špecialistov, koordinuje ich a ručí za nich.
 - [Kto som](https://www.gavalier.sk/ako-pracujem/): kto som, ako pracujem (štyri kroky) a záruka (štyri body).

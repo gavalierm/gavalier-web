@@ -10,6 +10,7 @@ IČO: 47 786 825 · DIČ: 1080715911
 ## Služby (samostatné stránky)
 
 - [Tvorba webu na mieru](https://www.gavalier.sk/tvorba-webu/): weby, eshopy a PWA aplikácie na mieru, vrátane hostingu, nasadenia a správy.
+- [AI pre Shoptet e-shop](https://www.gavalier.sk/shoptet/): pripojenie AI k e-shopu oficiálnou cestou (Shoptet MCP v platených tarifách, export a import, Private API v Premium), čo zvládne a čo nie.
 - [SEO optimalizácia webu](https://www.gavalier.sk/seo-llm-optimalizacia/): SEO pre Google aj AI asistentov: štruktúrované dáta, sémantické HTML, sitemap, pravidlá pre crawlery a meranie.
 - [Druhý mozog (second brain) pre AI agentov](https://secondbrain.gavalier.sk/): second brain pre AI agentov v Claude Code (plugin workflow, licencia FSL, zdarma): pamäť projektu v samostatnom git repe, témy namiesto chatu, učenie z chýb cez skilly, hooky ako strážcovia, pošta a budík pre viac agentov a brain board. Second brain je zdarma; s nasadením Marcel pomôže a prispôsobí ho potrebám klienta, do detailu.
 - [Inovácie](https://www.gavalier.sk/inovacie/): nápad z akejkoľvek oblasti, aj na niečo, čo klient ešte nemá, a nemusí súvisieť s tým, čo Marcel vyrába alebo rieši. Marcel je partner na inovácie, ktorý ide do hĺbky a vidí za roh; rozbor, návrh a prvá verzia. S klientom v brainstormingu spolu hľadajú, čo nápad naozaj rieši.
@@ -30,7 +31,7 @@ IČO: 47 786 825 · DIČ: 1080715911
 - [Dá sa web hostovať na Cloudflare zadarmo a ako ho presunúť z bežného hostingu](https://www.gavalier.sk/blog/web-na-cloudflare-zadarmo/): kedy sa dá statický web hostovať na Cloudflare bez poplatku, aké sú limity a ako ho presunúť z bežného hostingu.
 - [Dokáže AI spraviť SEO audit e-shopu a čo má taký audit obsahovať](https://www.gavalier.sk/blog/seo-audit-eshopu-s-ai/): čo má obsahovať SEO audit e-shopu, čo z neho zvládne AI sama a prečo bez dát zo Search Console nestačí.
 - [Ako sprístupniť domáci server z internetu bez verejnej IP adresy](https://www.gavalier.sk/blog/domaci-server-bez-verejnej-ip/): ako sprístupniť domáci server cez Cloudflare Tunnel a čo nikdy nesprístupniť bez prihlásenia.
-- [Ako automatizovať Shoptet, keď nemáte prístup k API](https://www.gavalier.sk/blog/shoptet-bez-api/): čo sa dá v Shoptete automatizovať cez export a import a ako pri tom pracovať šetrne a so zálohou.
+- [Ako automatizovať Shoptet, keď nemáte Premium](https://www.gavalier.sk/blog/shoptet-bez-api/): čo sa dá v Shoptete automatizovať cez Shoptet MCP, export a import a ako pri tom pracovať šetrne a so zálohou.
 - [Ako napísať popis produktu do e-shopu pomocou AI, aby nebol kópiou výrobcu](https://www.gavalier.sk/blog/ako-napisat-popis-produktu-pomocou-ai/): od overených údajov cez pevnú stavbu popisu a zadanie pre AI až po kontrolu faktov.
 - [Ako často Shoptet aktualizuje sitemap a ako ju poslať do Search Console](https://www.gavalier.sk/blog/shoptet-sitemap-search-console/): ako vzniká sitemap v Shoptete, ako ju odoslať do Search Console a čo odoslanie nezaručí.
 - [Varianty v Shoptete: farby v kategórii a varianty, ktoré sa nedajú objednať](https://www.gavalier.sk/blog/varianty-v-shoptete/): prečo sa farby v kategórii nedajú zobraziť ako samostatné dlaždice a ako nájsť varianty, ktoré sa nedajú objednať.

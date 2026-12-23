@@ -248,6 +248,12 @@
   vertical-align: 0.08em;
 }
 
+/* tri oblasti (hlavná stránka): tri stĺpce bez prázdnej bunky */
+@media (min-width: 640px) {
+  .svc--oblasti:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+  .svc--oblasti:has(> :nth-child(3):last-child) > .svc__item:last-child { border-right: 0; }
+}
+
 /* AI agenti má akcent čierny: na tmavých podstránkach biely, aby bol vidieť */
 .strana--inovacie .svc--oblasti .oblast--ai,
 .strana--eventy .svc--oblasti .oblast--ai,

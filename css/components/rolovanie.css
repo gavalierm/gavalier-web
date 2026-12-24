@@ -293,6 +293,14 @@
     margin: 0;
     translate: -50% -50%;
   }
+  /* kým je dole lišta cookies, telefón stojí pod popisom, aby ho lišta nezakryla; po voľbe sa vráti dole */
+  body:has(.suhlas) .rol__step:first-child .rol__btn {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin-top: 16px;
+    translate: none;
+  }
 }
 
 /* nízky telefón: menší úvodný text, aby nezakryl tvár */

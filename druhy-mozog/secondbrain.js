@@ -1,4 +1,4 @@
-/* secondbrain.gavalier.sk: príbeh pri rolovaní (scéna sa mení podľa kapitoly), záznamy brainu, záložky boardu a terminál.
+/* www.gavalier.sk/druhy-mozog/: príbeh pri rolovaní (scéna sa mení podľa kapitoly), záznamy brainu, záložky boardu a terminál.
    Dáta sú vymyslené (kemp pri jazere), rovnaký svet ako snímky boardu. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

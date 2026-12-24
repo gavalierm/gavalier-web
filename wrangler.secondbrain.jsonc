@@ -1,12 +1,11 @@
 {
-  // Produktová stránka second brain (plugin workflow) na secondbrain.gavalier.sk: samostatný worker bez Worker skriptu,
-  // súbory z priečinka secondbrain/. Vzhľad berie zo štýlov www.gavalier.sk (worker gavalier-web).
-  // Nasadzuje ho deploy-do-cloudflare.sh spolu s hlavným webom. Hlavný web priečinok nenahrá (.assetsignore).
+  // secondbrain.gavalier.sk iba trvalo presmeruje na www.gavalier.sk/druhy-mozog/ (priečinok presmerovanie-secondbrain/).
+  // Nasadzuje ho deploy-do-cloudflare.sh spolu s hlavným webom.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gavalier-secondbrain",
   "compatibility_date": "2026-11-11",
   "assets": {
-    "directory": "./secondbrain",
+    "directory": "./presmerovanie-secondbrain",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
   },

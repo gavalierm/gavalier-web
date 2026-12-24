@@ -32,3 +32,11 @@
   Cache-Control: public, max-age=86400
 /js/*
   Cache-Control: public, max-age=86400
+
+# Druhý mozog: snímky boardu sa nemenia pod rovnakým názvom (30 dní), CSS a JS majú ?v= (1 deň).
+/druhy-mozog/img/*
+  Cache-Control: public, max-age=2592000
+/druhy-mozog/secondbrain.css
+  Cache-Control: public, max-age=86400
+/druhy-mozog/secondbrain.js
+  Cache-Control: public, max-age=86400

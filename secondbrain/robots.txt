@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://secondbrain.gavalier.sk/sitemap.xml

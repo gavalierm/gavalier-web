@@ -15,7 +15,7 @@ import urllib.request
 
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 # (priečinok s obsahom workera, adresa živého webu), poradie: najkonkrétnejší prvý
-SITES = [("secondbrain", "https://secondbrain.gavalier.sk"), ("", "https://www.gavalier.sk")]
+SITES = [("", "https://www.gavalier.sk")]
 REF = re.compile(r'(?:href|src)="(/[^"?#]+\.(?:css|js))\?v=([^"]+)"')
 SKIP = {".git", "node_modules", ".worktrees", ".claude", ".brain", "zdroje", "topics", "vystupy"}
 

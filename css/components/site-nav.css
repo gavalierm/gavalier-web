@@ -361,6 +361,7 @@ body.nav-open .theme-toggle {
     letter-spacing: -0.01em;
     color: var(--sn-fg);
     text-decoration: none;
+    white-space: nowrap;
     transition: background 0.15s ease;
   }
 
@@ -370,6 +371,18 @@ body.nav-open .theme-toggle {
 
   .site-menu__link[aria-current] {
     color: var(--sn-accent);
+  }
+}
+
+/* užší počítač: sedem položiek menu sa zmestí do jedného riadka */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .site-menu__list {
+    gap: 0;
+  }
+
+  .site-menu__link {
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
   }
 }
 

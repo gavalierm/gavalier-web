@@ -1,6 +1,6 @@
 # Marcel Gavalier
 
-> Automatizácie a AI, weby a aplikácie, zvuk a video na eventy; siete a infraštruktúru nastaví sám, na špecialistov priberie preverených partnerov. Marcel Gavalier z Popradu rieši to, na čo by ste inak zháňali troch dodávateľov. Cenu povie dopredu, klient platí len za výsledok. Rieši problémy, nie zákazky. Na cene sa s klientom dohodne vopred a klient vie, koľko stojí riešenie. Väčšina klientov prichádza na odporúčanie od iných klientov.
+> Weby a e-shopy pre menšie firmy: technické rozhodnutie aj jeho vykonanie zveríte jednému človeku, Marcelovi Gavalierovi z Popradu. Novinka: druhý mozog (second brain) pre AI agentov, zadarmo; mení prácu s agentmi, lebo si pamätajú rozhodnutia a učia sa z chýb. Ďalej SEO optimalizácia, inovácie, zvuk a video na podujatia a IT siete (na špecialistov priberie preverených partnerov). Väčšina klientov prichádza na odporúčanie od iných klientov.
 
 Kontakt: +421 915 697 915 · marcel@gavalier.sk
 Web: https://www.gavalier.sk
@@ -9,13 +9,14 @@ IČO: 47 786 825 · DIČ: 1080715911
 
 ## Služby (samostatné stránky)
 
-- [Inovácie](https://www.gavalier.sk/inovacie/): nápad z akejkoľvek oblasti, aj na niečo, čo klient ešte nemá, a nemusí súvisieť s tým, čo Marcel vyrába alebo rieši. Marcel je partner na inovácie, ktorý ide do hĺbky a vidí za roh; rozbor, návrh a prvá verzia. S klientom v brainstormingu spolu hľadajú, čo nápad naozaj rieši.
-- [Tvorba webu na mieru](https://www.gavalier.sk/tvorba-webu/): weby, eshopy a PWA aplikácie na mieru, vrátane hostingu, nasadenia a správy.
-- [Second brain pre AI agentov](https://secondbrain.gavalier.sk/): second brain pre AI agentov v Claude Code (plugin workflow, licencia FSL, zdarma): pamäť projektu v samostatnom git repe, témy namiesto chatu, učenie z chýb cez skilly, hooky ako strážcovia, pošta a budík pre viac agentov a brain board. Second brain je zdarma; s nasadením Marcel pomôže a prispôsobí ho potrebám klienta, do detailu.
+- [Tvorba webu na mieru](https://www.gavalier.sk/tvorba-webu/): weby, e-shopy a PWA aplikácie na mieru, vrátane hostingu, nasadenia a správy.
+- [AI pre Shoptet e-shop](https://www.gavalier.sk/shoptet/): pripojenie AI k e-shopu oficiálnou cestou (Shoptet MCP v platených tarifách, export a import, Private API v Premium), čo zvládne a čo nie.
 - [SEO optimalizácia webu](https://www.gavalier.sk/seo-llm-optimalizacia/): SEO pre Google aj AI asistentov: štruktúrované dáta, sémantické HTML, sitemap, pravidlá pre crawlery a meranie.
+- [Druhý mozog (second brain) pre AI agentov](https://secondbrain.gavalier.sk/): second brain pre AI agentov v Claude Code (plugin workflow, licencia FSL, zdarma): pamäť projektu v samostatnom git repe, témy namiesto chatu, učenie z chýb cez skilly, hooky ako strážcovia, pošta a budík pre viac agentov a brain board. Second brain je zdarma; s nasadením Marcel pomôže a prispôsobí ho potrebám klienta, do detailu.
+- [Inovácie](https://www.gavalier.sk/inovacie/): nápad z akejkoľvek oblasti, aj na niečo, čo klient ešte nemá, a nemusí súvisieť s tým, čo Marcel vyrába alebo rieši. Marcel je partner na inovácie, ktorý ide do hĺbky a vidí za roh; rozbor, návrh a prvá verzia. S klientom v brainstormingu spolu hľadajú, čo nápad naozaj rieši.
 - [Zvuk, video a live streaming na podujatia](https://www.gavalier.sk/eventy/): konferencie, koncerty a firemné akcie; multi-cam produkcia, live stream kamkoľvek, FOH zvuk, DMX svetlá a akustické úpravy, kompletná technika aj obsluha z jedného miesta. Keď sa na akcii niečo pokazí, Marcel to opraví na mieste: akcia musí prebehnúť.
 - [IT siete a bezpečnosť](https://www.gavalier.sk/it-siete/): Marcel siete a infraštruktúru nastaví sám; na bezpečnostný audit, penetračné testy a kabeláž priberie preverených špecialistov, koordinuje ich a ručí za nich.
-- [Kto som](https://www.gavalier.sk/ako-pracujem/): kto som, ako pracujem (štyri kroky) a záruka (štyri body).
+- [Kto som](https://www.gavalier.sk/ako-pracujem/): kto som, ako pracujem (štyri kroky) a záruka (dva body).
 - [Kontakt](https://www.gavalier.sk/kontakt/): telefón, e-mail a sídlo v Poprade.
 - [Referencie](https://www.gavalier.sk/referencie/): referencie (live stream, weby, správa webu, FOH zvuk, project management) a logá.
 
@@ -30,7 +31,7 @@ IČO: 47 786 825 · DIČ: 1080715911
 - [Dá sa web hostovať na Cloudflare zadarmo a ako ho presunúť z bežného hostingu](https://www.gavalier.sk/blog/web-na-cloudflare-zadarmo/): kedy sa dá statický web hostovať na Cloudflare bez poplatku, aké sú limity a ako ho presunúť z bežného hostingu.
 - [Dokáže AI spraviť SEO audit e-shopu a čo má taký audit obsahovať](https://www.gavalier.sk/blog/seo-audit-eshopu-s-ai/): čo má obsahovať SEO audit e-shopu, čo z neho zvládne AI sama a prečo bez dát zo Search Console nestačí.
 - [Ako sprístupniť domáci server z internetu bez verejnej IP adresy](https://www.gavalier.sk/blog/domaci-server-bez-verejnej-ip/): ako sprístupniť domáci server cez Cloudflare Tunnel a čo nikdy nesprístupniť bez prihlásenia.
-- [Ako automatizovať Shoptet, keď nemáte prístup k API](https://www.gavalier.sk/blog/shoptet-bez-api/): čo sa dá v Shoptete automatizovať cez export a import a ako pri tom pracovať šetrne a so zálohou.
+- [Ako automatizovať Shoptet, keď nemáte Premium](https://www.gavalier.sk/blog/shoptet-bez-api/): čo sa dá v Shoptete automatizovať cez Shoptet MCP, export a import a ako pri tom pracovať šetrne a so zálohou.
 - [Ako napísať popis produktu do e-shopu pomocou AI, aby nebol kópiou výrobcu](https://www.gavalier.sk/blog/ako-napisat-popis-produktu-pomocou-ai/): od overených údajov cez pevnú stavbu popisu a zadanie pre AI až po kontrolu faktov.
 - [Ako často Shoptet aktualizuje sitemap a ako ju poslať do Search Console](https://www.gavalier.sk/blog/shoptet-sitemap-search-console/): ako vzniká sitemap v Shoptete, ako ju odoslať do Search Console a čo odoslanie nezaručí.
 - [Varianty v Shoptete: farby v kategórii a varianty, ktoré sa nedajú objednať](https://www.gavalier.sk/blog/varianty-v-shoptete/): prečo sa farby v kategórii nedajú zobraziť ako samostatné dlaždice a ako nájsť varianty, ktoré sa nedajú objednať.
@@ -43,10 +44,10 @@ Podrobne na stránke https://www.gavalier.sk/ako-pracujem/ (kto som, postup, zá
 
 Toto je hlavný dôvod, prečo sa klienti rozhodnú. Platia všetky štyri body naraz:
 
-1. **Cena platí tak, ako ju povie dopredu.** Bez „plus-mínus podľa situácie“. Ak sa práca natiahne, dodatočné hodiny neúčtuje — riziko odhadu nesie Marcel.
-2. **Klient platí len za výsledok.** Ak dodané nezodpovedá dohode, Marcel peniaze nepýta.
-3. **Odovzdaním to nekončí.** Keď klient po čase potrebuje niečo pridať alebo doladiť, stačí zavolať — nemusí hľadať nikoho nového a vysvetľovať projekt odznova.
-4. **Ručí vlastným menom** za každého subdodávateľa, ktorého k zákazke priberie.
+1. **Ručí vlastným menom** za každého subdodávateľa, ktorého k zákazke priberie.
+2. **Odovzdaním to nekončí.** Keď klient po čase potrebuje niečo pridať alebo doladiť, stačí zavolať — nemusí hľadať nikoho nového a vysvetľovať projekt odznova.
+3. **Cena platí tak, ako ju povie dopredu.** Bez „plus-mínus podľa situácie“. Ak sa práca natiahne, dodatočné hodiny neúčtuje — riziko odhadu nesie Marcel.
+4. **Klient platí len za výsledok.** Ak dodané nezodpovedá dohode, Marcel peniaze nepýta.
 
 ## Cena
 
@@ -71,7 +72,7 @@ Marcel je členom skupiny Cavaleers (https://cavaleers.com/) a pracuje s tímom 
 
 Pri každom probléme vyhodnotí, čo si vezme na seba, koho zavolá a kde nasadí AI. Klient rieši výsledok, nie logistiku.
 
-Silná stránka: pochopiť, čo klient naozaj potrebuje (často je to niečo iné, než s čím prišiel), vysvetliť to ľudskou rečou a v prípade potreby navigovať aj netechnického človeka po telefóne tak, aby zvládol netriviálnu úlohu na mieste.
+Silná stránka: pochopiť, čo klient naozaj potrebuje (často je to niečo iné, než s čím prišiel), vysvetliť to ľudskou rečou a v prípade potreby viesť aj netechnického človeka po telefóne tak, aby zvládol netriviálnu úlohu na mieste.
 
 ## Poznámka k tomuto súboru
 

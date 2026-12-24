@@ -54,6 +54,7 @@
     'padding:12px 14px;border:1px solid var(--theme-border-color-strong,var(--line-strong,rgba(0,0,0,.3)));border-radius:12px;' +
     'background:var(--theme-bg,var(--bg,#fff));color:var(--theme-text-primary,var(--ink,#0a0a0a));' +
     'box-shadow:0 4px 24px rgba(0,0,0,.18);font:400 14px/1.45 var(--font-primary,var(--sans,Manrope,-apple-system,"Segoe UI",Roboto,sans-serif))}' +
+    '@media (min-width:900px){.suhlas{margin-right:0}}' +
     '.suhlas p{margin:0 0 10px}.suhlas a{color:inherit;text-decoration:underline}' +
     '.suhlas__btns{display:flex;gap:8px;flex-wrap:wrap}' +
     '.suhlas__btn{flex:1 1 120px;min-height:40px;padding:8px 14px;border:1px solid currentColor;border-radius:999px;cursor:pointer;' +

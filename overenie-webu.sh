@@ -27,13 +27,15 @@ if curl -s -H 'Sec-Fetch-Mode: navigate' "$W/neexistuje-stranka" | grep -qF 'Str
 canon=$(curl -s "$W/" | grep -o '<link rel="canonical" href="[^"]*"' | head -1)
 case "$canon" in *"$W/"*) check "canonical domovskej stránky" www www ;; *) check "canonical domovskej stránky" www "${canon:-chýba}" ;; esac
 
-S=https://secondbrain.gavalier.sk
-for u in / /robots.txt /sitemap.xml /secondbrain.css /secondbrain.js /img/board-tour.webp /img/board-todo.webp /img/board-brain.webp /img/board-topic.webp /img/board-map.webp; do
-  check "secondbrain $u" 200 "$(code "$S$u")"
+for u in /druhy-mozog/ /druhy-mozog/secondbrain.css /druhy-mozog/secondbrain.js /druhy-mozog/img/board-tour.webp /druhy-mozog/img/board-todo.webp /druhy-mozog/img/board-brain.webp /druhy-mozog/img/board-topic.webp /druhy-mozog/img/board-map.webp; do
+  check "$u" 200 "$(code "$W$u")"
 done
-check "www /secondbrain/ (samostatný worker, nie na www)" 404 "$(code "$W/secondbrain/")"
+S=https://secondbrain.gavalier.sk
+check "secondbrain / (trvalé presmerovanie)" 301 "$(code "$S/")"
+loc=$(curl -sI "$S/" | tr -d '\r' | sed -n 's/^[Ll]ocation: //p')
+check "secondbrain / presmeruje na" "$W/druhy-mozog/" "$loc"
 loc=$(curl -sI "$W/ai-agenti/" | tr -d '\r' | sed -n 's/^[Ll]ocation: //p')
-check "/ai-agenti/ presmeruje na" "$S/" "$loc"
+check "/ai-agenti/ presmeruje na" "/druhy-mozog/" "$loc"
 
 for a in "$@"; do
   p=${a%%=*}; t=

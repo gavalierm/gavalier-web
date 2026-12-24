@@ -8,10 +8,12 @@
 /blog/ako-sa-objavit-v-odpovediach-chatgpt/index.html /blog/ako-sa-objavit-v-odpovediach-chatgpt/ 301
 /blog/ako-automatizovat-fakturaciu-a-emaily /blog/ako-automatizovat-fakturaciu-a-emaily/ 301
 /blog/ako-automatizovat-fakturaciu-a-emaily/index.html /blog/ako-automatizovat-fakturaciu-a-emaily/ 301
-# AI agenti sú zlúčené do second brainu na samostatnom workeri (D-0078)
-/ai-agenti https://secondbrain.gavalier.sk/ 301
-/ai-agenti/ https://secondbrain.gavalier.sk/ 301
-/ai-agenti/index.html https://secondbrain.gavalier.sk/ 301
+# AI agenti sú zlúčení do podstránky Druhý mozog
+/druhy-mozog /druhy-mozog/ 301
+/druhy-mozog/index.html /druhy-mozog/ 301
+/ai-agenti /druhy-mozog/ 301
+/ai-agenti/ /druhy-mozog/ 301
+/ai-agenti/index.html /druhy-mozog/ 301
 /tvorba-webu /tvorba-webu/ 301
 /tvorba-webu/index.html /tvorba-webu/ 301
 /seo-llm-optimalizacia /seo-llm-optimalizacia/ 301
@@ -25,5 +27,5 @@
 /ochrana-osobnych-udajov /ochrana-osobnych-udajov/ 301
 /ochrana-osobnych-udajov/index.html /ochrana-osobnych-udajov/ 301
 # Veľké písmená v adrese (v audite /AI-agenti/); bez presmerovania je to 404.
-/AI-agenti https://secondbrain.gavalier.sk/ 301
-/AI-agenti/ https://secondbrain.gavalier.sk/ 301
+/AI-agenti /druhy-mozog/ 301
+/AI-agenti/ /druhy-mozog/ 301

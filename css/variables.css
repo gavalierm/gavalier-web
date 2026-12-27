@@ -254,13 +254,13 @@
 .oblast--inovacie, .strana--inovacie { --o-bg: #1C1C1E; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #8B5CF6; --o-on: #fff;
                                    --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(139, 92, 246, .28), rgba(139, 92, 246, 0) 70%); }
 .oblast--weby,   .strana--weby   { --o-bg: #EDEDF0; --o-fg: #1C1C1E; --o-vy: #1C1C1E; --o-ac: #0051D5; --o-on: #fff; --o-glow: none; }
-.oblast--eventy, .strana--eventy { --o-bg: #2A2119; --o-fg: #FFF6EA; --o-vy: #E6D8C6; --o-ac: #F28C4E; --o-on: #2A1708;
-                                   --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(242, 140, 78, .26), rgba(242, 140, 78, 0) 70%); }
+.oblast--eventy, .strana--eventy { --o-bg: #0A0A0B; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #F5C518; --o-on: #0A0A0B;
+                                   --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(255, 236, 170, .30), rgba(255, 236, 170, 0) 70%); }
 .oblast--ai,     .strana--ai     { --o-bg: #fff; --o-fg: #111; --o-vy: #111; --o-ac: #111; --o-on: #fff; --o-glow: none; }
 .oblast--siete,  .strana--siete  { --o-bg: #1D2125; --o-fg: #fff; --o-vy: #D1D1D6; --o-ac: #3DBA5C; --o-on: #0A0A0B; --o-glow: none; }
 /* Gradient v úvode podstránky má každá oblasť ako Inovácie, vo farbe akcentu (operátor 2026-12-10: „Ten gradient v hero mala iba podstránka inovácie a chcem aby mala každá podstránka gradient“, variant A); pás na hlavnej stránke bez zmeny */
 .strana--weby   { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(0, 81, 213, .16), rgba(0, 81, 213, 0) 70%); }
-.strana--eventy { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(242, 140, 78, .22), rgba(242, 140, 78, 0) 70%); }
+.strana--eventy { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(245, 197, 24, .24), rgba(245, 197, 24, 0) 70%); }
 .strana--ai     { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(17, 17, 17, .10), rgba(17, 17, 17, 0) 70%); }
 .strana--siete  { --o-glow: radial-gradient(ellipse 46% 90% at 82% 0%, rgba(61, 186, 92, .24), rgba(61, 186, 92, 0) 70%); }
 /* Kto som (/ako-pracujem/): farby webu mimo oblastí (pozadie témy, modrá #007AFF), gradient modrý ako úvod hlavnej stránky (D-0041) */

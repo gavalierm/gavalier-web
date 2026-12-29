@@ -4,7 +4,7 @@
  * Vpravo dole vedľa šípky „Hore“ (.back-to-top) je okrúhle tlačidlo „Nastavenia cookies“: ukáže sa spolu so šípkou
  * a otvorí lištu znova; lišta odkazuje na /ochrana-osobnych-udajov/. Pätička ostáva bez neho, aby nebralo pozornosť CTA.
  * Google Consent Mode: predvolene všetko zamietnuté, po súhlase iba analytics_storage (web nemá reklamy).
- * Lišta je pevne dole (neposúva obsah, CLS), výrazný modrý blok s textom 18 px (operátor 2026-12-29: banner sa strácal v dizajne).
+ * Lišta je pevne dole (neposúva obsah, CLS), výrazný čierny (v tmavej téme biely) blok s textom 18 px (operátor 2026-12-29: banner sa strácal v dizajne).
  */
 (function () {
   'use strict';
@@ -50,17 +50,19 @@
   function close() { if (bar) { bar.remove(); bar = null; } place(); }
 
   var CSS = '' +
-    /* výrazný blok: plná modrá z palety webu (#0051D5), biely text 7,9 : 1; modrá sa líši od svetlých aj tmavých sekcií v oboch témach */
+    /* výrazný blok: svetlá téma čierny s bielym textom, tmavá téma biely s čiernym (kontrast 21 : 1); na počítači vpravo dole, aby nezakrýval nadpis úvodu */
     '.suhlas{position:fixed;left:8px;right:8px;bottom:8px;z-index:90;max-width:680px;margin:0 auto;box-sizing:border-box;' +
-    'padding:18px 18px 20px;border-radius:12px;background:#0051D5;color:#fff;' +
+    'padding:18px 18px 20px;border-radius:12px;background:#000;color:#fff;' +
     'box-shadow:0 8px 40px rgba(0,0,0,.45);font:400 18px/1.45 var(--font-primary,var(--sans,Manrope,-apple-system,"Segoe UI",Roboto,sans-serif))}' +
-    '@media (min-width:900px){.suhlas{bottom:32px;padding:32px 36px 36px}}' +
+    '@media (min-width:900px){.suhlas{left:auto;right:32px;bottom:32px;width:520px;margin:0;padding:28px 32px 32px}}' +
     '.suhlas .suhlas__q{margin:0 0 8px;font-size:20px;font-weight:800;line-height:1.3}@media (min-width:900px){.suhlas .suhlas__q{font-size:24px}}' +
     '.suhlas p,.suhlas .suhlas__q{color:#fff}.suhlas p{margin:0 0 14px;font-size:18px}.suhlas a{color:#fff;text-decoration:underline}' +
     'body:has(.suhlas) .back-to-top{display:none}' +
     '.suhlas__btns{display:flex;gap:10px}' +
     '.suhlas__btn{flex:1 1 0;min-height:48px;padding:10px 12px;border:0;border-radius:999px;cursor:pointer;' +
-    'font-weight:700;font-size:16px;line-height:1.1;font-family:inherit;background:#fff;color:#0051D5}' +
+    'font-weight:700;font-size:16px;line-height:1.1;font-family:inherit;background:#fff;color:#000}' +
+    '[data-theme="dark"] .suhlas{background:#fff;color:#000}[data-theme="dark"] .suhlas p,[data-theme="dark"] .suhlas .suhlas__q,[data-theme="dark"] .suhlas a{color:#000}' +
+    '[data-theme="dark"] .suhlas__btn{background:#000;color:#fff}[data-theme="dark"] .suhlas__btn:focus-visible,[data-theme="dark"] .suhlas a:focus-visible{outline-color:#000}' +
     '@media (min-width:900px){.suhlas__btn{min-height:52px;font-size:17px}}' +
     '.suhlas__btn:focus-visible,.suhlas a:focus-visible{outline:3px solid #fff;outline-offset:3px}' +
     /* rovnaký vzhľad a správanie ako a.back-to-top v utilities.css; s ňou stojí vľavo od nej */

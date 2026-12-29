@@ -83,9 +83,9 @@
     bar.className = 'suhlas';
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Súhlas s cookies');
-    bar.innerHTML = '<p>Používam cookies Google Analytics, aby som videl, ktoré stránky ľudia čítajú. Bez vášho súhlasu ich nespustím. <a href="/ochrana-osobnych-udajov/">Ochrana údajov</a></p>' +
-      '<div class="suhlas__btns"><button type="button" class="suhlas__btn" data-v="ano">Súhlasím</button>' +
-      '<button type="button" class="suhlas__btn" data-v="nie">Nesúhlasím</button></div>';
+    bar.innerHTML = '<p>Pomôžete mi zlepšiť tento web? Cookies Google Analytics mi ukážu, čo je pre vás užitočné. <a href="/ochrana-osobnych-udajov/">Ochrana údajov</a></p>' +
+      '<div class="suhlas__btns"><button type="button" class="suhlas__btn" data-v="ano">Povoliť</button>' +
+      '<button type="button" class="suhlas__btn" data-v="nie">Nie, ďakujem</button></div>';
     bar.addEventListener('click', function (e) {
       var v = e.target.getAttribute && e.target.getAttribute('data-v');
       if (v) choose(v);

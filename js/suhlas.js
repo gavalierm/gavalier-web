@@ -4,7 +4,7 @@
  * Vpravo dole vedľa šípky „Hore“ (.back-to-top) je okrúhle tlačidlo „Nastavenia cookies“: ukáže sa spolu so šípkou
  * a otvorí lištu znova; lišta odkazuje na /ochrana-osobnych-udajov/. Pätička ostáva bez neho, aby nebralo pozornosť CTA.
  * Google Consent Mode: predvolene všetko zamietnuté, po súhlase iba analytics_storage (web nemá reklamy).
- * Lišta je pevne dole (neposúva obsah, CLS) a s malým textom, aby sa nestala prvkom LCP.
+ * Lišta je pevne dole (neposúva obsah, CLS), výrazný modrý blok s textom 18 px (operátor 2026-12-29: banner sa strácal v dizajne).
  */
 (function () {
   'use strict';
@@ -50,16 +50,19 @@
   function close() { if (bar) { bar.remove(); bar = null; } place(); }
 
   var CSS = '' +
-    '.suhlas{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:560px;margin:0 auto;box-sizing:border-box;' +
-    'padding:12px 14px;border:1px solid var(--theme-border-color-strong,var(--line-strong,rgba(0,0,0,.3)));border-radius:12px;' +
-    'background:var(--theme-bg,var(--bg,#fff));color:var(--theme-text-primary,var(--ink,#0a0a0a));' +
-    'box-shadow:0 4px 24px rgba(0,0,0,.18);font:400 14px/1.45 var(--font-primary,var(--sans,Manrope,-apple-system,"Segoe UI",Roboto,sans-serif))}' +
-    '@media (min-width:900px){.suhlas{margin-right:0}}' +
-    '.suhlas p{margin:0 0 10px}.suhlas a{color:inherit;text-decoration:underline}' +
-    '.suhlas__btns{display:flex;gap:8px;flex-wrap:wrap}' +
-    '.suhlas__btn{flex:1 1 120px;min-height:40px;padding:8px 14px;border:1px solid currentColor;border-radius:999px;cursor:pointer;' +
-    'font-weight:600;font-size:14px;line-height:1;font-family:inherit;background:var(--theme-text-primary,var(--ink,#0a0a0a));color:var(--theme-bg,var(--bg,#fff))}' +
-    '.suhlas__btn:focus-visible{outline:2px solid var(--accent-ink,var(--color-primary,#007aff));outline-offset:2px}' +
+    /* výrazný blok: plná modrá z palety webu (#0051D5), biely text 7,9 : 1; modrá sa líši od svetlých aj tmavých sekcií v oboch témach */
+    '.suhlas{position:fixed;left:8px;right:8px;bottom:8px;z-index:90;max-width:680px;margin:0 auto;box-sizing:border-box;' +
+    'padding:18px 18px 20px;border-radius:12px;background:#0051D5;color:#fff;' +
+    'box-shadow:0 8px 40px rgba(0,0,0,.45);font:400 18px/1.45 var(--font-primary,var(--sans,Manrope,-apple-system,"Segoe UI",Roboto,sans-serif))}' +
+    '@media (min-width:900px){.suhlas{bottom:32px;padding:32px 36px 36px}}' +
+    '.suhlas .suhlas__q{margin:0 0 8px;font-size:20px;font-weight:800;line-height:1.3}@media (min-width:900px){.suhlas .suhlas__q{font-size:24px}}' +
+    '.suhlas p,.suhlas .suhlas__q{color:#fff}.suhlas p{margin:0 0 14px;font-size:18px}.suhlas a{color:#fff;text-decoration:underline}' +
+    'body:has(.suhlas) .back-to-top{display:none}' +
+    '.suhlas__btns{display:flex;gap:10px}' +
+    '.suhlas__btn{flex:1 1 0;min-height:48px;padding:10px 12px;border:0;border-radius:999px;cursor:pointer;' +
+    'font-weight:700;font-size:16px;line-height:1.1;font-family:inherit;background:#fff;color:#0051D5}' +
+    '@media (min-width:900px){.suhlas__btn{min-height:52px;font-size:17px}}' +
+    '.suhlas__btn:focus-visible,.suhlas a:focus-visible{outline:3px solid #fff;outline-offset:3px}' +
     /* rovnaký vzhľad a správanie ako a.back-to-top v utilities.css; s ňou stojí vľavo od nej */
     '.suhlas-plav{position:fixed;bottom:var(--space-7,2rem);right:var(--space-7,2rem);z-index:1000;width:48px;height:48px;padding:0;border:0;border-radius:999px;' +
     'background:var(--theme-text-primary,var(--ink,#0a0a0a));color:var(--theme-bg,var(--bg,#fff));display:flex;align-items:center;justify-content:center;cursor:pointer;' +
@@ -83,7 +86,7 @@
     bar.className = 'suhlas';
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Súhlas s cookies');
-    bar.innerHTML = '<p>Pomôžete mi zlepšiť tento web? Cookies Google Analytics mi ukážu, čo je pre vás užitočné. <a href="/ochrana-osobnych-udajov/">Ochrana údajov</a></p>' +
+    bar.innerHTML = '<p class="suhlas__q">Pomôžete mi zlepšiť tento web?</p><p>Cookies Google Analytics mi ukážu, čo je pre vás užitočné. <a href="/ochrana-osobnych-udajov/">Ochrana údajov</a></p>' +
       '<div class="suhlas__btns"><button type="button" class="suhlas__btn" data-v="ano">Povoliť</button>' +
       '<button type="button" class="suhlas__btn" data-v="nie">Nie, ďakujem</button></div>';
     bar.addEventListener('click', function (e) {
